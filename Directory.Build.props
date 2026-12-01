@@ -1,9 +1,9 @@
 <Project>
   <PropertyGroup>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Product>YummyOrange for PC</Product>
-    <Company>YummyOrange for PC contributors</Company>
-    <Copyright>MIT. Based on YummyOrange by Furqan Ali (Epoxlab LLC).</Copyright>
+    <Company>untamed-jr</Company>
+    <Copyright>MIT. By untamed-jr, based on YummyOrange by Furqan Ali (Epoxlab LLC).</Copyright>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

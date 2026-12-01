@@ -11,6 +11,12 @@ While the version is 0.x, the app is new and minor versions may still change beh
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-01
+
+### Changed
+
+- Credit untamed-jr for the Windows port in the About window, README, LICENSE and release notes.
+
 ## [0.1.0] - 2026-12-01
 
 The first Windows version of [YummyOrange](https://github.com/furqan4545/yummyorange), the free Mac app by Furqan Ali.
@@ -32,5 +38,6 @@ The first Windows version of [YummyOrange](https://github.com/furqan4545/yummyor
 - Start with Windows, Check for Updates (on request only), About with credits to the original.
 - Engine tests on Linux and Windows, and a release workflow that builds x64 and ARM64 downloads from a SemVer tag.
 
-[Unreleased]: https://github.com/untamed-jr/yummyorange-pc/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/untamed-jr/yummyorange-pc/releases/tag/v0.1.0
+[Unreleased]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/untamed-jr/YummyOrange-PC/releases/tag/v0.1.0

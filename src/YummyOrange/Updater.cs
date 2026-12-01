@@ -12,7 +12,7 @@ namespace YummyOrange;
 /// <summary>Checks GitHub for a newer release, only when you ask (tray menu → Check for Updates). No other calls home.</summary>
 internal static class Updater
 {
-    public const string Repo = "untamed-jr/yummyorange-pc";
+    public const string Repo = "untamed-jr/YummyOrange-PC";
     public static string ReleasesPage => $"https://github.com/{Repo}/releases/latest";
 
     public static Version Current

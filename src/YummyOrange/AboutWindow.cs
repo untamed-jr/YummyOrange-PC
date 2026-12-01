@@ -26,6 +26,7 @@ internal sealed class AboutWindow : Window
         stack.Children.Add(Para("An unofficial Windows port of ",
             Link("YummyOrange", "https://github.com/furqan4545/yummyorange"),
             " by Furqan Ali (Epoxlab LLC), the free Mac app whose idea, design and icon this is built on. Thank you, Furqan."));
+        stack.Children.Add(Para("Brought to the PC by ", Link("untamed-jr", "https://github.com/untamed-jr"), "."));
         stack.Children.Add(Para("Free and open source under the MIT license. ",
             Link("Source code", $"https://github.com/{Updater.Repo}"), " · ", Link("Releases", Updater.ReleasesPage)));
         stack.Children.Add(Para("Uses ffmpeg and yt-dlp (fetched on first use), and PDFsharp. Everything runs on your PC: no account, no uploads."));

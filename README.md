@@ -1,8 +1,8 @@
-<p align="center"><a href="https://github.com/untamed-jr/yummyorange-pc"><img src="docs/icon-256.png" width="112" alt="YummyOrange for PC"></a></p>
+<p align="center"><a href="https://github.com/untamed-jr/YummyOrange-PC"><img src="docs/icon-256.png" width="112" alt="YummyOrange for PC"></a></p>
 <h1 align="center">YummyOrange for PC</h1>
 <p align="center"><b>Drag a file. Tap a key. Drop it on the wheel.</b></p>
-<p align="center"><a href="https://github.com/untamed-jr/yummyorange-pc/releases/latest"><img src="https://img.shields.io/badge/Download_for_Windows-E2669C?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a></p>
-<p align="center">An unofficial Windows port of <a href="https://github.com/furqan4545/yummyorange"><b>YummyOrange</b></a>, the free Mac app by <a href="https://github.com/furqan4545">Furqan Ali</a>.<br>The idea, the wheel, the name and the icon are theirs. Go give the original a ⭐.</p>
+<p align="center"><a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/badge/Download_for_Windows-E2669C?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a></p>
+<p align="center">An unofficial Windows port of <a href="https://github.com/furqan4545/yummyorange"><b>YummyOrange</b></a>, the free Mac app by <a href="https://github.com/furqan4545">Furqan Ali</a>,<br>brought to the PC by <a href="https://github.com/untamed-jr">untamed-jr</a>.<br>The idea, the wheel, the name and the icon are theirs. Go give the original a ⭐.</p>
 
 **What it does.** Convert, compress, trim and resize photos, videos, audio and PDFs, or save a video from a link, right where you drag it. The new file lands next to the original. It all runs on your PC: no account, no uploads.
 
@@ -36,7 +36,7 @@ No drag handy? Click the tray icon for the **drop pad**, or turn on **Send To** 
 
 ## Download
 
-Get the [latest release](https://github.com/untamed-jr/yummyorange-pc/releases/latest) for Windows 10 or 11:
+Get the [latest release](https://github.com/untamed-jr/YummyOrange-PC/releases/latest) for Windows 10 or 11:
 
 - **`YummyOrange-vX.Y.Z-win-x64.zip`**: unzip and run `YummyOrange.exe`. Nothing else to install.
 - **`…-needs-dotnet.zip`**: much smaller, needs the free [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0). Includes the `yo` command-line tool.
@@ -67,7 +67,7 @@ yo --convert mp4 https://www.youtube.com/watch?v=…
 You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). The Windows app builds on Windows (or anywhere, for checking). The engine, `yo` and the tests also run on Linux and macOS, with ffmpeg installed.
 
 ```bat
-git clone https://github.com/untamed-jr/yummyorange-pc && cd yummyorange-pc
+git clone https://github.com/untamed-jr/YummyOrange-PC && cd YummyOrange-PC
 dotnet test tests/YummyOrange.Core.Tests
 dotnet run --project src/YummyOrange
 ```
@@ -76,6 +76,7 @@ dotnet run --project src/YummyOrange
 
 ## Credits
 
+- **[untamed-jr](https://github.com/untamed-jr)**: the Windows port, YummyOrange for PC.
 - **[YummyOrange](https://github.com/furqan4545/yummyorange)** by Furqan Ali / Epoxlab LLC: the original Mac app, its idea, design, name and icon (MIT). This port is a fresh Windows implementation, not an official release, and isn't affiliated with or endorsed by the original author.
 - **[ffmpeg](https://ffmpeg.org)** does the picture, video and sound work. **[yt-dlp](https://github.com/yt-dlp/yt-dlp)** saves videos from links. Both are downloaded separately on first use, not bundled.
 - **[PDFsharp](https://github.com/empira/PDFsharp)** (MIT) handles PDFs.
