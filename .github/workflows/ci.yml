@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-linux:
+    name: Engine tests (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Test
+        run: dotnet test tests/YummyOrange.Core.Tests -c Release --logger "console;verbosity=normal"
+
+  build-windows:
+    name: App build and tests (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Install ffmpeg
+        run: choco install ffmpeg -y --no-progress
+      - name: Build everything
+        run: dotnet build YummyOrange.sln -c Release
+      - name: Test
+        run: dotnet test tests/YummyOrange.Core.Tests -c Release --no-build --logger "console;verbosity=normal"
+      - name: Publish (check that it packs)
+        run: dotnet publish src/YummyOrange -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:DebugType=None -o out/app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YummyOrange-ci-win-x64
+          path: out/app
+          retention-days: 7

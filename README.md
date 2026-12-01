@@ -1,47 +1,87 @@
-<p align="center"><a href="https://yummyorange.com"><img src="Website/public/assets/icon-256.webp" width="112" alt="YummyOrange"></a></p>
-<h1 align="center">YummyOrange</h1>
+<p align="center"><a href="https://github.com/untamed-jr/yummyorange-pc"><img src="docs/icon-256.png" width="112" alt="YummyOrange for PC"></a></p>
+<h1 align="center">YummyOrange for PC</h1>
 <p align="center"><b>Drag a file. Tap a key. Drop it on the wheel.</b></p>
-<p align="center"><a href="https://github.com/furqan4545/yummyorange/releases/latest/download/YummyOrange.dmg"><img src="https://img.shields.io/badge/Download_for_Mac-E2669C?style=for-the-badge&logo=apple&logoColor=white" alt="Download for Mac"></a></p>
-<h2 align="center">⚡ Only a 4.8 MB download. 8 MB on your Mac.</h2>
+<p align="center"><a href="https://github.com/untamed-jr/yummyorange-pc/releases/latest"><img src="https://img.shields.io/badge/Download_for_Windows-E2669C?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a></p>
+<p align="center">An unofficial Windows port of <a href="https://github.com/furqan4545/yummyorange"><b>YummyOrange</b></a>, the free Mac app by <a href="https://github.com/furqan4545">Furqan Ali</a>.<br>The idea, the wheel, the name and the icon are theirs. Go give the original a ⭐.</p>
 
-<p align="center"><img src="docs/media/convert.gif" width="800" alt="A file is dragged, Shift opens the wheel, and dropping it on PDF converts it"></p>
+**What it does.** Convert, compress, trim and resize photos, videos, audio and PDFs, or save a video from a link, right where you drag it. The new file lands next to the original. It all runs on your PC: no account, no uploads.
 
-**What it does.** Convert, compress, trim and edit photos, videos, audio, PDFs and documents, or save a video from a link, right where you drag it. The new file lands next to the original. It all runs on your Mac: no account, no uploads.
+**Why.** YummyOrange's creator was tired of opening an app, or worse, a website, every time they needed a JPG instead of a HEIC, a smaller PDF, or the sound out of a video. The same is true on Windows, so here it is for the PC.
 
-**Why.** I was tired of opening an app, or worse, a website, every time I needed a JPG instead of a HEIC, a smaller PDF, or the sound out of a video.
-
-**My mission**
+**The mission** (from the original, and kept here)
 
 > I believe in making simple tools freely accessible to humanity without covering them with a paywall subscription.
+>
+> — Furqan Ali, creator of YummyOrange
 
-<h3 align="center"><kbd>⇧</kbd> Convert &nbsp;·&nbsp; <kbd>⌘</kbd> Tools &nbsp;·&nbsp; <kbd>⌥</kbd> Actions</h3>
+<h3 align="center"><kbd>Shift</kbd> Convert &nbsp;·&nbsp; <kbd>Ctrl</kbd> Tools &nbsp;·&nbsp; <kbd>Alt</kbd> Actions</h3>
 
-<table>
-  <tr>
-    <td align="center" width="50%"><b>Edit PDF</b><br><img src="docs/media/edit-pdf.gif" alt="A line of a PDF is changed in place"></td>
-    <td align="center" width="50%"><b>Compress</b><br><img src="docs/media/compress.gif" alt="A PDF is dropped on Compress"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Save a video from a link</b><br><img src="docs/media/save-video.gif" alt="A video's address is dragged out of the browser and saved"></td>
-    <td align="center"><b>Trim</b><br><img src="docs/media/trim.gif" alt="A video is trimmed on its film strip"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>PDF to Word</b><br><img src="docs/media/pdf-to-word.gif" alt="A PDF is dropped on DOCX"></td>
-    <td align="center"><b>Video to MP3</b><br><img src="docs/media/video-to-mp3.gif" alt="A video is dropped on MP3"></td>
-  </tr>
-  <tr>
-    <td align="center"><b>HEIC to JPG</b><br><img src="docs/media/heic-to-jpg.gif" alt="A photo is dropped on JPG"></td>
-    <td align="center"><b>Add Background</b><br><img src="docs/media/add-background.gif" alt="A screenshot gets a background, padding, corners and a shadow"></td>
-  </tr>
-  <tr>
-    <td align="center" colspan="2"><b>The Clothesline</b><br><img src="docs/media/clothesline.gif" width="820" alt="New files hang under the notch"></td>
-  </tr>
-</table>
+## How it works
+
+1. Start dragging a file (or several, or a video link out of your browser).
+2. While you're still holding it, tap **Shift**, **Ctrl** or **Alt**. A wheel opens around the pointer.
+3. Drop the file on a petal. Tap another key first to switch wheels.
+
+The result shows at the top of the screen. Click it to open it, drag it anywhere (even back onto the wheel), or click **Show** to see it in its folder. The original file is never changed.
+
+No drag handy? Click the tray icon for the **drop pad**, or turn on **Send To** in the tray menu and right-click any file → *Send to* → *YummyOrange*. Both open the wheel to click instead.
+
+| Wheel | Pictures | Videos | Sound | PDFs | Anything |
+|---|---|---|---|---|---|
+| **Convert** (Shift) | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, ICO, PDF | MP4, MOV, MKV, WebM, AVI, WMV, GIF, MP3, M4A, WAV | MP3, M4A, WAV, FLAC, OGG, Opus, WMA | PNG, JPG (every page) | ZIP |
+| **Tools** (Ctrl) | Compress, Compress to…, Resize…, Rotate, Black & White | Compress, Compress to…, Resize…, Trim…, Speed…, Rotate, Mute, Snapshot…, Merge | Compress, Compress to…, Trim…, Speed…, Even Volume, Merge | Compress, Merge, Split Pages, Pick Pages…, Rotate | Extract (ZIP, TAR, TGZ, GZ, 7Z, RAR) |
+| **Actions** (Alt) | Float, Copy Picture, Remove Details | Remove Details | Remove Details | | Zip, Copy Path |
+
+**Save a video from a link.** Drag a YouTube, X, Instagram, TikTok, Vimeo… link out of your browser, tap Shift, and drop it on MP4, MP3, M4A or WAV. It lands in Downloads.
+
+## Download
+
+Get the [latest release](https://github.com/untamed-jr/yummyorange-pc/releases/latest) for Windows 10 or 11:
+
+- **`YummyOrange-vX.Y.Z-win-x64.zip`**: unzip and run `YummyOrange.exe`. Nothing else to install.
+- **`…-needs-dotnet.zip`**: much smaller, needs the free [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0). Includes the `yo` command-line tool.
+- **`arm64`** versions are for Windows on ARM.
+
+The app isn't code-signed yet, so Windows SmartScreen may say *Windows protected your PC*. Click **More info → Run anyway**. You can check each download against `SHA256SUMS.txt` in the release.
+
+The first time you convert a picture, video or sound, YummyOrange asks before downloading [ffmpeg](https://ffmpeg.org) (about 100 MB, once). The first time you save from a link, it asks before downloading [yt-dlp](https://github.com/yt-dlp/yt-dlp). Both are checked against the checksums their publishers post and kept in `%LOCALAPPDATA%\YummyOrange\tools`. If ffmpeg is already on your PATH, that one is used.
+
+## Privacy
+
+Everything runs on your PC. YummyOrange for PC has no account, no analytics and no uploads. It only goes online to download ffmpeg or yt-dlp (after asking), to save a link you dropped, or when you click **Check for Updates**.
+
+## Command line
+
+`yo` does everything the wheel does:
+
+```bat
+yo --list photo.heic
+yo --convert jpg photo.heic
+yo --tool trim --opt start=0:05 --opt end=0:20 clip.mp4
+yo --tool compress-to --opt size="10 MB" clip.mp4
+yo --convert mp4 https://www.youtube.com/watch?v=…
+```
 
 ## Build
 
-```sh
-git clone https://github.com/furqan4545/yummyorange && cd yummyorange && ./build.sh
+You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). The Windows app builds on Windows (or anywhere, for checking). The engine, `yo` and the tests also run on Linux and macOS, with ffmpeg installed.
+
+```bat
+git clone https://github.com/untamed-jr/yummyorange-pc && cd yummyorange-pc
+dotnet test tests/YummyOrange.Core.Tests
+dotnet run --project src/YummyOrange
 ```
 
-[AGENTS.md](AGENTS.md) describes the code. [MIT](LICENSE).
+[AGENTS.md](AGENTS.md) describes the code. [CHANGELOG.md](CHANGELOG.md) lists each release. Versions follow [Semantic Versioning](https://semver.org).
+
+## Credits
+
+- **[YummyOrange](https://github.com/furqan4545/yummyorange)** by Furqan Ali / Epoxlab LLC: the original Mac app, its idea, design, name and icon (MIT). This port is a fresh Windows implementation, not an official release, and isn't affiliated with or endorsed by the original author.
+- **[ffmpeg](https://ffmpeg.org)** does the picture, video and sound work. **[yt-dlp](https://github.com/yt-dlp/yt-dlp)** saves videos from links. Both are downloaded separately on first use, not bundled.
+- **[PDFsharp](https://github.com/empira/PDFsharp)** (MIT) handles PDFs.
+
+## What's not here yet
+
+The Mac app does more: Edit PDF, PDF↔Word/PowerPoint/Excel, image Crop/Annotate/Redact/Add Background, video editors, and the Clothesline. Those may come to the PC in later versions.
+
+[MIT](LICENSE).

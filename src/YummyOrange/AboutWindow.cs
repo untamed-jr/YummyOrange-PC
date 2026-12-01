@@ -1,0 +1,48 @@
+using System;
+using System.Diagnostics;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Media.Imaging;
+
+namespace YummyOrange;
+
+/// <summary>Who made what: this port, and the original Mac app it comes from.</summary>
+internal sealed class AboutWindow : Window
+{
+    public AboutWindow()
+    {
+        Title = "About YummyOrange for PC";
+        SizeToContent = SizeToContent.WidthAndHeight;
+        ResizeMode = ResizeMode.NoResize;
+        WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        Background = Theme.Panel;
+        try { Icon = BitmapFrame.Create(new Uri("pack://application:,,,/Assets/icon-256.png")); } catch { }
+        var stack = new StackPanel { Margin = new Thickness(28), Width = 360 };
+        stack.Children.Add(new Image { Source = new BitmapImage(new Uri("pack://application:,,,/Assets/icon-256.png")), Width = 72, Height = 72 });
+        stack.Children.Add(new TextBlock { Text = "YummyOrange for PC", FontSize = 20, FontWeight = FontWeights.SemiBold, Foreground = Theme.Text, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 10, 0, 0) });
+        stack.Children.Add(new TextBlock { Text = $"Version {Updater.Current}", Foreground = Theme.SubText, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 2, 0, 14) });
+        stack.Children.Add(Para("Drag a file. Tap a key. Drop it on the wheel."));
+        stack.Children.Add(Para("An unofficial Windows port of ",
+            Link("YummyOrange", "https://github.com/furqan4545/yummyorange"),
+            " by Furqan Ali (Epoxlab LLC), the free Mac app whose idea, design and icon this is built on. Thank you, Furqan."));
+        stack.Children.Add(Para("Free and open source under the MIT license. ",
+            Link("Source code", $"https://github.com/{Updater.Repo}"), " · ", Link("Releases", Updater.ReleasesPage)));
+        stack.Children.Add(Para("Uses ffmpeg and yt-dlp (fetched on first use), and PDFsharp. Everything runs on your PC: no account, no uploads."));
+        Content = stack;
+    }
+
+    static TextBlock Para(params object[] parts)
+    {
+        var t = new TextBlock { TextWrapping = TextWrapping.Wrap, Foreground = Theme.Text, Margin = new Thickness(0, 0, 0, 10), TextAlignment = TextAlignment.Center };
+        foreach (var p in parts) t.Inlines.Add(p as Inline ?? new Run(p.ToString()));
+        return t;
+    }
+
+    static Hyperlink Link(string text, string url)
+    {
+        var link = new Hyperlink(new Run(text)) { NavigateUri = new Uri(url), Foreground = Theme.Pink };
+        link.RequestNavigate += (_, e) => { Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true }); e.Handled = true; };
+        return link;
+    }
+}

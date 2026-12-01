@@ -1,56 +1,73 @@
-# YummyOrange: the code
+# YummyOrange for PC: the code
 
-A Mac menu-bar app (macOS 13+, Swift, AppKit with some SwiftUI, no packages). Drag files, press a key, drop them on a
-petal of a wheel: ⇧ converts, ⌘ opens tools, ⌥ acts. The SwiftPM target keeps the old name, `DropWheel`; the app is
-`YummyOrange`.
+A Windows tray app (Windows 10/11, C# / .NET 8, WPF, a little WinForms for the tray icon). Drag files, tap a key,
+drop them on a petal of a wheel: Shift converts, Ctrl opens tools, Alt acts. A port of
+[YummyOrange for Mac](https://github.com/furqan4545/yummyorange) by Furqan Ali; credit the original wherever the app or
+docs introduce themselves.
 
 ## Commands
 
 | | |
 |---|---|
-| Build the app | `./build.sh` → `build/YummyOrange.app` |
-| Debug build | `swift build` → `.build/debug/DropWheel` |
-| One suite | `.build/debug/DropWheel --selftest <name>` |
-| All suites (15 min) | `Tests/test.sh` |
-| Run without the app | `--list`, `--convert docx f.pdf`, `--tool editpdf --opt find=a --opt replace=b f.pdf` |
-| Draw a window offscreen | `--snapshot <id> out.png [--opt k=v] [file]` |
-| Release | `Tools/updates/release.sh` (signs, notarizes, writes the feed into `Website/public`) |
+| Build everything | `dotnet build YummyOrange.sln` (the WPF app builds on Linux too, thanks to `EnableWindowsTargeting`) |
+| Run the app | `dotnet run --project src/YummyOrange` (Windows) |
+| Tests | `dotnet test tests/YummyOrange.Core.Tests` (needs `ffmpeg` on PATH) |
+| Run without the app | `dotnet run --project src/YummyOrange.Cli -- --list f.png`, `--convert jpg f.heic`, `--tool trim --opt start=1 f.mp4` |
+| Release | see *Releasing* below; CI does the building |
+
+## Projects
+
+| Project | What |
+|---|---|
+| `src/YummyOrange.Core` | The engine, no Windows APIs (net8.0): what the wheels offer and the work itself. Tested on Linux and Windows. |
+| `src/YummyOrange` | The Windows app: tray, gesture, wheel, prompts, results shelf, and `WindowsPlatform` (PDF rendering, HEIC, clipboard). |
+| `src/YummyOrange.Cli` | `yo`, the command line. |
+| `tests/YummyOrange.Core.Tests` | xUnit tests; most run real ffmpeg on small generated files. |
 
 ## How a drop works
 
-`DragMonitor` (drag pasteboard + keys) → `WheelOverlay` → `Registry` (`Extensions.swift`) lists the petals →
-`JobRunner` (`Jobs.swift`) runs one off the main thread → `ResultsPresenter` (`ResultsShelf.swift`) shows the new files.
+`GestureMonitor` (low-level mouse and keyboard hooks: a key tapped during a drag) → `WheelWindow` (a non-activating
+drop target under the pointer; `DropData` reads files or a browser link) → `Registry.For(wheel, items)` lists the petals
+→ `JobController` asks the command's `Fields` (`AskWindow`), runs `JobRunner` off the UI thread, fetches a missing
+helper with `ToolInstaller` after asking, and shows it all on `ResultsShelf`.
 
-A feature is one `FeatureModule` in its own file, listed in `Registry.modules`. It gives `WheelCommand`s (petals), and
-optionally a launch hook, menu items, a `snapshot` and a `selfTest`. `run` works from options alone, so the command line
-does what the window does.
+A petal is one `Command` in `Commands.cs`: `Applies` (cheap, runs while the wheel opens), optional `Fields`, and `Run`,
+which must work from options alone with a default for every key, so `yo` does what the wheel does. Per-file commands get
+one item at a time; `Combines` ones get them all.
 
-## Files in `Sources/DropWheel`
+## Engine files (`src/YummyOrange.Core`)
 
-| Files | What |
+| File | What |
 |---|---|
-| `AppDelegate`, `AppShell*`, `Settings*`, `MenuBarIcon`, `Updater` | app, menu, settings, updates (Ed25519-signed feed) |
-| `DragMonitor`, `HoldKeyTap`, `Wheel*`, `Theme*` | the gesture, the wheel, its looks and sounds |
-| `Converter`, `FFmpeg*`, `Formats`, `MoreFormats`, `TargetSize` | images (ImageIO), audio and video (ffmpeg) |
-| `PDFEdit*`, `PDFContentRuns`, `PDFObject*` | Edit PDF: parser, runs and lines, fonts, moving, the check before saving |
-| `PDFTools`, `PDFExtras*`, `PDFOrganizer`, `PDFSVG*` | other PDF tools |
-| `TextDocuments*`, `Markdown*`, `EPUB*`, `EbooksAndPages*`, `Pages*`, `PPT*`, `XLS*`, `ODS*`, `Spreadsheets*`, `CSVCodec` | documents, read and written by our own code |
-| `Zip`, `Archives` | archives |
-| `Image*` | Adjust, Annotate, Crop, Redact, Add Background |
-| `Media*` | audio and video editors: Trim, Split, Merge, Bleep, Speed, Crop, Redact, Snapshot |
-| `LinkDownload` | videos from links (yt-dlp, fetched on first use) |
-| `Clothesline*` | the string of files under the notch: `Engine` (physics and timing, no windows), `View`, `Clothesline` (panel, pointer), `Shots` and `Screenshots` (screenshots), `Hanging` (always or on hover) |
-| `Shelf*`, `ResultsShelf` | the shelf, and where new files show |
-| `Welcome*` | the tour |
-| `*Tests`, `*SelfTest` | self-tests, debug builds only |
-
-`Website/public` is yummyorange.com (Vercel, on push to `main`). `Website/tools/make-guides.py` writes its guides.
+| `Kinds` | what an item is (by extension, or a web link) |
+| `Commands`, `JobRunner`, `Options` | petals, running them, their options and time text |
+| `Converter`, `MediaTools`, `Ffmpeg` | pictures, video and sound through ffmpeg (args as lists, never a shell) |
+| `PdfTools` | PDFsharp: pictures to PDF, merge, split, pages, rotate, compress; pages to pictures via `IPlatform` |
+| `Archives` | zip, extract (zip-slip safe) |
+| `LinkDownload`, `ToolInstaller`, `Tools` | yt-dlp; fetching ffmpeg/yt-dlp with checksum checks; finding and running helpers |
+| `OutputPaths`, `Platform` | where results go ("name 2.ext", never overwrite); what only the app can do |
 
 ## Rules
 
-- The input file is never changed: results are new files next to it.
-- Edit PDF saves only what its check accepts (`PDFEditVerify`): nothing else on the page may move.
-- Nothing blocks the main thread, and nothing polls that an event can tell.
-- A self-test never touches real settings, the clipboard, the Desktop or the screen.
-- Test what you changed; a fix comes with a check that fails without it.
-- Few words, in the app and here: no new documents, no tooltips, no blurbs.
+- The input is never changed: results are new files next to it (Downloads when that folder can't be written).
+- Nothing blocks the UI thread. The OLE `Drop` handler returns at once and does the work afterwards.
+- The hooks only look; they never swallow a key or a click.
+- Nothing goes online unless the user asked: helper downloads (after a prompt), a dropped link, Check for Updates.
+- Helpers are downloaded only from their publishers and must match the published SHA-256.
+- Don't upgrade PDFsharp past 6.2.x: 6.3 and later are AGPL; this project is MIT.
+- Never commit personal data, keys, signing certificates or fetched binaries (`.gitignore` covers the usual ones).
+- Test what you change; a fix comes with a test that fails without it.
+- Few words in the app: short labels, no blurbs.
+
+## Releasing (Semantic Versioning)
+
+The version lives in one place: `<Version>` in `Directory.Build.props`. Tags are `vMAJOR.MINOR.PATCH` (optionally
+`-pre.N`): MAJOR for breaking changes, MINOR for features, PATCH for fixes.
+
+1. Move the `[Unreleased]` notes in `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading and update the links at the bottom.
+2. Set `<Version>X.Y.Z</Version>` in `Directory.Build.props`.
+3. Commit to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+`.github/workflows/release.yml` checks the tag against the version and the changelog, runs the tests, builds x64 and
+ARM64 downloads (self-contained, and small ones that need .NET), writes `SHA256SUMS.txt`, and publishes the GitHub
+release with that version's changelog section as its notes.

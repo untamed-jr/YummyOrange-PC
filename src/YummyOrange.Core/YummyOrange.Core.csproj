@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>YummyOrange.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Stay on 6.2.x: PDFsharp 6.3 and later are AGPL, this project is MIT. -->
+    <PackageReference Include="PDFsharp" Version="[6.2.4]" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="YummyOrange.Core.Tests" />
+  </ItemGroup>
+</Project>
