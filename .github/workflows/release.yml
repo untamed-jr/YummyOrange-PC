@@ -1,14 +1,13 @@
 name: Release
 
-# Push a tag like v1.2.3 (Semantic Versioning, matching <Version> in Directory.Build.props) to build and publish a release.
+# Publishes the version in Directory.Build.props (Semantic Versioning) as release vX.Y.Z. Either:
+#   - Actions → Release → Run workflow (on main): creates the tag and the release, or
+#   - push a tag vX.Y.Z that matches that version.
+# Running it again for a version that is already released rebuilds and replaces its downloads.
 on:
   push:
     tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
   workflow_dispatch:
-    inputs:
-      tag:
-        description: "Existing tag to (re)build, e.g. v0.1.0"
-        required: true
 
 permissions:
   contents: write
@@ -16,30 +15,29 @@ permissions:
 jobs:
   release:
     runs-on: windows-latest
-    env:
-      TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.TAG }}
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
 
-      - name: Check the tag is SemVer and matches the project version
+      - name: Check the version is SemVer, matches the tag, and has changelog notes
         shell: pwsh
         run: |
-          $tag = $env:TAG
-          if ($tag -notmatch '^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$') {
-            throw "Tag '$tag' is not Semantic Versioning (vMAJOR.MINOR.PATCH[-pre][+build])."
-          }
           [xml]$props = Get-Content Directory.Build.props
-          $version = $props.Project.PropertyGroup.Version
-          if ("v$version" -ne $tag) { throw "Tag $tag doesn't match <Version>$version</Version> in Directory.Build.props." }
+          $version = "$($props.Project.PropertyGroup.Version)".Trim()
+          $tag = "v$version"
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne $tag) {
+            throw "Tag $($env:GITHUB_REF_NAME) doesn't match <Version>$version</Version> in Directory.Build.props."
+          }
+          if ($tag -notmatch '^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$') {
+            throw "Version '$version' is not Semantic Versioning (MAJOR.MINOR.PATCH[-pre][+build])."
+          }
           if (-not (Select-String -Path CHANGELOG.md -Pattern "^## \[$([regex]::Escape($version))\]" -Quiet)) {
             throw "CHANGELOG.md has no '## [$version]' section."
           }
           "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Install ffmpeg (for the tests)
         run: choco install ffmpeg -y --no-progress
@@ -98,5 +96,6 @@ jobs:
             gh release edit $env:TAG --notes-file notes.md
             gh release upload $env:TAG (Get-ChildItem dist/*).FullName --clobber
           } else {
-            gh release create $env:TAG (Get-ChildItem dist/*).FullName --title "YummyOrange for PC $env:TAG" --notes-file notes.md --verify-tag @extra
+            # Creates the tag on this commit when it doesn't exist yet (Run workflow), or uses the pushed tag.
+            gh release create $env:TAG (Get-ChildItem dist/*).FullName --title "YummyOrange for PC $env:TAG" --notes-file notes.md --target $env:GITHUB_SHA @extra
           }

@@ -66,8 +66,9 @@ The version lives in one place: `<Version>` in `Directory.Build.props`. Tags are
 
 1. Move the `[Unreleased]` notes in `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading and update the links at the bottom.
 2. Set `<Version>X.Y.Z</Version>` in `Directory.Build.props`.
-3. Commit to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. Commit to `main`, then either click **Actions → Release → Run workflow** (on `main`; it creates the tag), or
+   `git tag vX.Y.Z && git push origin vX.Y.Z`.
 
-`.github/workflows/release.yml` checks the tag against the version and the changelog, runs the tests, builds x64 and
+`.github/workflows/release.yml` checks the version is SemVer, matches the tag and has changelog notes, runs the tests, builds x64 and
 ARM64 downloads (self-contained, and small ones that need .NET), writes `SHA256SUMS.txt`, and publishes the GitHub
 release with that version's changelog section as its notes.
