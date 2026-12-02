@@ -13,6 +13,10 @@ While the version is 0.x, the app is new and minor versions may still change beh
 
 ## [0.1.2] - 2026-12-02
 
+### Added
+
+- **Report a Bug…** in the tray menu opens a bug report form on GitHub and shows the log file to attach.
+
 ### Changed
 
 - The About window now has a Credits section naming Razmik Gasparyan (untamed-jr) as the maker of the Windows version, alongside Furqan Ali as the creator of the original Mac app, and shows "Windows version by Razmik Gasparyan" under the app name.

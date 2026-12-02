@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in YummyOrange for PC didn't work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please don't paste anything private (names, paths with personal info, or file contents you wouldn't share publicly).
+  - type: input
+    id: version
+    attributes:
+      label: YummyOrange for PC version
+      description: Tray icon → About YummyOrange for PC.
+      placeholder: "0.1.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows version
+      options: [Windows 11, Windows 10, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: download
+    attributes:
+      label: Which download?
+      options: [win-x64, win-x64-needs-dotnet, win-arm64, win-arm64-needs-dotnet, Built from source]
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: For example, "dragged an .mp4, tapped Ctrl, dropped on Trim".
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: Tray → Report a Bug… shows the log file. You can also open `%LOCALAPPDATA%\YummyOrange\log.txt`. Paste the relevant part here, or drag the file in. Screenshots help too.
+      render: text

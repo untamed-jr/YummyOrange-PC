@@ -13,6 +13,7 @@ namespace YummyOrange;
 internal static class Updater
 {
     public const string Repo = "untamed-jr/YummyOrange-PC";
+    public static string BugReportPage => $"https://github.com/{Repo}/issues/new?template=bug_report.yml&version={Current}";
     public static string ReleasesPage => $"https://github.com/{Repo}/releases/latest";
 
     public static Version Current

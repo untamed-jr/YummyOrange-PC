@@ -51,6 +51,7 @@ internal sealed class Tray : IDisposable
         });
         menu.Items.Add(helpers);
         menu.Items.Add("Check for Updates…", null, async (_, _) => await Updater.CheckAsync());
+        menu.Items.Add("Report a Bug…", null, (_, _) => Try(ReportBug));
         menu.Items.Add("About YummyOrange for PC", null, (_, _) => new AboutWindow().Show());
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Quit", null, (_, _) => app.Quit());
@@ -93,5 +94,13 @@ internal sealed class Tray : IDisposable
         disposed = true;
         icon.Visible = false;
         icon.Dispose();
+    }
+
+    /// <summary>Opens the bug form on GitHub, and shows the log file (if any) so it can be attached.</summary>
+    static void ReportBug()
+    {
+        Process.Start(new ProcessStartInfo(Updater.BugReportPage) { UseShellExecute = true });
+        if (File.Exists(App.LogPath))
+            Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{App.LogPath}\"") { UseShellExecute = true });
     }
 }

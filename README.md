@@ -50,6 +50,10 @@ The first time you convert a picture, video or sound, YummyOrange asks before do
 
 Everything runs on your PC. YummyOrange for PC has no account, no analytics and no uploads. It only goes online to download ffmpeg or yt-dlp (after asking), to save a link you dropped, or when you click **Check for Updates**.
 
+## Found a bug?
+
+Tray icon → **Report a Bug…** opens a [bug report](https://github.com/untamed-jr/YummyOrange-PC/issues/new?template=bug_report.yml) and shows the log file you can attach. Say what you dropped, which key you tapped and which petal you chose. Ideas for new petals are welcome as [issues](https://github.com/untamed-jr/YummyOrange-PC/issues) too.
+
 ## Command line
 
 `yo` does everything the wheel does:

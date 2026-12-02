@@ -182,13 +182,14 @@ public partial class App : Application
         });
     }
 
+    internal static string LogPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "YummyOrange", "log.txt");
+
     internal static void Log(Exception ex)
     {
         try
         {
-            var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "YummyOrange");
-            Directory.CreateDirectory(dir);
-            var path = Path.Combine(dir, "log.txt");
+            var path = LogPath;
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             if (File.Exists(path) && new FileInfo(path).Length > 512 * 1024) File.Delete(path);
             File.AppendAllText(path, $"{DateTime.Now:u} {ex}\n\n");
         }
