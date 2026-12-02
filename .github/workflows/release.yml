@@ -81,7 +81,7 @@ jobs:
           $notes += ''
           $notes += '**Which download?** `YummyOrange-…-win-x64.zip` runs on any 64-bit Windows 10/11 PC with nothing else to install. The `-needs-dotnet` zips are much smaller but need the free [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0), and include the `yo` command-line tool. Use `arm64` on Windows on ARM. Check downloads against `SHA256SUMS.txt`.'
           $notes += ''
-          $notes += 'YummyOrange for PC is an unofficial Windows port of [YummyOrange](https://github.com/furqan4545/yummyorange) by Furqan Ali (Epoxlab LLC), brought to the PC by [untamed-jr](https://github.com/untamed-jr).'
+          $notes += 'YummyOrange for PC is an unofficial Windows port of [YummyOrange](https://github.com/furqan4545/yummyorange) by Furqan Ali (Epoxlab LLC), brought to the PC by [Raz Gasparyan (untamed-jr)](https://github.com/untamed-jr).'
           $notes | Out-File -Encoding utf8 notes.md
 
       - name: Create or update the GitHub release
