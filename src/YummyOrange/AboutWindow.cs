@@ -22,10 +22,10 @@ internal sealed class AboutWindow : Window
         stack.Children.Add(new Image { Source = new BitmapImage(new Uri("pack://application:,,,/Assets/icon-256.png")), Width = 72, Height = 72 });
         stack.Children.Add(new TextBlock { Text = "YummyOrange for PC", FontSize = 20, FontWeight = FontWeights.SemiBold, Foreground = Theme.Text, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 10, 0, 0) });
         stack.Children.Add(new TextBlock { Text = $"Version {Updater.Current}", Foreground = Theme.SubText, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 2, 0, 14) });
-        stack.Children.Add(new TextBlock { Text = "Windows version by Raz Gasparyan", FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = Theme.Pink, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 14) });
+        stack.Children.Add(new TextBlock { Text = "Windows version by Razmik Gasparyan", FontSize = 13, FontWeight = FontWeights.SemiBold, Foreground = Theme.Pink, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 14) });
         stack.Children.Add(Para("Drag a file. Tap a key. Drop it on the wheel."));
         stack.Children.Add(new TextBlock { Text = "CREDITS", FontSize = 11, FontWeight = FontWeights.SemiBold, Foreground = Theme.SubText, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 6, 0, 8) });
-        stack.Children.Add(Credit("Made the Windows version (untamed-jr)", Link("Raz Gasparyan", "https://github.com/untamed-jr")));
+        stack.Children.Add(Credit("Made the Windows version (untamed-jr)", Link("Razmik Gasparyan", "https://github.com/untamed-jr")));
         stack.Children.Add(Credit("Created the original Mac app and the idea (Epoxlab LLC)", Link("Furqan Ali", "https://github.com/furqan4545/yummyorange")));
         stack.Children.Add(Para("YummyOrange for PC is an unofficial port of ",
             Link("YummyOrange", "https://github.com/furqan4545/yummyorange"),

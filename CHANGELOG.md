@@ -15,8 +15,8 @@ While the version is 0.x, the app is new and minor versions may still change beh
 
 ### Changed
 
-- The About window now has a Credits section naming Raz Gasparyan (untamed-jr) as the maker of the Windows version, alongside Furqan Ali as the creator of the original Mac app, and shows "Windows version by Raz Gasparyan" under the app name.
-- The README, LICENSE, release notes and file properties now credit Raz Gasparyan by name.
+- The About window now has a Credits section naming Razmik Gasparyan (untamed-jr) as the maker of the Windows version, alongside Furqan Ali as the creator of the original Mac app, and shows "Windows version by Razmik Gasparyan" under the app name.
+- The README, LICENSE, release notes and file properties now credit Razmik Gasparyan by name.
 
 ## [0.1.1] - 2026-12-01
 
