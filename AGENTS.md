@@ -62,7 +62,8 @@ one item at a time; `Combines` ones get them all.
 ## Releasing (Semantic Versioning)
 
 The version lives in one place: `<Version>` in `Directory.Build.props`. Tags are `vMAJOR.MINOR.PATCH` (optionally
-`-pre.N`): MAJOR for breaking changes, MINOR for features, PATCH for fixes.
+`-pre.N`): MAJOR for breaking changes (2.0.0), MINOR for features (1.1.0), PATCH for fixes (1.0.1). 1.0.0 is the first
+stable release; the 0.1.x tags were previews.
 
 1. Move the `[Unreleased]` notes in `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading and update the links at the bottom.
 2. Set `<Version>X.Y.Z</Version>` in `Directory.Build.props`.

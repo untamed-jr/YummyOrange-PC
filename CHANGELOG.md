@@ -3,13 +3,25 @@
 All notable changes to YummyOrange for PC are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 
-- **MAJOR** for changes that break how you use it (a removed petal, a changed `yo` option),
-- **MINOR** for new features (a new petal, wheel or tool),
-- **PATCH** for fixes.
+- **MAJOR** (2.0.0) for changes that break how you use it (a removed petal, a changed `yo` option),
+- **MINOR** (1.1.0) for new features (a new petal, wheel or tool),
+- **PATCH** (1.0.1) for bug fixes.
 
-While the version is 0.x, the app is new and minor versions may still change behaviour.
+The 0.1.x versions were early previews. 1.0.0 is the first stable release.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-02
+
+The first stable release of YummyOrange for PC, made by Razmik Gasparyan (untamed-jr) from [YummyOrange](https://github.com/furqan4545/yummyorange), the Mac app by Furqan Ali. It has everything from the 0.1.x previews:
+
+- **The wheel:** drag files and tap **Shift** (Convert), **Ctrl** (Tools) or **Alt** (Actions), then drop on a petal. The drop pad (click the tray icon) and Explorer's **Send To** open the same wheel to click.
+- **Convert** pictures (including HEIC and PDF pages), videos, sound, and links to a video or song.
+- **Tools:** Compress, Compress to a size, Resize, Trim, Speed, Rotate, Black & White, Mute, Snapshot, Even Volume, Merge, Split and Pick PDF pages, Extract archives.
+- **Actions:** Zip, Copy Path, Copy Picture, Float, Remove Details.
+- **Report a Bug…** in the tray, Check for Updates, Start with Windows, and the `yo` command-line tool.
+
+No changes since 0.1.2 apart from the version number.
 
 ## [0.1.2] - 2026-12-02
 
@@ -49,7 +61,8 @@ The first Windows version of [YummyOrange](https://github.com/furqan4545/yummyor
 - Start with Windows, Check for Updates (on request only), About with credits to the original.
 - Engine tests on Linux and Windows, and a release workflow that builds x64 and ARM64 downloads from a SemVer tag.
 
-[Unreleased]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.2...v1.0.0
 [0.1.2]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/untamed-jr/YummyOrange-PC/releases/tag/v0.1.0
