@@ -11,6 +11,12 @@ While the version is 0.x, the app is new and minor versions may still change beh
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-02
+
+### Changed
+
+- The About window now has a Credits section listing untamed-jr as the maker of the Windows version, alongside Furqan Ali as the creator of the original Mac app. It also shows "Windows version by untamed-jr" under the app name.
+
 ## [0.1.1] - 2026-12-01
 
 ### Changed
@@ -38,6 +44,7 @@ The first Windows version of [YummyOrange](https://github.com/furqan4545/yummyor
 - Start with Windows, Check for Updates (on request only), About with credits to the original.
 - Engine tests on Linux and Windows, and a release workflow that builds x64 and ARM64 downloads from a SemVer tag.
 
-[Unreleased]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/untamed-jr/YummyOrange-PC/releases/tag/v0.1.0
