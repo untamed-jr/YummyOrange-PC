@@ -1,17 +1,18 @@
 # Changelog
 
 All notable changes to YummyOrange for PC are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
+and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html), written without a zero patch
+(1.0, not 1.0.0):
 
-- **MAJOR** (2.0.0) for changes that break how you use it (a removed petal, a changed `yo` option),
-- **MINOR** (1.1.0) for new features (a new petal, wheel or tool),
-- **PATCH** (1.0.1) for bug fixes.
+- **MAJOR** (2.0) for changes that break how you use it (a removed petal, a changed `yo` option),
+- **MINOR** (1.1) for new features (a new petal, wheel or tool),
+- **PATCH** (1.0.1, 1.0.2) for bug fixes.
 
-The 0.1.x versions were early previews. 1.0.0 is the first stable release.
+The 0.1.x versions were early previews. 1.0 is the first stable release.
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-02
+## [1.0] - 2026-12-02
 
 The first stable release of YummyOrange for PC, made by Razmik Gasparyan (untamed-jr) from [YummyOrange](https://github.com/furqan4545/yummyorange), the Mac app by Furqan Ali. It has everything from the 0.1.x previews:
 
@@ -19,9 +20,9 @@ The first stable release of YummyOrange for PC, made by Razmik Gasparyan (untame
 - **Convert** pictures (including HEIC and PDF pages), videos, sound, and links to a video or song.
 - **Tools:** Compress, Compress to a size, Resize, Trim, Speed, Rotate, Black & White, Mute, Snapshot, Even Volume, Merge, Split and Pick PDF pages, Extract archives.
 - **Actions:** Zip, Copy Path, Copy Picture, Float, Remove Details.
-- **Report a Bug…** in the tray, Check for Updates, Start with Windows, and the `yo` command-line tool.
+- **Report a Bug…** and **Request a Feature…** in the tray, each opening a form on GitHub. Check for Updates, Start with Windows, and the `yo` command-line tool.
 
-No changes since 0.1.2 apart from the version number.
+New since 0.1.2: **Request a Feature…** in the tray menu, and versions are now shown as 1.0, 1.0.1, 1.1 (no ".0" patch).
 
 ## [0.1.2] - 2026-12-02
 
@@ -61,8 +62,8 @@ The first Windows version of [YummyOrange](https://github.com/furqan4545/yummyor
 - Start with Windows, Check for Updates (on request only), About with credits to the original.
 - Engine tests on Linux and Windows, and a release workflow that builds x64 and ARM64 downloads from a SemVer tag.
 
-[Unreleased]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.2...v1.0.0
+[Unreleased]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.0...HEAD
+[1.0]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.2...v1.0
 [0.1.2]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/untamed-jr/YummyOrange-PC/releases/tag/v0.1.0

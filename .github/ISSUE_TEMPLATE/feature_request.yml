@@ -1,0 +1,27 @@
+name: Feature request
+description: Ask for a new format, petal, tool, or anything that would make YummyOrange for PC better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like it to do?
+      description: For example, "a petal that turns a video into a WebP", or "let me pick where results are saved".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help you?
+      description: What are you doing today, and what gets in the way?
+  - type: dropdown
+    id: wheel
+    attributes:
+      label: Where would it fit?
+      options: [Convert wheel (Shift), Tools wheel (Ctrl), Actions wheel (Alt), Tray menu or settings, Not sure]
+  - type: checkboxes
+    id: mac
+    attributes:
+      label: The Mac app
+      options:
+        - label: The original Mac app (YummyOrange by Furqan Ali) already does this.

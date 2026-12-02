@@ -52,6 +52,7 @@ internal sealed class Tray : IDisposable
         menu.Items.Add(helpers);
         menu.Items.Add("Check for Updates…", null, async (_, _) => await Updater.CheckAsync());
         menu.Items.Add("Report a Bug…", null, (_, _) => Try(ReportBug));
+        menu.Items.Add("Request a Feature…", null, (_, _) => Try(() => Process.Start(new ProcessStartInfo(Updater.FeatureRequestPage) { UseShellExecute = true })));
         menu.Items.Add("About YummyOrange for PC", null, (_, _) => new AboutWindow().Show());
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Quit", null, (_, _) => app.Quit());

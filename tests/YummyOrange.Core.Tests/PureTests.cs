@@ -175,3 +175,28 @@ public class PureTests
             Assert.All(c.Fields!(["C:/a/x.mp4"]), f => Assert.NotNull(f.Default));
     }
 }
+
+public class VersionTextTests
+{
+    [Theory]
+    [InlineData("1.0", "1.0")]
+    [InlineData("v1.0", "1.0")]
+    [InlineData("1.0.0", "1.0")]
+    [InlineData("1.0.1", "1.0.1")]
+    [InlineData("1.1", "1.1")]
+    [InlineData("v2.3.4-pre.1+abc", "2.3.4")]
+    [InlineData("1.0+0123abcd", "1.0")]
+    public void Drops_a_zero_patch(string text, string shown) => Assert.Equal(shown, VersionText.Format(VersionText.Parse(text)!));
+
+    [Fact]
+    public void Missing_patch_compares_as_zero()
+    {
+        Assert.Equal(VersionText.Parse("1.0"), VersionText.Parse("1.0.0"));
+        Assert.True(VersionText.Parse("v1.0.1") > VersionText.Parse("1.0"));
+        Assert.True(VersionText.Parse("1.1") > VersionText.Parse("1.0.9"));
+        Assert.True(VersionText.Parse("v1.0") > VersionText.Parse("v0.1.2"));
+    }
+
+    [Fact]
+    public void Rejects_junk() => Assert.Null(VersionText.Parse("latest"));
+}

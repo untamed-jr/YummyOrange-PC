@@ -61,15 +61,17 @@ one item at a time; `Combines` ones get them all.
 
 ## Releasing (Semantic Versioning)
 
-The version lives in one place: `<Version>` in `Directory.Build.props`. Tags are `vMAJOR.MINOR.PATCH` (optionally
-`-pre.N`): MAJOR for breaking changes (2.0.0), MINOR for features (1.1.0), PATCH for fixes (1.0.1). 1.0.0 is the first
+The version lives in one place: `<Version>` in `Directory.Build.props`. It is Semantic Versioning written without a
+zero patch: `MAJOR.MINOR`, plus `.PATCH` only when the patch isn't 0. So 1.0, then 1.0.1 and 1.0.2 for fixes, 1.1 for
+new features (back to no patch), 2.0 for breaking changes. Never write 1.0.0 or 1.1.0. Tags are the same with a `v`
+(`v1.0`, `v1.0.1`), optionally with `-pre.N`. Comparisons treat a missing patch as 0 (`VersionText`). 1.0 is the first
 stable release; the 0.1.x tags were previews.
 
-1. Move the `[Unreleased]` notes in `CHANGELOG.md` under a new `## [X.Y.Z] - YYYY-MM-DD` heading and update the links at the bottom.
-2. Set `<Version>X.Y.Z</Version>` in `Directory.Build.props`.
+1. Move the `[Unreleased]` notes in `CHANGELOG.md` under a new `## [X.Y] - YYYY-MM-DD` (or `[X.Y.Z]`) heading and update the links at the bottom.
+2. Set `<Version>X.Y</Version>` (or `X.Y.Z`) in `Directory.Build.props`.
 3. Commit to `main`, then either click **Actions → Release → Run workflow** (on `main`; it creates the tag), or
-   `git tag vX.Y.Z && git push origin vX.Y.Z`.
+   `git tag vX.Y && git push origin vX.Y`.
 
-`.github/workflows/release.yml` checks the version is SemVer, matches the tag and has changelog notes, runs the tests, builds x64 and
+`.github/workflows/release.yml` checks the version format, that it matches the tag and has changelog notes, runs the tests, builds x64 and
 ARM64 downloads (self-contained, and small ones that need .NET), writes `SHA256SUMS.txt`, and publishes the GitHub
 release with that version's changelog section as its notes.
