@@ -11,7 +11,7 @@ docs introduce themselves.
 |---|---|
 | Build everything | `dotnet build YummyOrange.sln` (the WPF app builds on Linux too, thanks to `EnableWindowsTargeting`) |
 | Run the app | `dotnet run --project src/YummyOrange` (Windows) |
-| Tests | `dotnet test tests/YummyOrange.Core.Tests` (needs `ffmpeg` on PATH) |
+| Tests | `dotnet test tests/YummyOrange.Core.Tests` (needs `ffmpeg` on PATH); `tests/YummyOrange.Windows.Tests` on Windows only |
 | Run without the app | `dotnet run --project src/YummyOrange.Cli -- --list f.png`, `--convert jpg f.heic`, `--tool trim --opt start=1 f.mp4` |
 | Release | see *Releasing* below; CI does the building |
 
@@ -23,6 +23,7 @@ docs introduce themselves.
 | `src/YummyOrange` | The Windows app: tray, gesture, wheel, prompts, results shelf, and `WindowsPlatform` (PDF rendering, HEIC, clipboard). |
 | `src/YummyOrange.Cli` | `yo`, the command line. |
 | `tests/YummyOrange.Core.Tests` | xUnit tests; most run real ffmpeg on small generated files. |
+| `tests/YummyOrange.Windows.Tests` | Tests of `WindowsPlatform` (text recognition, PDF rendering) against real Windows APIs; CI runs them on Windows. |
 
 ## How a drop works
 
@@ -44,6 +45,7 @@ one item at a time; `Combines` ones get them all.
 | `Converter`, `MediaTools`, `Ffmpeg` | pictures, video and sound through ffmpeg (args as lists, never a shell) |
 | `PdfTools` | PDFsharp: pictures to PDF, merge, split, pages, rotate, compress; pages to pictures via `IPlatform` |
 | `Archives` | zip, extract (zip-slip safe) |
+| `PictureText` | Copy Text: words from pictures and PDF pages through `IPlatform.RecognizeText` (Windows OCR) |
 | `LinkDownload`, `ToolInstaller`, `Tools` | yt-dlp; fetching ffmpeg/yt-dlp with checksum checks; finding and running helpers |
 | `OutputPaths`, `Platform` | where results go ("name 2.ext", never overwrite); what only the app can do |
 

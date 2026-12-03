@@ -12,6 +12,13 @@ The 0.1.x versions were early previews. 1.0 is the first stable release.
 
 ## [Unreleased]
 
+## [1.1] - 2026-12-03
+
+### Added
+
+- **Copy Text** on the Actions wheel (Alt): drop a screenshot, a photo of a page, or a PDF (scanned or not) and its words land on your clipboard. It uses Windows' built-in text recognition, works offline, reads several files at once in order, and copes with small screenshot text and transparent backgrounds.
+- Quick actions such as Copy Text now show a progress card with Cancel when they take more than a moment.
+
 ## [1.0] - 2026-12-02
 
 The first stable release of YummyOrange for PC, made by Razmik Gasparyan (untamed-jr) from [YummyOrange](https://github.com/furqan4545/yummyorange), the Mac app by Furqan Ali. It has everything from the 0.1.x previews:
@@ -62,7 +69,8 @@ The first Windows version of [YummyOrange](https://github.com/furqan4545/yummyor
 - Start with Windows, Check for Updates (on request only), About with credits to the original.
 - Engine tests on Linux and Windows, and a release workflow that builds x64 and ARM64 downloads from a SemVer tag.
 
-[Unreleased]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.0...HEAD
+[Unreleased]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.1...HEAD
+[1.1]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.0...v1.1
 [1.0]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.2...v1.0
 [0.1.2]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.0...v0.1.1

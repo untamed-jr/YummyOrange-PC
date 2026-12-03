@@ -30,7 +30,9 @@ No drag handy? Click the tray icon for the **drop pad**, or turn on **Send To** 
 |---|---|---|---|---|---|
 | **Convert** (Shift) | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, ICO, PDF | MP4, MOV, MKV, WebM, AVI, WMV, GIF, MP3, M4A, WAV | MP3, M4A, WAV, FLAC, OGG, Opus, WMA | PNG, JPG (every page) | ZIP |
 | **Tools** (Ctrl) | Compress, Compress to…, Resize…, Rotate, Black & White | Compress, Compress to…, Resize…, Trim…, Speed…, Rotate, Mute, Snapshot…, Merge | Compress, Compress to…, Trim…, Speed…, Even Volume, Merge | Compress, Merge, Split Pages, Pick Pages…, Rotate | Extract (ZIP, TAR, TGZ, GZ, 7Z, RAR) |
-| **Actions** (Alt) | Float, Copy Picture, Remove Details | Remove Details | Remove Details | | Zip, Copy Path |
+| **Actions** (Alt) | Copy Text, Float, Copy Picture, Remove Details | Remove Details | Remove Details | Copy Text | Zip, Copy Path |
+
+**Copy the text out of anything.** Drop a screenshot, a photo of a page or a scanned PDF on **Copy Text** (Alt) and the words are on your clipboard, ready to paste. It uses Windows' own text recognition, so it works offline and nothing is uploaded.
 
 **Save a video from a link.** Drag a YouTube, X, Instagram, TikTok, Vimeo… link out of your browser, tap Shift, and drop it on MP4, MP3, M4A or WAV. It lands in Downloads.
 

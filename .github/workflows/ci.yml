@@ -37,6 +37,8 @@ jobs:
         run: dotnet build YummyOrange.sln -c Release
       - name: Test
         run: dotnet test tests/YummyOrange.Core.Tests -c Release --no-build --logger "console;verbosity=normal"
+      - name: Test what only Windows does (text recognition, PDF rendering)
+        run: dotnet test tests/YummyOrange.Windows.Tests -c Release --no-build --logger "console;verbosity=normal"
       - name: Publish (check that it packs)
         run: dotnet publish src/YummyOrange -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:DebugType=None -o out/app
       - uses: actions/upload-artifact@v4

@@ -20,6 +20,9 @@
     <EmbeddedResource Include="Assets\YummyOrange.ico" LogicalName="YummyOrange.ico" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="YummyOrange.Windows.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\YummyOrange.Core\YummyOrange.Core.csproj" />
   </ItemGroup>
 </Project>

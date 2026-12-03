@@ -33,16 +33,29 @@ internal sealed class JobController(ResultsShelf shelf)
         var cts = new CancellationTokenSource();
         var quiet = command.DoneMessage != null;
         JobCard? card = quiet ? null : shelf.Start(Title(command, items), cts);
-        var progress = new Progress<double>(p => card?.Report(p));
+        double last = 0;
+        var progress = new Progress<double>(p => { last = p; card?.Report(p); });
         while (true)
         {
             try
             {
-                var result = await Task.Run(() => JobRunner.RunAsync(command, items, options, progress, cts.Token));
+                var job = Task.Run(() => JobRunner.RunAsync(command, items, options, progress, cts.Token));
+                // A quiet action (copy, float) shows no card, unless it takes long enough to want a progress bar and Cancel.
+                if (card == null && await Task.WhenAny(job, Task.Delay(700)) != job)
+                {
+                    card = shelf.Start(Title(command, items), cts);
+                    card.Report(last);
+                }
+                var result = await job;
                 if (card == null)
                 {
                     if (result.Errors.Count > 0) shelf.Start(command.PlainTitle, cts).Finish([], result.Errors);
                     else if (!string.IsNullOrEmpty(command.DoneMessage)) shelf.Toast(command.DoneMessage);
+                }
+                else if (quiet && result.Outputs.Count == 0 && result.Errors.Count == 0)
+                {
+                    if (!string.IsNullOrEmpty(command.DoneMessage)) card.SetTitle(command.DoneMessage);
+                    card.Finish([], [], quick: true);
                 }
                 else card.Finish(result.Outputs, result.Errors);
                 return;

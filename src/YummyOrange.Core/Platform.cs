@@ -11,6 +11,10 @@ public interface IPlatform
     /// <summary>Decodes a picture ffmpeg can't read (HEIC on Windows, through the system's codecs) to a PNG. Null when it can't.</summary>
     Task<string?> DecodeImageToPng(string image, string outDir, CancellationToken ct);
 
+    /// <summary>Reads the text in a picture (offline, Windows' built-in text recognition). Null when this platform can't.
+    /// The task fails when the picture can't be decoded, and gives "" when there's no text.</summary>
+    Task<string>? RecognizeText(string image, CancellationToken ct);
+
     void CopyText(string text);
     /// <summary>Puts a picture on the clipboard; false when unsupported.</summary>
     bool CopyImage(string image);
@@ -23,6 +27,7 @@ public sealed class ConsolePlatform : IPlatform
 {
     public Task<IReadOnlyList<string>>? RenderPdf(string pdf, string format, double scale, string outDir, IProgress<double>? progress, CancellationToken ct) => null;
     public Task<string?> DecodeImageToPng(string image, string outDir, CancellationToken ct) => Task.FromResult<string?>(null);
+    public Task<string>? RecognizeText(string image, CancellationToken ct) => null;
     public void CopyText(string text) => Console.WriteLine(text);
     public bool CopyImage(string image) => false;
     public bool Float(string image) => false;

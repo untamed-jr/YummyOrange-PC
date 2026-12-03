@@ -235,6 +235,16 @@ public static class Registry
         };
         yield return new Command
         {
+            Wheel = Wheel.Actions, Id = "copy-text", Title = "Copy Text", Combines = true, DoneMessage = "Text copied",
+            Applies = items => Each(items, MediaKind.Image, MediaKind.Pdf) && items.Count <= 50,
+            Run = async (items, _, p, ct) =>
+            {
+                Platform.Current.CopyText(await PictureText.ReadAsync(items, p, ct).ConfigureAwait(false));
+                return [];
+            },
+        };
+        yield return new Command
+        {
             Wheel = Wheel.Actions, Id = "float", Title = "Float", Combines = true, DoneMessage = "",
             Applies = items => Each(items, MediaKind.Image) && items.Count <= 8,
             Run = (items, _, _, _) =>

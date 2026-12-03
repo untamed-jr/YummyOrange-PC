@@ -44,7 +44,9 @@ jobs:
         run: choco install ffmpeg -y --no-progress
 
       - name: Test
-        run: dotnet test tests/YummyOrange.Core.Tests -c Release --logger "console;verbosity=normal"
+        run: |
+          dotnet test tests/YummyOrange.Core.Tests -c Release --logger "console;verbosity=normal"
+          dotnet test tests/YummyOrange.Windows.Tests -c Release --logger "console;verbosity=normal"
 
       - name: Publish
         shell: pwsh

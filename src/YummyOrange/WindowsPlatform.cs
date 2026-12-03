@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Runtime.InteropServices.WindowsRuntime;
 using YummyOrange.Core;
+using WinImaging = Windows.Graphics.Imaging;
+using WinOcr = Windows.Media.Ocr;
 using WinPdf = Windows.Data.Pdf;
 
 namespace YummyOrange;
@@ -104,6 +107,58 @@ internal sealed class WindowsPlatform : IPlatform
         var result = new TransformedBitmap(frame, t);
         result.Freeze();
         return result;
+    }
+
+    public Task<string>? RecognizeText(string image, CancellationToken ct) => RecognizeTextAsync(image, ct);
+
+    static async Task<string> RecognizeTextAsync(string image, CancellationToken ct)
+    {
+        var engine = WinOcr.OcrEngine.TryCreateFromUserProfileLanguages();
+        if (engine == null)
+            foreach (var language in WinOcr.OcrEngine.AvailableRecognizerLanguages)
+                if ((engine = WinOcr.OcrEngine.TryCreateFromLanguage(language)) != null) break;
+        if (engine == null)
+            throw new UserFacingException("Windows has no text recognition installed. Add a language with Optical character recognition in Settings → Time & language → Language & region.");
+
+        var file = await Windows.Storage.StorageFile.GetFileFromPathAsync(Path.GetFullPath(image));
+        using var stream = await file.OpenAsync(Windows.Storage.FileAccessMode.Read);
+        var decoder = await WinImaging.BitmapDecoder.CreateAsync(stream);
+        ct.ThrowIfCancellationRequested();
+
+        // Small screenshots read better enlarged; Windows refuses anything past MaxImageDimension.
+        var longest = Math.Max(decoder.OrientedPixelWidth, decoder.OrientedPixelHeight);
+        var scale = longest < 1200 ? 2.0 : 1.0;
+        scale = Math.Min(scale, (double)WinOcr.OcrEngine.MaxImageDimension / longest);
+        var transform = new WinImaging.BitmapTransform
+        {
+            ScaledWidth = (uint)Math.Max(1, Math.Floor(decoder.PixelWidth * scale)),
+            ScaledHeight = (uint)Math.Max(1, Math.Floor(decoder.PixelHeight * scale)),
+            InterpolationMode = WinImaging.BitmapInterpolationMode.Fant,
+        };
+        using var bitmap = await decoder.GetSoftwareBitmapAsync(WinImaging.BitmapPixelFormat.Bgra8, WinImaging.BitmapAlphaMode.Straight,
+            transform, WinImaging.ExifOrientationMode.RespectExifOrientation, WinImaging.ColorManagementMode.DoNotColorManage);
+        using var opaque = OnWhite(bitmap);
+        ct.ThrowIfCancellationRequested();
+        var result = await engine.RecognizeAsync(opaque);
+        var lines = new List<string>();
+        foreach (var line in result.Lines) lines.Add(line.Text);
+        return string.Join(Environment.NewLine, lines);
+    }
+
+    /// <summary>Text on a transparent background (logos, stickers) reads as nothing unless it's put on white first.</summary>
+    static WinImaging.SoftwareBitmap OnWhite(WinImaging.SoftwareBitmap bitmap)
+    {
+        var bytes = new byte[bitmap.PixelWidth * bitmap.PixelHeight * 4];
+        bitmap.CopyToBuffer(bytes.AsBuffer());
+        for (var i = 0; i < bytes.Length; i += 4)
+        {
+            int a = bytes[i + 3];
+            if (a == 255) continue;
+            for (var c = 0; c < 3; c++) bytes[i + c] = (byte)((bytes[i + c] * a + 255 * (255 - a)) / 255);
+            bytes[i + 3] = 255;
+        }
+        return WinImaging.SoftwareBitmap.CreateCopyFromBuffer(bytes.AsBuffer(), WinImaging.BitmapPixelFormat.Bgra8,
+            bitmap.PixelWidth, bitmap.PixelHeight, WinImaging.BitmapAlphaMode.Premultiplied);
     }
 
     public void CopyText(string text) => Application.Current.Dispatcher.Invoke(() => Clipboard.SetText(text));

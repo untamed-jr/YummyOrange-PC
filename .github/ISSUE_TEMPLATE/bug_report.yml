@@ -11,7 +11,7 @@ body:
     attributes:
       label: YummyOrange for PC version
       description: Tray icon → About YummyOrange for PC.
-      placeholder: "1.0"
+      placeholder: "1.1"
     validations:
       required: true
   - type: dropdown
