@@ -1,30 +1,106 @@
 <p align="center"><a href="https://github.com/untamed-jr/YummyOrange-PC"><img src="docs/icon-256.png" width="112" alt="YummyOrange for PC"></a></p>
 <h1 align="center">YummyOrange for PC</h1>
 <p align="center"><b>Drag a file. Tap a key. Drop it on the wheel.</b></p>
+
+<p align="center">
+  <a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/github/v/release/untamed-jr/YummyOrange-PC?label=release&color=E2669C" alt="Latest release"></a>
+  <a href="https://github.com/untamed-jr/YummyOrange-PC/releases"><img src="https://img.shields.io/github/downloads/untamed-jr/YummyOrange-PC/total?color=E2669C" alt="Downloads"></a>
+  <a href="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/untamed-jr/YummyOrange-PC/ci.yml?branch=main&label=build" alt="Build status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/untamed-jr/YummyOrange-PC?color=blue" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white" alt="Windows 10 and 11">
+  <img src="https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white" alt=".NET 8">
+</p>
+
 <p align="center"><a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/badge/Download_for_Windows-E2669C?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a></p>
+
 <p align="center">An unofficial Windows port of <a href="https://github.com/furqan4545/yummyorange"><b>YummyOrange</b></a>, the free Mac app by <a href="https://github.com/furqan4545">Furqan Ali</a>,<br>brought to the PC by <a href="https://github.com/untamed-jr">Razmik Gasparyan</a> (untamed-jr).<br>The idea, the wheel, the name and the icon are theirs. Go give the original a ⭐.</p>
 
-**What it does.** Convert, compress, trim and resize photos, videos, audio and PDFs, or save a video from a link, right where you drag it. The new file lands next to the original. It all runs on your PC: no account, no uploads.
+---
 
-**Why.** YummyOrange's creator was tired of opening an app, or worse, a website, every time they needed a JPG instead of a HEIC, a smaller PDF, or the sound out of a video. The same is true on Windows, so here it is for the PC.
-
-**The mission** (from the original, and kept here)
+YummyOrange for PC is a free, open-source Windows tray app for everyday file jobs. Convert, compress, trim and resize photos, videos, audio and PDFs, copy the text out of a screenshot, or save a video from a link, right where you drag the file. The new file lands next to the original. Everything runs on your PC: no account, no uploads, no subscription.
 
 > I believe in making simple tools freely accessible to humanity without covering them with a paywall subscription.
 >
 > — Furqan Ali, creator of YummyOrange
 
-<h3 align="center"><kbd>Shift</kbd> Convert &nbsp;·&nbsp; <kbd>Ctrl</kbd> Tools &nbsp;·&nbsp; <kbd>Alt</kbd> Actions</h3>
+## Contents
 
-## How it works
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Where files are kept](#where-files-are-kept)
+- [Privacy](#privacy)
+- [FAQ and troubleshooting](#faq-and-troubleshooting)
+- [Building from source](#building-from-source)
+- [Contributing](#contributing)
+- [Reporting bugs and requesting features](#reporting-bugs-and-requesting-features)
+- [Security](#security)
+- [Versioning](#versioning)
+- [Roadmap](#roadmap)
+- [Credits](#credits)
+- [License](#license)
 
-1. Start dragging a file (or several, or a video link out of your browser).
-2. While you're still holding it, tap **Shift**, **Ctrl** or **Alt**. A wheel opens around the pointer.
-3. Drop the file on a petal. Tap another key first to switch wheels.
+## Features
+
+- **One gesture for everything.** Drag files and tap <kbd>Shift</kbd>, <kbd>Ctrl</kbd> or <kbd>Alt</kbd>. A wheel opens around the pointer; drop on a petal.
+- **Convert** pictures (including iPhone HEIC), videos, sound and PDF pages to the format you need. Several pictures become one PDF.
+- **Tools:** compress, compress to an exact size, resize, trim, change speed, rotate, black & white, mute, snapshot a frame, even out volume, merge, split and pick PDF pages, extract archives.
+- **Copy Text:** drop a screenshot, a photo of a page or a scanned PDF and the words land on your clipboard. Offline, with Windows' built-in text recognition.
+- **Save from links:** drag a YouTube, X, Instagram, TikTok or Vimeo link out of your browser and save the video or just its sound.
+- **Actions:** zip, copy the file path, copy a picture, float a picture above every window, remove hidden details (metadata).
+- **Never overwrites.** Results are new files next to the original (`photo.png` → `photo.jpg`, `clip (compressed).mp4`, or `clip 2.mp4` if the name is taken).
+- **Results shelf** with progress, Cancel, open, drag the result anywhere, or show it in its folder.
+- **Drop pad and Explorer's Send To menu** for when dragging isn't handy.
+- **`yo` command line** that does everything the wheel does.
+- **x64 and ARM64** builds, self-contained or small.
+
+## Requirements
+
+| | |
+|---|---|
+| Operating system | Windows 10 (version 1809 or later) or Windows 11, x64 or ARM64 |
+| Runtime | None for the standard download. The smaller `-needs-dotnet` download needs the free [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0). |
+| Disk | About 75 MB for the app, plus about 100 MB for ffmpeg the first time you convert media |
+| Internet | Only to download the helpers once (after asking), to save a video from a link, or to check for updates |
+
+## Installation
+
+1. Download the [latest release](https://github.com/untamed-jr/YummyOrange-PC/releases/latest):
+
+   | File | For |
+   |---|---|
+   | `YummyOrange-vX.Y-win-x64.zip` | Most PCs. Nothing else to install. |
+   | `YummyOrange-vX.Y-win-x64-needs-dotnet.zip` | Much smaller, needs .NET 8. Includes the `yo` command line. |
+   | `…-win-arm64…` | Windows on ARM (Surface Pro X, Snapdragon laptops). |
+
+2. Unzip it to a folder of your choice (for example `C:\Users\you\Apps\YummyOrange`) and run `YummyOrange.exe`.
+3. Windows may say *Windows protected your PC* because the app isn't code-signed yet. Click **More info → Run anyway**.
+4. An orange icon appears in the system tray. Right-click it to turn on **Start with Windows** and **Add to Explorer's Send To menu** if you want them.
+
+**Verify the download (optional).** Each release has a `SHA256SUMS.txt`. In PowerShell:
+
+```powershell
+Get-FileHash .\YummyOrange-v1.1-win-x64.zip -Algorithm SHA256
+```
+
+The hash should match the line for that file.
+
+**Helpers.** The first time you convert a picture, video or sound, YummyOrange asks before downloading [ffmpeg](https://ffmpeg.org) (about 100 MB, once). The first time you save from a link, it asks before downloading [yt-dlp](https://github.com/yt-dlp/yt-dlp). Both come from their publishers and are checked against the SHA-256 checksums they post. If ffmpeg or yt-dlp is already on your PATH, that one is used.
+
+**Updating.** Tray icon → **Check for Updates…**, then download the new zip and replace the old folder. Your settings are kept.
+
+**Uninstalling.** Untick **Start with Windows** and **Send To** in the tray menu, quit, then delete the app's folder. To remove everything, also delete `%APPDATA%\YummyOrange` and `%LOCALAPPDATA%\YummyOrange`.
+
+## Usage
+
+### The wheel
+
+1. Start dragging a file (or several, or a link out of your browser).
+2. While you're still holding it, tap <kbd>Shift</kbd>, <kbd>Ctrl</kbd> or <kbd>Alt</kbd>. A wheel opens around the pointer.
+3. Drop the file on a petal. Tap another key first to switch wheels, or <kbd>Esc</kbd> to cancel.
 
 The result shows at the top of the screen. Click it to open it, drag it anywhere (even back onto the wheel), or click **Show** to see it in its folder. The original file is never changed.
-
-No drag handy? Click the tray icon for the **drop pad**, or turn on **Send To** in the tray menu and right-click any file → *Send to* → *YummyOrange*. Both open the wheel to click instead.
 
 | Wheel | Pictures | Videos | Sound | PDFs | Anything |
 |---|---|---|---|---|---|
@@ -32,34 +108,37 @@ No drag handy? Click the tray icon for the **drop pad**, or turn on **Send To** 
 | **Tools** (Ctrl) | Compress, Compress to…, Resize…, Rotate, Black & White | Compress, Compress to…, Resize…, Trim…, Speed…, Rotate, Mute, Snapshot…, Merge | Compress, Compress to…, Trim…, Speed…, Even Volume, Merge | Compress, Merge, Split Pages, Pick Pages…, Rotate | Extract (ZIP, TAR, TGZ, GZ, 7Z, RAR) |
 | **Actions** (Alt) | Copy Text, Float, Copy Picture, Remove Details | Remove Details | Remove Details | Copy Text | Zip, Copy Path |
 
-**Copy the text out of anything.** Drop a screenshot, a photo of a page or a scanned PDF on **Copy Text** (Alt) and the words are on your clipboard, ready to paste. It uses Windows' own text recognition, so it works offline and nothing is uploaded.
+Petals ending in **…** ask a quick question first, such as the start and end time for Trim.
 
-**Save a video from a link.** Drag a YouTube, X, Instagram, TikTok, Vimeo… link out of your browser, tap Shift, and drop it on MP4, MP3, M4A or WAV. It lands in Downloads.
+### Without dragging
 
-## Download
+- **Drop pad:** click the tray icon, drop files on the pad, then click a petal.
+- **Send To:** turn it on in the tray menu, then right-click any file → *Send to* → *YummyOrange*.
 
-Get the [latest release](https://github.com/untamed-jr/YummyOrange-PC/releases/latest) for Windows 10 or 11:
+### Copy text from a picture or PDF
 
-- **`YummyOrange-vX.Y.Z-win-x64.zip`**: unzip and run `YummyOrange.exe`. Nothing else to install.
-- **`…-needs-dotnet.zip`**: much smaller, needs the free [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0). Includes the `yo` command-line tool.
-- **`arm64`** versions are for Windows on ARM.
+Drop a screenshot, a photo of a page or a PDF on **Copy Text** (Alt), then paste anywhere. Several files are read in order, a blank line apart. Snip with <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, save the snip, and drop it on the wheel.
 
-The app isn't code-signed yet, so Windows SmartScreen may say *Windows protected your PC*. Click **More info → Run anyway**. You can check each download against `SHA256SUMS.txt` in the release.
+### Save a video from a link
 
-The first time you convert a picture, video or sound, YummyOrange asks before downloading [ffmpeg](https://ffmpeg.org) (about 100 MB, once). The first time you save from a link, it asks before downloading [yt-dlp](https://github.com/yt-dlp/yt-dlp). Both are checked against the checksums their publishers post and kept in `%LOCALAPPDATA%\YummyOrange\tools`. If ffmpeg is already on your PATH, that one is used.
+Drag a link out of your browser's address bar or a page, tap <kbd>Shift</kbd>, and drop it on MP4, MP3, M4A or WAV. It's saved to your Downloads folder.
 
-## Privacy
+### Tray menu
 
-Everything runs on your PC. YummyOrange for PC has no account, no analytics and no uploads. It only goes online to download ffmpeg or yt-dlp (after asking), to save a link you dropped, or when you click **Check for Updates**.
+| Item | What it does |
+|---|---|
+| Open Drop Pad | Opens the drop pad (same as clicking the icon) |
+| Drag + Shift / Ctrl / Alt opens the wheel | Turns the gesture on or off |
+| Start with Windows | Starts YummyOrange when you sign in |
+| Add to Explorer's Send To menu | Adds *YummyOrange* to right-click → *Send to* |
+| Helpers | Downloads or updates ffmpeg and yt-dlp, or opens their folder |
+| Check for Updates… | Asks GitHub for a newer release |
+| Report a Bug… / Request a Feature… | Opens a form on GitHub |
+| About | Version and credits |
 
-## Found a bug? Have an idea?
+### Command line
 
-- Tray icon → **Report a Bug…** opens a [bug report](https://github.com/untamed-jr/YummyOrange-PC/issues/new?template=bug_report.yml) and shows the log file you can attach. Say what you dropped, which key you tapped and which petal you chose.
-- Tray icon → **Request a Feature…** opens a [feature request](https://github.com/untamed-jr/YummyOrange-PC/issues/new?template=feature_request.yml): a new format, petal, tool, or anything that would make it better.
-
-## Command line
-
-`yo` does everything the wheel does:
+The `-needs-dotnet` download includes `yo`, which does everything the wheel does:
 
 ```bat
 yo --list photo.heic
@@ -67,19 +146,146 @@ yo --convert jpg photo.heic
 yo --tool trim --opt start=0:05 --opt end=0:20 clip.mp4
 yo --tool compress-to --opt size="10 MB" clip.mp4
 yo --convert mp4 https://www.youtube.com/watch?v=…
+yo --version
 ```
 
-## Build
+## Where files are kept
 
-You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). The Windows app builds on Windows (or anywhere, for checking). The engine, `yo` and the tests also run on Linux and macOS, with ffmpeg installed.
+| Path | What |
+|---|---|
+| Next to the original | Results (or your Downloads folder if that folder can't be written to) |
+| `%APPDATA%\YummyOrange\settings.json` | Your settings |
+| `%LOCALAPPDATA%\YummyOrange\tools` | ffmpeg and yt-dlp, once downloaded |
+| `%LOCALAPPDATA%\YummyOrange\log.txt` | Error log, for bug reports |
+
+## Privacy
+
+Everything runs on your PC. YummyOrange for PC has no account, no analytics, no telemetry and no uploads. It only goes online to download ffmpeg or yt-dlp (after asking), to save a link you dropped, or when you click **Check for Updates**.
+
+## FAQ and troubleshooting
+
+<details>
+<summary><b>Windows says "Windows protected your PC".</b></summary>
+
+The app isn't code-signed yet, so SmartScreen doesn't recognise it. Click **More info → Run anyway**. You can check the download against `SHA256SUMS.txt` first (see [Installation](#installation)).
+</details>
+
+<details>
+<summary><b>The wheel doesn't open when I tap a key.</b></summary>
+
+- Make sure the tray icon is there and **Drag + Shift / Ctrl / Alt opens the wheel** is ticked in its menu.
+- Tap the key *while* you're still holding the mouse button, after the drag has started.
+- Windows doesn't let ordinary apps see input while a program running as administrator is in front. Use the drop pad there instead.
+</details>
+
+<details>
+<summary><b>Converting says it needs ffmpeg, but the download is blocked.</b></summary>
+
+Download ffmpeg yourself (for example from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/)) and put `ffmpeg.exe` in `%LOCALAPPDATA%\YummyOrange\tools`, next to `YummyOrange.exe`, or anywhere on your PATH. The same works for `yt-dlp.exe`.
+</details>
+
+<details>
+<summary><b>HEIC photos from my iPhone won't open.</b></summary>
+
+Install **HEIF Image Extensions** from the Microsoft Store (free); Windows uses it to read HEIC.
+</details>
+
+<details>
+<summary><b>Copy Text says Windows has no text recognition installed.</b></summary>
+
+Windows reads text in the languages installed on your PC. Open **Settings → Time & language → Language & region**, add your language, and make sure its optional features include text recognition (OCR).
+</details>
+
+<details>
+<summary><b>Where did my file go?</b></summary>
+
+Next to the original. A conversion keeps the name (`photo.png` → `photo.jpg`), a tool adds what it did (`clip (compressed).mp4`), and a number is added if the name is taken (`photo 2.jpg`). Saved links go to Downloads. Click **Show** on the result card to open its folder.
+</details>
+
+<details>
+<summary><b>Is this the official YummyOrange?</b></summary>
+
+No. It's an independent Windows port of [YummyOrange](https://github.com/furqan4545/yummyorange) by Furqan Ali, made with credit and under the same MIT license. For the Mac app, go to the original repository.
+</details>
+
+## Building from source
+
+You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) and, for the tests, [ffmpeg](https://ffmpeg.org) on your PATH. The app runs on Windows; the engine, `yo` and the engine tests also build and run on Linux and macOS.
 
 ```bat
-git clone https://github.com/untamed-jr/YummyOrange-PC && cd YummyOrange-PC
+git clone https://github.com/untamed-jr/YummyOrange-PC
+cd YummyOrange-PC
+dotnet build YummyOrange.sln
 dotnet test tests/YummyOrange.Core.Tests
 dotnet run --project src/YummyOrange
 ```
 
-[AGENTS.md](AGENTS.md) describes the code. [CHANGELOG.md](CHANGELOG.md) lists each release. Versions follow [Semantic Versioning](https://semver.org).
+On Windows, also run `dotnet test tests/YummyOrange.Windows.Tests` (text recognition and PDF rendering).
+
+### Project structure
+
+```
+src/
+  YummyOrange.Core/      The engine: petals, conversions, tools (no Windows APIs)
+  YummyOrange/           The Windows app: tray, gesture, wheel, results shelf
+  YummyOrange.Cli/       yo, the command line
+tests/
+  YummyOrange.Core.Tests/     Engine tests (run real ffmpeg on generated files)
+  YummyOrange.Windows.Tests/  Tests against real Windows APIs
+.github/workflows/       CI (Linux and Windows) and the release build
+```
+
+[AGENTS.md](AGENTS.md) explains how the code fits together and the rules it follows.
+
+## Contributing
+
+Contributions are welcome.
+
+1. Open an [issue](https://github.com/untamed-jr/YummyOrange-PC/issues) first for anything bigger than a small fix, so we can agree on the approach.
+2. Fork the repository and create a branch from `main`.
+3. Make your change with a test that fails without it, and keep `dotnet test` green.
+4. Add a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
+5. Open a pull request describing what changed and how you tested it.
+
+Please keep the app's spirit: offline, no accounts, nothing uploaded, short labels.
+
+## Reporting bugs and requesting features
+
+- **Bug:** tray icon → **Report a Bug…**, or open a [bug report](https://github.com/untamed-jr/YummyOrange-PC/issues/new?template=bug_report.yml). Say what you dropped, which key you tapped and which petal you chose, and attach `log.txt` if there is one.
+- **Idea:** tray icon → **Request a Feature…**, or open a [feature request](https://github.com/untamed-jr/YummyOrange-PC/issues/new?template=feature_request.yml).
+
+Please don't paste private information or personal files into issues; they're public.
+
+## Security
+
+Please don't report security problems in a public issue. Use **Report a vulnerability** on the repository's [Security tab](https://github.com/untamed-jr/YummyOrange-PC/security) so it can be fixed before it's public.
+
+## Versioning
+
+YummyOrange for PC follows [Semantic Versioning](https://semver.org), written without a zero patch:
+
+| Change | Example |
+|---|---|
+| Bug fixes | 1.0 → **1.0.1** |
+| New features | 1.0.1 → **1.1** |
+| Changes that break how you use it | 1.4 → **2.0** |
+
+Every release is listed in [CHANGELOG.md](CHANGELOG.md) and on the [Releases](https://github.com/untamed-jr/YummyOrange-PC/releases) page.
+
+## Roadmap
+
+Planned, one release at a time:
+
+- [x] Copy Text from pictures and PDFs (1.1)
+- [ ] Share-ready presets: Discord (under 10 MB), WhatsApp, Email size, Instagram 9:16
+- [ ] Clipboard and screenshots as input, from a hotkey
+- [ ] Checksum (SHA-256) action
+- [ ] QR codes: make one from a link, read one from a picture
+- [ ] Subtitles and transcripts from video and audio, offline
+
+From the Mac app, not here yet: Edit PDF, PDF ↔ Word/PowerPoint/Excel, picture Crop/Annotate/Redact/Remove Background, video editors, and the Clothesline.
+
+Have an idea? [Request a feature](https://github.com/untamed-jr/YummyOrange-PC/issues/new?template=feature_request.yml).
 
 ## Credits
 
@@ -88,8 +294,6 @@ dotnet run --project src/YummyOrange
 - **[ffmpeg](https://ffmpeg.org)** does the picture, video and sound work. **[yt-dlp](https://github.com/yt-dlp/yt-dlp)** saves videos from links. Both are downloaded separately on first use, not bundled.
 - **[PDFsharp](https://github.com/empira/PDFsharp)** (MIT) handles PDFs.
 
-## What's not here yet
+## License
 
-The Mac app does more: Edit PDF, PDF↔Word/PowerPoint/Excel, image Crop/Annotate/Redact/Add Background, video editors, and the Clothesline. Those may come to the PC in later versions.
-
-[MIT](LICENSE).
+YummyOrange for PC is released under the [MIT License](LICENSE). The original YummyOrange is also MIT-licensed; its copyright notice is kept in [LICENSE](LICENSE).

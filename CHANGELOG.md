@@ -12,6 +12,10 @@ The 0.1.x versions were early previews. 1.0 is the first stable release.
 
 ## [Unreleased]
 
+### Changed
+
+- The README now follows the usual layout: badges, contents, features, requirements, installation, usage, FAQ and troubleshooting, building, contributing, security, versioning and roadmap.
+
 ## [1.1] - 2026-12-03
 
 ### Added
