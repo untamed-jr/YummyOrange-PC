@@ -92,16 +92,18 @@ public static class Share
         // Already too big to fit at good quality? Go straight to the exact-size encode.
         if (preset.MaxBytes is long limit && new FileInfo(input).Length > limit)
         {
-            await MediaTools.FitVideoAsync(input, info, limit * 97 / 100, output, progress, ct).ConfigureAwait(false);
+            await MediaTools.FitVideoAsync(input, info, limit, output, progress, ct).ConfigureAwait(false);
             return output;
         }
         await Ffmpeg.RunAsync(args, output, info.Duration, progress, ct).ConfigureAwait(false);
         if (preset.MaxBytes is long max && new FileInfo(output).Length > max)
         {
             Ffmpeg.TryDelete(output);
-            await MediaTools.FitVideoAsync(input, info, max * 97 / 100, output, progress, ct).ConfigureAwait(false);
+            await MediaTools.FitVideoAsync(input, info, max, output, progress, ct).ConfigureAwait(false);
         }
         return output;
+    }
+
     }
 
     static async Task<string> ImageAsync(string input, Preset preset, IProgress<double>? progress, CancellationToken ct)
@@ -142,13 +144,23 @@ public static class Share
         var kbps = 160;
         if (preset.MaxBytes is long max && info.Duration > 0)
         {
-            var fits = (int)(max * 8 / 1024.0 * 0.95 / info.Duration);
+            // Leave room for the container's own few kilobytes, then check: encoders don't hit a bitrate exactly.
+            var fits = (int)((max - 4096) * 8 / 1024.0 * 0.95 / info.Duration);
             if (fits < 24) throw new UserFacingException($"{TimeText.Format(info.Duration)} of sound won't fit in {MediaTools.FormatSize(max)}. Trim it first.");
             kbps = Math.Min(kbps, fits);
         }
         var output = OutputPaths.Next(input, "m4a", preset.Name);
-        await Ffmpeg.RunAsync(["-i", input, "-map", "0:a:0", "-vn", .. Converter.AudioCodecArgs("m4a", kbps), .. Converter.ContainerArgs("m4a")],
-            output, info.Duration, progress, ct).ConfigureAwait(false);
-        return output;
+        for (var attempt = 0; ; attempt++)
+        {
+            await Ffmpeg.RunAsync(["-i", input, "-map", "0:a:0", "-vn", .. Converter.AudioCodecArgs("m4a", kbps), .. Converter.ContainerArgs("m4a")],
+                output, info.Duration, progress, ct).ConfigureAwait(false);
+            if (preset.MaxBytes is not long limit) return output;
+            var size = new FileInfo(output).Length;
+            if (size <= limit) return output;
+            Ffmpeg.TryDelete(output);
+            kbps = (int)(kbps * (double)limit / size * 0.9);
+            if (attempt == 2 || kbps < 24)
+                throw new UserFacingException($"{Path.GetFileName(input)} can't get under {MediaTools.FormatSize(limit)}. Trim it first.");
+        }
     }
 }

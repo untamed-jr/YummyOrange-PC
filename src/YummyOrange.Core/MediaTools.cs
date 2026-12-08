@@ -123,7 +123,8 @@ public static partial class MediaTools
         var totalKbps = targetBytes * 8 / 1024.0 * 0.96 / info.Duration;
         if (kind == MediaKind.Audio || !info.HasVideo)
         {
-            var kbps = (int)Math.Clamp(totalKbps, 8, 320);
+            // Leave room for the container's own few kilobytes.
+            var kbps = (int)Math.Clamp((targetBytes - 4096) * 8 / 1024.0 * 0.96 / info.Duration, 8, 320);
             var container = Kinds.Canonical(Kinds.Ext(input)) == "mp3" ? "mp3" : "m4a";
             var output = OutputPaths.Next(input, container, FormatSize(targetBytes));
             await Ffmpeg.RunAsync(["-i", input, "-map", "0:a:0", "-vn", .. Converter.AudioCodecArgs(container, kbps), .. Converter.ContainerArgs(container)],
@@ -135,8 +136,23 @@ public static partial class MediaTools
         return outPath;
     }
 
-    /// <summary>Two-pass H.264/AAC MP4 that lands just under <paramref name="targetBytes"/>, at a picture size that suits the bitrate.</summary>
-    internal static async Task FitVideoAsync(string input, MediaInfo info, long targetBytes, string outPath, IProgress<double>? progress, CancellationToken ct)
+    /// <summary>Two-pass H.264/AAC MP4 at or under <paramref name="limitBytes"/>, at a picture size that suits the bitrate.
+    /// Checked afterwards: encoders don't land exactly, so an overshoot gets one tighter try.</summary>
+    internal static async Task FitVideoAsync(string input, MediaInfo info, long limitBytes, string outPath, IProgress<double>? progress, CancellationToken ct)
+    {
+        var target = limitBytes * 97 / 100;
+        for (var attempt = 0; ; attempt++)
+        {
+            await TwoPassAsync(input, info, target, outPath, progress, ct).ConfigureAwait(false);
+            var size = new FileInfo(outPath).Length;
+            if (size <= limitBytes) return;
+            Ffmpeg.TryDelete(outPath);
+            if (attempt == 1) throw new UserFacingException($"{Path.GetFileName(input)} can't get under {FormatSize(limitBytes)}. Try a bigger size, or trim it first.");
+            target = (long)(target * (double)limitBytes / size * 0.92);
+        }
+    }
+
+    static async Task TwoPassAsync(string input, MediaInfo info, long targetBytes, string outPath, IProgress<double>? progress, CancellationToken ct)
     {
         if (info.Duration <= 0) throw new UserFacingException("This file's length is unknown, so it can't be fitted to a size.");
         var totalKbps = targetBytes * 8 / 1024.0 * 0.96 / info.Duration;

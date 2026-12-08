@@ -18,6 +18,10 @@ The 0.1.x versions were early previews. 1.0 is the first stable release.
 
 - **Share for…** on the Tools wheel (Ctrl): pick Discord (under 10 MB), WhatsApp (under 16 MB), Email (under 15 MB) or Instagram Story / Reel (9:16), and get a file in the right format and size. Videos become H.264 MP4 and are fitted under the limit, pictures become JPG within a sensible size, sound becomes M4A, and animated GIFs become MP4. Instagram gets a 1080×1920 frame with a blurred fill instead of black bars. The last pick is offered first. On the command line: `yo --tool share --opt for=discord`.
 
+### Fixed
+
+- **Compress to…** could land a few bytes over the size you asked for, because the file's own container wasn't counted. Sizes are now checked after encoding, and a second, tighter try runs if needed.
+
 ### Changed
 
 - The README follows the usual layout: badges, contents, features, requirements, installation, usage, FAQ and troubleshooting, building, contributing, security, versioning and roadmap. Its badges no longer break on GitHub.
