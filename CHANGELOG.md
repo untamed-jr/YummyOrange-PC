@@ -12,6 +12,13 @@ The 0.1.x versions were early previews. 1.0 is the first stable release.
 
 ## [Unreleased]
 
+## [1.3] - 2026-12-08
+
+### Added
+
+- **Paste instead of drag:** press <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> and the wheel opens at the pointer for whatever is on the clipboard: a snip from <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> or a copied picture (opens on Actions, so Copy Text is one click), files copied in Explorer, a video link, or file paths. Also in the tray menu as **Open Wheel for Clipboard**, and as <kbd>Ctrl</kbd>+<kbd>V</kbd> on the drop pad. The hotkey can be turned off in the tray menu.
+- **Save** on the Actions wheel for pasted pictures: puts the picture in your Downloads folder. Pasted pictures are otherwise kept for a day, and anything made from them goes to Downloads.
+
 ## [1.2] - 2026-12-08
 
 ### Added
@@ -84,7 +91,8 @@ The first Windows version of [YummyOrange](https://github.com/furqan4545/yummyor
 - Start with Windows, Check for Updates (on request only), About with credits to the original.
 - Engine tests on Linux and Windows, and a release workflow that builds x64 and ARM64 downloads from a SemVer tag.
 
-[Unreleased]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.2...HEAD
+[Unreleased]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.3...HEAD
+[1.3]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.2...v1.3
 [1.2]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.1...v1.2
 [1.1]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.0...v1.1
 [1.0]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.2...v1.0

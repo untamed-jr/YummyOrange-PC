@@ -9,6 +9,7 @@ namespace YummyOrange;
 internal sealed class Settings
 {
     public bool GestureEnabled { get; set; } = true;
+    public bool ClipboardHotkey { get; set; } = true;
     public bool ShowResults { get; set; } = true;
     public bool Welcomed { get; set; }
 

@@ -229,6 +229,17 @@ public static class Registry
     {
         yield return new Command
         {
+            Wheel = Wheel.Actions, Id = "save", Title = "Save",
+            Applies = items => items.Count > 0 && items.All(OutputPaths.IsFromClipboard),
+            Run = One((f, _, _, _) =>
+            {
+                var output = OutputPaths.Next(f, Kinds.Ext(f));
+                File.Copy(f, output);
+                return Task.FromResult(output);
+            }),
+        };
+        yield return new Command
+        {
             Wheel = Wheel.Actions, Id = "zip", Title = "Zip", Combines = true,
             Applies = NotLinks,
             Run = (items, _, p, ct) => Task.FromResult<IReadOnlyList<string>>([Archives.Zip(items, p, ct)]),

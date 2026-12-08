@@ -26,11 +26,24 @@ internal sealed class Tray : IDisposable
 
         var menu = new Forms.ContextMenuStrip();
         menu.Items.Add("Open Drop Pad", null, (_, _) => app.ShowDropPad());
+        menu.Items.Add(new Forms.ToolStripMenuItem($"Open Wheel for Clipboard", null, (_, _) => app.OpenWheelForClipboard()) { ShortcutKeyDisplayString = Hotkey.Label });
         menu.Items.Add(new Forms.ToolStripSeparator());
 
         var gesture = new Forms.ToolStripMenuItem("Drag + Shift / Ctrl / Alt opens the wheel") { Checked = settings.GestureEnabled, CheckOnClick = true };
         gesture.CheckedChanged += (_, _) => app.GestureEnabled = gesture.Checked;
         menu.Items.Add(gesture);
+
+        var hotkey = new Forms.ToolStripMenuItem($"{Hotkey.Label} opens the wheel for the clipboard") { CheckOnClick = true };
+        hotkey.CheckedChanged += (_, _) =>
+        {
+            if (quiet) return;
+            if (!app.SetClipboardHotkey(hotkey.Checked) && hotkey.Checked)
+            {
+                SetQuietly(hotkey, false);
+                Balloon($"{Hotkey.Label} is taken", $"Another app already uses {Hotkey.Label}.");
+            }
+        };
+        menu.Items.Add(hotkey);
 
         var startup = new Forms.ToolStripMenuItem("Start with Windows") { CheckOnClick = true };
         startup.CheckedChanged += (_, _) => Try(() => Settings.StartsWithWindows = startup.Checked);
@@ -63,6 +76,7 @@ internal sealed class Tray : IDisposable
             SetQuietly(startup, Safe(() => Settings.StartsWithWindows));
             SetQuietly(sendTo, Safe(() => Settings.InSendTo));
             SetQuietly(gesture, app.GestureEnabled);
+            SetQuietly(hotkey, app.ClipboardHotkeyOn);
         };
         icon.ContextMenuStrip = menu;
     }

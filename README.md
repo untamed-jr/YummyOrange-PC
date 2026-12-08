@@ -3,7 +3,7 @@
 <p align="center"><b>Drag a file. Tap a key. Drop it on the wheel.</b></p>
 
 <p align="center">
-  <a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/badge/release-v1.2-E2669C" alt="Latest release: v1.2"></a>
+  <a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/badge/release-v1.3-E2669C" alt="Latest release: v1.3"></a>
   <a href="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml"><img src="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml/badge.svg?branch=main" alt="Build status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white" alt="Windows 10 and 11">
@@ -47,6 +47,7 @@ YummyOrange for PC is a free, open-source Windows tray app for everyday file job
 - **Tools:** compress, compress to an exact size, resize, trim, change speed, rotate, black & white, mute, snapshot a frame, even out volume, merge, split and pick PDF pages, extract archives.
 - **Share for…** Discord, WhatsApp, email or an Instagram Story/Reel in one tap: the right format, under the size limit, with a blurred 9:16 frame for Instagram.
 - **Copy Text:** drop a screenshot, a photo of a page or a scanned PDF and the words land on your clipboard. Offline, with Windows' built-in text recognition.
+- **Paste instead of drag:** snip with <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> or copy files, a link or a path, then press <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> and the wheel opens for what's on the clipboard.
 - **Save from links:** drag a YouTube, X, Instagram, TikTok or Vimeo link out of your browser and save the video or just its sound.
 - **Actions:** zip, copy the file path, copy a picture, float a picture above every window, remove hidden details (metadata).
 - **Never overwrites.** Results are new files next to the original (`photo.png` → `photo.jpg`, `clip (compressed).mp4`, or `clip 2.mp4` if the name is taken).
@@ -106,13 +107,14 @@ The result shows at the top of the screen. Click it to open it, drag it anywhere
 |---|---|---|---|---|---|
 | **Convert** (Shift) | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, ICO, PDF | MP4, MOV, MKV, WebM, AVI, WMV, GIF, MP3, M4A, WAV | MP3, M4A, WAV, FLAC, OGG, Opus, WMA | PNG, JPG (every page) | ZIP |
 | **Tools** (Ctrl) | Share for…, Compress, Compress to…, Resize…, Rotate, Black & White | Share for…, Compress, Compress to…, Resize…, Trim…, Speed…, Rotate, Mute, Snapshot…, Merge | Share for…, Compress, Compress to…, Trim…, Speed…, Even Volume, Merge | Compress, Merge, Split Pages, Pick Pages…, Rotate | Extract (ZIP, TAR, TGZ, GZ, 7Z, RAR) |
-| **Actions** (Alt) | Copy Text, Float, Copy Picture, Remove Details | Remove Details | Remove Details | Copy Text | Zip, Copy Path |
+| **Actions** (Alt) | Copy Text, Float, Copy Picture, Remove Details, Save (pasted pictures) | Remove Details | Remove Details | Copy Text | Zip, Copy Path |
 
 Petals ending in **…** ask a quick question first, such as the start and end time for Trim.
 
 ### Without dragging
 
-- **Drop pad:** click the tray icon, drop files on the pad, then click a petal.
+- **Clipboard:** press <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> and the wheel opens at the pointer for whatever you copied. Click a petal.
+- **Drop pad:** click the tray icon, drop files on the pad (or press <kbd>Ctrl</kbd>+<kbd>V</kbd> on it), then click a petal.
 - **Send To:** turn it on in the tray menu, then right-click any file → *Send to* → *YummyOrange*.
 
 ### Share for Discord, WhatsApp, email or Instagram
@@ -130,7 +132,20 @@ Sound becomes M4A. An animated GIF becomes an MP4, which is far smaller and play
 
 ### Copy text from a picture or PDF
 
-Drop a screenshot, a photo of a page or a PDF on **Copy Text** (Alt), then paste anywhere. Several files are read in order, a blank line apart. Snip with <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, save the snip, and drop it on the wheel.
+Drop a screenshot, a photo of a page or a PDF on **Copy Text** (Alt), then paste anywhere. Several files are read in order, a blank line apart. For a snip there's nothing to save first: press <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, then <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>, and click **Copy Text**.
+
+### Paste from the clipboard (<kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>)
+
+Copy something, press <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>, and the wheel opens at the pointer for it. Click a petal (or <kbd>Shift</kbd>, <kbd>Ctrl</kbd>, <kbd>Alt</kbd> to switch wheels, <kbd>Esc</kbd> to close).
+
+| What you copied | What opens |
+|---|---|
+| A snip or a copied picture (<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, *Copy image* in a browser) | **Actions**: Copy Text, Float, Save, Remove Details. Other wheels convert or share it. |
+| Files in Explorer (<kbd>Ctrl</kbd>+<kbd>C</kbd>) | **Convert**, as if you'd dragged them |
+| A video link | **Convert**: MP4, MP3, M4A, WAV |
+| A file path, or several, one per line | **Convert**, for those files |
+
+A pasted picture is kept in `%LOCALAPPDATA%\YummyOrange\clipboard` for a day, so results made from it go to your Downloads folder, and **Save** puts the picture itself there. If another app already uses <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>, YummyOrange tells you; you can still use **Open Wheel for Clipboard** in the tray menu or <kbd>Ctrl</kbd>+<kbd>V</kbd> on the drop pad.
 
 ### Save a video from a link
 
@@ -141,6 +156,8 @@ Drag a link out of your browser's address bar or a page, tap <kbd>Shift</kbd>, a
 | Item | What it does |
 |---|---|
 | Open Drop Pad | Opens the drop pad (same as clicking the icon) |
+| Open Wheel for Clipboard | Opens the wheel for what you copied (same as <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>) |
+| Win+Alt+V opens the wheel for the clipboard | Turns the hotkey on or off |
 | Drag + Shift / Ctrl / Alt opens the wheel | Turns the gesture on or off |
 | Start with Windows | Starts YummyOrange when you sign in |
 | Add to Explorer's Send To menu | Adds *YummyOrange* to right-click → *Send to* |
@@ -167,9 +184,10 @@ yo --version
 
 | Path | What |
 |---|---|
-| Next to the original | Results (or your Downloads folder if that folder can't be written to) |
+| Next to the original | Results (or your Downloads folder if that folder can't be written to, or the original was pasted) |
 | `%APPDATA%\YummyOrange\settings.json` | Your settings |
 | `%LOCALAPPDATA%\YummyOrange\tools` | ffmpeg and yt-dlp, once downloaded |
+| `%LOCALAPPDATA%\YummyOrange\clipboard` | Pasted pictures, cleared after a day |
 | `%LOCALAPPDATA%\YummyOrange\log.txt` | Error log, for bug reports |
 
 ## Privacy
@@ -292,7 +310,7 @@ Planned, one release at a time:
 
 - [x] Copy Text from pictures and PDFs (1.1)
 - [x] Share for…: Discord, WhatsApp, Email and Instagram 9:16 presets (1.2)
-- [ ] Clipboard and screenshots as input, from a hotkey
+- [x] Clipboard and screenshots as input, from a hotkey (1.3)
 - [ ] Checksum (SHA-256) action
 - [ ] QR codes: make one from a link, read one from a picture
 - [ ] Subtitles and transcripts from video and audio, offline

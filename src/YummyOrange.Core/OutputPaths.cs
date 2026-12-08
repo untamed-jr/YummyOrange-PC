@@ -17,12 +17,46 @@ public static class OutputPaths
         }
     }
 
+    /// <summary>Where a picture pasted from the clipboard is kept while you work on it. Results made from it go to Downloads;
+    /// anything here older than a day is cleared away.</summary>
+    public static string ClipboardDir
+    {
+        get
+        {
+            var env = Environment.GetEnvironmentVariable("YUMMYORANGE_CLIPBOARD");
+            if (!string.IsNullOrWhiteSpace(env)) return env;
+            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "YummyOrange", "clipboard");
+        }
+    }
+
+    /// <summary>Whether this file came from the clipboard (it lives in <see cref="ClipboardDir"/>).</summary>
+    public static bool IsFromClipboard(string path)
+    {
+        try
+        {
+            var dir = Path.GetFullPath(ClipboardDir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            return Path.GetFullPath(path).StartsWith(dir, StringComparison.OrdinalIgnoreCase);
+        }
+        catch { return false; }
+    }
+
+    /// <summary>A new, unused path for a picture from the clipboard: "Clipboard 2026-12-08 at 14.30.05.png".
+    /// Clears out what earlier pastes left behind.</summary>
+    public static string NewClipboardFile(string ext, DateTime now)
+    {
+        var dir = ClipboardDir;
+        Directory.CreateDirectory(dir);
+        foreach (var old in Directory.EnumerateFiles(dir))
+            try { if (now - File.GetLastWriteTime(old) > TimeSpan.FromDays(1)) File.Delete(old); } catch { }
+        return Unique(dir, $"Clipboard {now:yyyy-MM-dd} at {now:HH.mm.ss}", ext);
+    }
+
     /// <summary>A new path next to <paramref name="input"/> with extension <paramref name="ext"/> (no dot) and an optional
-    /// label: "clip (trimmed).mp4". Uses Downloads when the input's folder can't be written.</summary>
+    /// label: "clip (trimmed).mp4". Uses Downloads when the input's folder can't be written, or the input came from the clipboard.</summary>
     public static string Next(string input, string ext, string? label = null)
     {
         var dir = Path.GetDirectoryName(Path.GetFullPath(input));
-        if (string.IsNullOrEmpty(dir) || !CanWrite(dir)) dir = Downloads;
+        if (string.IsNullOrEmpty(dir) || IsFromClipboard(input) || !CanWrite(dir)) dir = Downloads;
         var stem = Path.GetFileNameWithoutExtension(input);
         if (Kinds.Ext(input) is "tgz" or "tbz2" or "txz" && stem.EndsWith(".tar", StringComparison.OrdinalIgnoreCase)) stem = stem[..^4];
         if (label != null) stem += $" ({label})";

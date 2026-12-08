@@ -23,7 +23,7 @@ docs introduce themselves.
 | `src/YummyOrange` | The Windows app: tray, gesture, wheel, prompts, results shelf, and `WindowsPlatform` (PDF rendering, HEIC, clipboard). |
 | `src/YummyOrange.Cli` | `yo`, the command line. |
 | `tests/YummyOrange.Core.Tests` | xUnit tests; most run real ffmpeg on small generated files. |
-| `tests/YummyOrange.Windows.Tests` | Tests of `WindowsPlatform` (text recognition, PDF rendering) against real Windows APIs; CI runs them on Windows. |
+| `tests/YummyOrange.Windows.Tests` | Tests of `WindowsPlatform` (text recognition, PDF rendering) and `ClipboardInput` against real Windows APIs; CI runs them on Windows. |
 
 ## How a drop works
 
@@ -31,6 +31,10 @@ docs introduce themselves.
 drop target under the pointer; `DropData` reads files or a browser link) → `Registry.For(wheel, items)` lists the petals
 → `JobController` asks the command's `Fields` (`AskWindow`), runs `JobRunner` off the UI thread, fetches a missing
 helper with `ToolInstaller` after asking, and shows it all on `ResultsShelf`.
+
+Without a drag: `Hotkey` (Win+Alt+V, `RegisterHotKey`), the tray item or Ctrl+V on the drop pad → `ClipboardInput.Read`
+(copied files, a picture saved as PNG under `OutputPaths.ClipboardDir`, a link, or paths via `ClipboardText`) →
+`WheelWindow.OpenForClick` at the pointer, on Actions for a picture and Convert otherwise.
 
 A petal is one `Command` in `Commands.cs`: `Applies` (cheap, runs while the wheel opens), optional `Fields`, and `Run`,
 which must work from options alone with a default for every key, so `yo` does what the wheel does. Per-file commands get
@@ -47,6 +51,7 @@ one item at a time; `Combines` ones get them all.
 | `Archives` | zip, extract (zip-slip safe) |
 | `Share` | Share for…: Discord / WhatsApp / Email / Instagram 9:16 presets, built on `MediaTools.FitVideoAsync` and `FitImageAsync` |
 | `PictureText` | Copy Text: words from pictures and PDF pages through `IPlatform.RecognizeText` (Windows OCR) |
+| `ClipboardText` | Links and existing file paths in copied text, for the clipboard wheel. `OutputPaths.NewClipboardFile`/`IsFromClipboard` stage pasted pictures and send their results to Downloads |
 | `LinkDownload`, `ToolInstaller`, `Tools` | yt-dlp; fetching ffmpeg/yt-dlp with checksum checks; finding and running helpers |
 | `OutputPaths`, `Platform` | where results go ("name 2.ext", never overwrite); what only the app can do |
 

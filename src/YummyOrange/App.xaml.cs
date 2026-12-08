@@ -25,6 +25,7 @@ public partial class App : Application
     JobController? jobs;
     Tray? tray;
     DropPad? pad;
+    Hotkey? hotkey;
     CancellationTokenSource pipeStop = new();
 
     protected override void OnStartup(StartupEventArgs e)
@@ -66,6 +67,11 @@ public partial class App : Application
         gesture.Enabled = settings.GestureEnabled;
 
         tray = new Tray(this, settings);
+        hotkey = new Hotkey();
+        hotkey.Pressed += OpenWheelForClipboard;
+        if (settings.ClipboardHotkey && !hotkey.SetEnabled(true))
+            tray.Balloon($"{Hotkey.Label} is taken",
+                $"Another app already uses {Hotkey.Label}. Use \"Open Wheel for Clipboard\" in the tray menu, or Ctrl+V on the drop pad.");
         StartPipeServer();
 
         HandleArgs(e.Args);
@@ -74,7 +80,7 @@ public partial class App : Application
             settings.Welcomed = true;
             settings.Save();
             tray.Balloon("YummyOrange is running",
-                "Drag a file and tap Shift (convert), Ctrl (tools) or Alt (actions), then drop it on a petal. Click this icon for the drop pad.");
+                "Drag a file and tap Shift (convert), Ctrl (tools) or Alt (actions), then drop it on a petal. Copied something? Press Win+Alt+V.");
         }
     }
 
@@ -103,6 +109,7 @@ public partial class App : Application
             pad = new DropPad();
             pad.Closed += (_, _) => pad = null;
             pad.Dropped += items => OpenWheelFor(items);
+            pad.Pasted += OpenWheelForClipboard;
         }
         pad.Show();
         pad.Activate();
@@ -114,11 +121,36 @@ public partial class App : Application
         wheel?.OpenForClick(items, Native.Cursor());
     }
 
+    /// <summary>Win+Alt+V, the tray item, or Ctrl+V on the drop pad: the wheel for whatever is on the clipboard.
+    /// A pasted picture opens on Actions (Save, Copy Text, Float…); files and links on Convert.</summary>
+    internal void OpenWheelForClipboard()
+    {
+        var clip = ClipboardInput.Read();
+        if (clip.Items.Count == 0)
+        {
+            shelf?.Toast("Nothing on the clipboard to use");
+            return;
+        }
+        wheel?.OpenForClick(clip.Items, Native.Cursor(), clip.IsPicture ? Wheel.Actions : Wheel.Convert);
+    }
+
+    internal bool ClipboardHotkeyOn => hotkey?.IsOn == true;
+
+    /// <summary>Turns Win+Alt+V on or off; false when another app owns it.</summary>
+    internal bool SetClipboardHotkey(bool on)
+    {
+        var ok = hotkey?.SetEnabled(on) ?? false;
+        settings.ClipboardHotkey = on && ok;
+        settings.Save();
+        return ok;
+    }
+
     internal void InstallTool(string tool) => jobs?.InstallFromMenu(tool);
 
     internal void Quit()
     {
         pipeStop.Cancel();
+        hotkey?.Dispose();
         gesture?.Dispose();
         tray?.Dispose();
         Shutdown();
