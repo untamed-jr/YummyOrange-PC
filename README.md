@@ -3,7 +3,7 @@
 <p align="center"><b>Drag a file. Tap a key. Drop it on the wheel.</b></p>
 
 <p align="center">
-  <a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/badge/release-v1.1-E2669C" alt="Latest release: v1.1"></a>
+  <a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/badge/release-v1.2-E2669C" alt="Latest release: v1.2"></a>
   <a href="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml"><img src="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml/badge.svg?branch=main" alt="Build status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white" alt="Windows 10 and 11">
@@ -45,6 +45,7 @@ YummyOrange for PC is a free, open-source Windows tray app for everyday file job
 - **One gesture for everything.** Drag files and tap <kbd>Shift</kbd>, <kbd>Ctrl</kbd> or <kbd>Alt</kbd>. A wheel opens around the pointer; drop on a petal.
 - **Convert** pictures (including iPhone HEIC), videos, sound and PDF pages to the format you need. Several pictures become one PDF.
 - **Tools:** compress, compress to an exact size, resize, trim, change speed, rotate, black & white, mute, snapshot a frame, even out volume, merge, split and pick PDF pages, extract archives.
+- **Share for…** Discord, WhatsApp, email or an Instagram Story/Reel in one tap: the right format, under the size limit, with a blurred 9:16 frame for Instagram.
 - **Copy Text:** drop a screenshot, a photo of a page or a scanned PDF and the words land on your clipboard. Offline, with Windows' built-in text recognition.
 - **Save from links:** drag a YouTube, X, Instagram, TikTok or Vimeo link out of your browser and save the video or just its sound.
 - **Actions:** zip, copy the file path, copy a picture, float a picture above every window, remove hidden details (metadata).
@@ -104,7 +105,7 @@ The result shows at the top of the screen. Click it to open it, drag it anywhere
 | Wheel | Pictures | Videos | Sound | PDFs | Anything |
 |---|---|---|---|---|---|
 | **Convert** (Shift) | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, ICO, PDF | MP4, MOV, MKV, WebM, AVI, WMV, GIF, MP3, M4A, WAV | MP3, M4A, WAV, FLAC, OGG, Opus, WMA | PNG, JPG (every page) | ZIP |
-| **Tools** (Ctrl) | Compress, Compress to…, Resize…, Rotate, Black & White | Compress, Compress to…, Resize…, Trim…, Speed…, Rotate, Mute, Snapshot…, Merge | Compress, Compress to…, Trim…, Speed…, Even Volume, Merge | Compress, Merge, Split Pages, Pick Pages…, Rotate | Extract (ZIP, TAR, TGZ, GZ, 7Z, RAR) |
+| **Tools** (Ctrl) | Share for…, Compress, Compress to…, Resize…, Rotate, Black & White | Share for…, Compress, Compress to…, Resize…, Trim…, Speed…, Rotate, Mute, Snapshot…, Merge | Share for…, Compress, Compress to…, Trim…, Speed…, Even Volume, Merge | Compress, Merge, Split Pages, Pick Pages…, Rotate | Extract (ZIP, TAR, TGZ, GZ, 7Z, RAR) |
 | **Actions** (Alt) | Copy Text, Float, Copy Picture, Remove Details | Remove Details | Remove Details | Copy Text | Zip, Copy Path |
 
 Petals ending in **…** ask a quick question first, such as the start and end time for Trim.
@@ -113,6 +114,19 @@ Petals ending in **…** ask a quick question first, such as the start and end t
 
 - **Drop pad:** click the tray icon, drop files on the pad, then click a petal.
 - **Send To:** turn it on in the tray menu, then right-click any file → *Send to* → *YummyOrange*.
+
+### Share for Discord, WhatsApp, email or Instagram
+
+Drop a video, picture or sound on **Share for…** (Ctrl) and pick where it's going:
+
+| Pick | What you get |
+|---|---|
+| Discord (under 10 MB) | MP4 or JPG under Discord's free 10 MB limit, as sharp as fits |
+| WhatsApp (under 16 MB) | 720p MP4 or 2048-pixel JPG, under 16 MB so WhatsApp doesn't squash it further |
+| Email (under 15 MB) | Small enough for Gmail and Outlook once attached |
+| Instagram Story / Reel (9:16) | 1080×1920 MP4 or JPG; anything that isn't tall already sits on a blurred copy of itself instead of black bars |
+
+Sound becomes M4A. An animated GIF becomes an MP4, which is far smaller and plays everywhere. Your last pick is remembered until you quit.
 
 ### Copy text from a picture or PDF
 
@@ -144,6 +158,7 @@ yo --list photo.heic
 yo --convert jpg photo.heic
 yo --tool trim --opt start=0:05 --opt end=0:20 clip.mp4
 yo --tool compress-to --opt size="10 MB" clip.mp4
+yo --tool share --opt for=discord clip.mp4
 yo --convert mp4 https://www.youtube.com/watch?v=…
 yo --version
 ```
@@ -276,7 +291,7 @@ Every release is listed in [CHANGELOG.md](CHANGELOG.md) and on the [Releases](ht
 Planned, one release at a time:
 
 - [x] Copy Text from pictures and PDFs (1.1)
-- [ ] Share-ready presets: Discord (under 10 MB), WhatsApp, Email size, Instagram 9:16
+- [x] Share for…: Discord, WhatsApp, Email and Instagram 9:16 presets (1.2)
 - [ ] Clipboard and screenshots as input, from a hotkey
 - [ ] Checksum (SHA-256) action
 - [ ] QR codes: make one from a link, read one from a picture

@@ -130,13 +130,22 @@ public static partial class MediaTools
                 output, info.Duration, progress, ct).ConfigureAwait(false);
             return output;
         }
+        var outPath = OutputPaths.Next(input, "mp4", FormatSize(targetBytes));
+        await FitVideoAsync(input, info, targetBytes, outPath, progress, ct).ConfigureAwait(false);
+        return outPath;
+    }
+
+    /// <summary>Two-pass H.264/AAC MP4 that lands just under <paramref name="targetBytes"/>, at a picture size that suits the bitrate.</summary>
+    internal static async Task FitVideoAsync(string input, MediaInfo info, long targetBytes, string outPath, IProgress<double>? progress, CancellationToken ct)
+    {
+        if (info.Duration <= 0) throw new UserFacingException("This file's length is unknown, so it can't be fitted to a size.");
+        var totalKbps = targetBytes * 8 / 1024.0 * 0.96 / info.Duration;
         var audioKbps = info.HasAudio ? (totalKbps > 600 ? 128 : totalKbps > 200 ? 96 : 48) : 0;
         var videoKbps = (int)(totalKbps - audioKbps);
         if (videoKbps < 40)
-            throw new UserFacingException($"{FormatSize(targetBytes)} is too small for {TimeText.Format(info.Duration)} of video. Try a bigger size.");
+            throw new UserFacingException($"{FormatSize(targetBytes)} is too small for {TimeText.Format(info.Duration)} of video. Try a bigger size, or trim it first.");
         // Smaller targets look better at a smaller picture.
         var maxH = videoKbps < 400 ? 480 : videoKbps < 1200 ? 720 : 1080;
-        var outPath = OutputPaths.Next(input, "mp4", FormatSize(targetBytes));
         var tmp = OutputPaths.TempDir();
         try
         {
@@ -153,11 +162,19 @@ public static partial class MediaTools
             await Ffmpeg.RunAsync(pass2, outPath, info.Duration, second, ct).ConfigureAwait(false);
         }
         finally { OutputPaths.TryDeleteDir(tmp); }
-        return outPath;
     }
 
     /// <summary>Finds the best JPEG quality that fits (a few quick tries), shrinking the picture if even the lowest doesn't.</summary>
     static async Task<string> CompressImageToAsync(string input, long targetBytes, IProgress<double>? progress, CancellationToken ct)
+    {
+        var output = OutputPaths.Next(input, "jpg", FormatSize(targetBytes));
+        await FitImageAsync(input, targetBytes, output, null, progress, ct).ConfigureAwait(false);
+        return output;
+    }
+
+    /// <summary>The best-quality JPEG under <paramref name="targetBytes"/>, written to <paramref name="output"/>.
+    /// <paramref name="startFilter"/> (a scale, say) is applied before any further shrinking.</summary>
+    internal static async Task FitImageAsync(string input, long targetBytes, string output, string? startFilter, IProgress<double>? progress, CancellationToken ct)
     {
         using var img = await Converter.OpenImageAsync(input, ct).ConfigureAwait(false);
         var tmp = OutputPaths.TempDir();
@@ -172,7 +189,8 @@ public static partial class MediaTools
                 {
                     var q = (lo + hi) / 2;
                     var candidate = Path.Combine(tmp, $"s{round}q{q}.jpg");
-                    var filter = scale < 1 ? $"scale=trunc(iw*{scale.ToString("0.###", CultureInfo.InvariantCulture)}):-1" : null;
+                    var shrink = scale < 1 ? $"scale=trunc(iw*{scale.ToString("0.###", CultureInfo.InvariantCulture)}):-1" : null;
+                    var filter = startFilter != null && shrink != null ? startFilter + "," + shrink : startFilter ?? shrink;
                     var args = await Converter.ImageArgsAsync("jpg", img.Info, extraFilter: filter).ConfigureAwait(false);
                     var qi = args.IndexOf("-q:v");
                     args[qi + 1] = q.ToString(CultureInfo.InvariantCulture);
@@ -183,10 +201,8 @@ public static partial class MediaTools
                 progress?.Report(Math.Min(0.95, (round + 1) / 6.0));
             }
             if (best == null) throw new UserFacingException($"{Path.GetFileName(input)} can't get down to {FormatSize(targetBytes)}.");
-            var output = OutputPaths.Next(input, "jpg", FormatSize(targetBytes));
             File.Copy(best, output);
             progress?.Report(1);
-            return output;
         }
         finally { OutputPaths.TryDeleteDir(tmp); }
     }

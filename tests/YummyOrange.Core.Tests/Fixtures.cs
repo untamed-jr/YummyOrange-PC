@@ -30,7 +30,7 @@ public sealed class Fixtures : IDisposable
         return copy;
     }
 
-    static void Ff(params string[] args)
+    public static void Ff(params string[] args)
     {
         var r = ProcessRunner.RunAsync(ExternalTools.Require("ffmpeg"), ["-hide_banner", "-loglevel", "error", "-y", .. args]).GetAwaiter().GetResult();
         if (r.ExitCode != 0) throw new InvalidOperationException("fixture failed: " + r.StdErr);

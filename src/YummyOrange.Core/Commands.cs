@@ -107,6 +107,24 @@ public static class Registry
         };
         yield return new Command
         {
+            Wheel = Wheel.Tools, Id = "share", Title = "Share for…",
+            Applies = items => Each(items, MediaKind.Image, MediaKind.Video, MediaKind.Audio) && Share.For(items).Count > 0,
+            Fields = items =>
+            {
+                var choices = Share.For(items).Select(p => p.Label).ToArray();
+                var last = Share.Find(Share.LastId)?.Label;
+                return [new OptionField("for", "Share for", choices.Contains(last) ? last! : choices[0], FieldKind.Choice, choices)];
+            },
+            Run = One((f, o, p, ct) =>
+            {
+                var preset = Share.Find(o.Str("for", Share.LastId))
+                             ?? throw new UserFacingException($"Pick one of: {string.Join(", ", Share.Presets.Select(x => x.Id))}.");
+                Share.LastId = preset.Id;
+                return Share.RunAsync(f, preset, p, ct);
+            }),
+        };
+        yield return new Command
+        {
             Wheel = Wheel.Tools, Id = "resize", Title = "Resize…",
             Applies = items => Each(items, MediaKind.Image, MediaKind.Video),
             Fields = _ => [new OptionField("size", "New size", "50%", Hint: "50%, a width like 1280, or 1920x1080")],

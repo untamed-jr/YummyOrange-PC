@@ -45,6 +45,7 @@ one item at a time; `Combines` ones get them all.
 | `Converter`, `MediaTools`, `Ffmpeg` | pictures, video and sound through ffmpeg (args as lists, never a shell) |
 | `PdfTools` | PDFsharp: pictures to PDF, merge, split, pages, rotate, compress; pages to pictures via `IPlatform` |
 | `Archives` | zip, extract (zip-slip safe) |
+| `Share` | Share for…: Discord / WhatsApp / Email / Instagram 9:16 presets, built on `MediaTools.FitVideoAsync` and `FitImageAsync` |
 | `PictureText` | Copy Text: words from pictures and PDF pages through `IPlatform.RecognizeText` (Windows OCR) |
 | `LinkDownload`, `ToolInstaller`, `Tools` | yt-dlp; fetching ffmpeg/yt-dlp with checksum checks; finding and running helpers |
 | `OutputPaths`, `Platform` | where results go ("name 2.ext", never overwrite); what only the app can do |

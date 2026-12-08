@@ -12,9 +12,16 @@ The 0.1.x versions were early previews. 1.0 is the first stable release.
 
 ## [Unreleased]
 
+## [1.2] - 2026-12-08
+
+### Added
+
+- **Share for…** on the Tools wheel (Ctrl): pick Discord (under 10 MB), WhatsApp (under 16 MB), Email (under 15 MB) or Instagram Story / Reel (9:16), and get a file in the right format and size. Videos become H.264 MP4 and are fitted under the limit, pictures become JPG within a sensible size, sound becomes M4A, and animated GIFs become MP4. Instagram gets a 1080×1920 frame with a blurred fill instead of black bars. The last pick is offered first. On the command line: `yo --tool share --opt for=discord`.
+
 ### Changed
 
-- The README now follows the usual layout: badges, contents, features, requirements, installation, usage, FAQ and troubleshooting, building, contributing, security, versioning and roadmap.
+- The README follows the usual layout: badges, contents, features, requirements, installation, usage, FAQ and troubleshooting, building, contributing, security, versioning and roadmap. Its badges no longer break on GitHub.
+- The LICENSE file is now recognised by GitHub as MIT.
 
 ## [1.1] - 2026-12-03
 
@@ -73,7 +80,8 @@ The first Windows version of [YummyOrange](https://github.com/furqan4545/yummyor
 - Start with Windows, Check for Updates (on request only), About with credits to the original.
 - Engine tests on Linux and Windows, and a release workflow that builds x64 and ARM64 downloads from a SemVer tag.
 
-[Unreleased]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.1...HEAD
+[Unreleased]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.2...HEAD
+[1.2]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.1...v1.2
 [1.1]: https://github.com/untamed-jr/YummyOrange-PC/compare/v1.0...v1.1
 [1.0]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.2...v1.0
 [0.1.2]: https://github.com/untamed-jr/YummyOrange-PC/compare/v0.1.1...v0.1.2
