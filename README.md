@@ -3,10 +3,9 @@
 <p align="center"><b>Drag a file. Tap a key. Drop it on the wheel.</b></p>
 
 <p align="center">
-  <a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/github/v/release/untamed-jr/YummyOrange-PC?label=release&color=E2669C" alt="Latest release"></a>
-  <a href="https://github.com/untamed-jr/YummyOrange-PC/releases"><img src="https://img.shields.io/github/downloads/untamed-jr/YummyOrange-PC/total?color=E2669C" alt="Downloads"></a>
-  <a href="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/untamed-jr/YummyOrange-PC/ci.yml?branch=main&label=build" alt="Build status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/untamed-jr/YummyOrange-PC?color=blue" alt="MIT license"></a>
+  <a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/badge/release-v1.1-E2669C" alt="Latest release: v1.1"></a>
+  <a href="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml"><img src="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml/badge.svg?branch=main" alt="Build status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white" alt=".NET 8">
 </p>

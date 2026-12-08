@@ -37,6 +37,10 @@ jobs:
           if (-not (Select-String -Path CHANGELOG.md -Pattern "^## \[$([regex]::Escape($version))\]" -Quiet)) {
             throw "CHANGELOG.md has no '## [$version]' section."
           }
+          # The README's release badge is plain text (GitHub's image proxy times out on live badges), so it must be bumped too.
+          if (-not (Select-String -Path README.md -SimpleMatch "img.shields.io/badge/release-$tag-" -Quiet)) {
+            throw "README.md's release badge doesn't say $tag. Update it to https://img.shields.io/badge/release-$tag-E2669C."
+          }
           "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append
           "TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append
 

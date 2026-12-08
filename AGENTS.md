@@ -71,6 +71,9 @@ stable release; the 0.1.x tags were previews.
 
 1. Move the `[Unreleased]` notes in `CHANGELOG.md` under a new `## [X.Y] - YYYY-MM-DD` (or `[X.Y.Z]`) heading and update the links at the bottom.
 2. Set `<Version>X.Y</Version>` (or `X.Y.Z`) in `Directory.Build.props`.
+   Also set the release badge near the top of `README.md` to the same version (`badge/release-vX.Y-`); the release
+   workflow refuses to run until it matches. Badges are plain shields.io text or GitHub's own: GitHub's image proxy
+   gives up on live shields.io GitHub badges, which then show as broken images.
 3. Commit to `main`, then either click **Actions → Release → Run workflow** (on `main`; it creates the tag), or
    `git tag vX.Y && git push origin vX.Y`.
 
