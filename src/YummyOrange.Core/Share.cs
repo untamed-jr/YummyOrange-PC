@@ -104,8 +104,6 @@ public static class Share
         return output;
     }
 
-    }
-
     static async Task<string> ImageAsync(string input, Preset preset, IProgress<double>? progress, CancellationToken ct)
     {
         using var img = await Converter.OpenImageAsync(input, ct).ConfigureAwait(false);
