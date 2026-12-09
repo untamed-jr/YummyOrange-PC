@@ -6,6 +6,7 @@
   <a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/badge/release-v1.3-E2669C" alt="Latest release: v1.3"></a>
   <a href="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml"><img src="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml/badge.svg?branch=main" alt="Build status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <a href="https://github.com/prettier/prettier"><img src="https://img.shields.io/badge/code_style-prettier-ff69b4" alt="Code style: Prettier"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white" alt=".NET 8">
 </p>
@@ -58,25 +59,25 @@ YummyOrange for PC is a free, open-source Windows tray app for everyday file job
 
 ## Requirements
 
-| | |
-|---|---|
-| Operating system | Windows 10 (version 1809 or later) or Windows 11, x64 or ARM64 |
-| Runtime | None for the standard download. The smaller `-needs-dotnet` download needs the free [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0). |
-| Disk | About 75 MB for the app, plus about 100 MB for ffmpeg the first time you convert media |
-| Internet | Only to download the helpers once (after asking), to save a video from a link, or to check for updates |
+|                  |                                                                                                                                                                 |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Operating system | Windows 10 (version 1809 or later) or Windows 11, x64 or ARM64                                                                                                  |
+| Runtime          | None for the standard download. The smaller `-needs-dotnet` download needs the free [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0). |
+| Disk             | About 75 MB for the app, plus about 100 MB for ffmpeg the first time you convert media                                                                          |
+| Internet         | Only to download the helpers once (after asking), to save a video from a link, or to check for updates                                                          |
 
 ## Installation
 
 1. Download the [latest release](https://github.com/untamed-jr/YummyOrange-PC/releases/latest):
 
-   | File | For |
-   |---|---|
-   | `YummyOrange-vX.Y-win-x64.zip` | Most PCs. Nothing else to install. |
+   | File                                        | For                                                         |
+   | ------------------------------------------- | ----------------------------------------------------------- |
+   | `YummyOrange-vX.Y-win-x64.zip`              | Most PCs. Nothing else to install.                          |
    | `YummyOrange-vX.Y-win-x64-needs-dotnet.zip` | Much smaller, needs .NET 8. Includes the `yo` command line. |
-   | `…-win-arm64…` | Windows on ARM (Surface Pro X, Snapdragon laptops). |
+   | `…-win-arm64…`                              | Windows on ARM (Surface Pro X, Snapdragon laptops).         |
 
 2. Unzip it to a folder of your choice (for example `C:\Users\you\Apps\YummyOrange`) and run `YummyOrange.exe`.
-3. Windows may say *Windows protected your PC* because the app isn't code-signed yet. Click **More info → Run anyway**.
+3. Windows may say _Windows protected your PC_ because the app isn't code-signed yet. Click **More info → Run anyway**.
 4. An orange icon appears in the system tray. Right-click it to turn on **Start with Windows** and **Add to Explorer's Send To menu** if you want them.
 
 **Verify the download (optional).** Each release has a `SHA256SUMS.txt`. In PowerShell:
@@ -103,11 +104,11 @@ The hash should match the line for that file.
 
 The result shows at the top of the screen. Click it to open it, drag it anywhere (even back onto the wheel), or click **Show** to see it in its folder. The original file is never changed.
 
-| Wheel | Pictures | Videos | Sound | PDFs | Anything |
-|---|---|---|---|---|---|
-| **Convert** (Shift) | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, ICO, PDF | MP4, MOV, MKV, WebM, AVI, WMV, GIF, MP3, M4A, WAV | MP3, M4A, WAV, FLAC, OGG, Opus, WMA | PNG, JPG (every page) | ZIP |
-| **Tools** (Ctrl) | Share for…, Compress, Compress to…, Resize…, Rotate, Black & White | Share for…, Compress, Compress to…, Resize…, Trim…, Speed…, Rotate, Mute, Snapshot…, Merge | Share for…, Compress, Compress to…, Trim…, Speed…, Even Volume, Merge | Compress, Merge, Split Pages, Pick Pages…, Rotate | Extract (ZIP, TAR, TGZ, GZ, 7Z, RAR) |
-| **Actions** (Alt) | Copy Text, Float, Copy Picture, Remove Details, Save (pasted pictures) | Remove Details | Remove Details | Copy Text | Zip, Copy Path |
+| Wheel               | Pictures                                                               | Videos                                                                                     | Sound                                                                 | PDFs                                              | Anything                             |
+| ------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------ |
+| **Convert** (Shift) | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, ICO, PDF                         | MP4, MOV, MKV, WebM, AVI, WMV, GIF, MP3, M4A, WAV                                          | MP3, M4A, WAV, FLAC, OGG, Opus, WMA                                   | PNG, JPG (every page)                             | ZIP                                  |
+| **Tools** (Ctrl)    | Share for…, Compress, Compress to…, Resize…, Rotate, Black & White     | Share for…, Compress, Compress to…, Resize…, Trim…, Speed…, Rotate, Mute, Snapshot…, Merge | Share for…, Compress, Compress to…, Trim…, Speed…, Even Volume, Merge | Compress, Merge, Split Pages, Pick Pages…, Rotate | Extract (ZIP, TAR, TGZ, GZ, 7Z, RAR) |
+| **Actions** (Alt)   | Copy Text, Float, Copy Picture, Remove Details, Save (pasted pictures) | Remove Details                                                                             | Remove Details                                                        | Copy Text                                         | Zip, Copy Path                       |
 
 Petals ending in **…** ask a quick question first, such as the start and end time for Trim.
 
@@ -115,17 +116,17 @@ Petals ending in **…** ask a quick question first, such as the start and end t
 
 - **Clipboard:** press <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> and the wheel opens at the pointer for whatever you copied. Click a petal.
 - **Drop pad:** click the tray icon, drop files on the pad (or press <kbd>Ctrl</kbd>+<kbd>V</kbd> on it), then click a petal.
-- **Send To:** turn it on in the tray menu, then right-click any file → *Send to* → *YummyOrange*.
+- **Send To:** turn it on in the tray menu, then right-click any file → _Send to_ → _YummyOrange_.
 
 ### Share for Discord, WhatsApp, email or Instagram
 
 Drop a video, picture or sound on **Share for…** (Ctrl) and pick where it's going:
 
-| Pick | What you get |
-|---|---|
-| Discord (under 10 MB) | MP4 or JPG under Discord's free 10 MB limit, as sharp as fits |
-| WhatsApp (under 16 MB) | 720p MP4 or 2048-pixel JPG, under 16 MB so WhatsApp doesn't squash it further |
-| Email (under 15 MB) | Small enough for Gmail and Outlook once attached |
+| Pick                          | What you get                                                                                                  |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Discord (under 10 MB)         | MP4 or JPG under Discord's free 10 MB limit, as sharp as fits                                                 |
+| WhatsApp (under 16 MB)        | 720p MP4 or 2048-pixel JPG, under 16 MB so WhatsApp doesn't squash it further                                 |
+| Email (under 15 MB)           | Small enough for Gmail and Outlook once attached                                                              |
 | Instagram Story / Reel (9:16) | 1080×1920 MP4 or JPG; anything that isn't tall already sits on a blurred copy of itself instead of black bars |
 
 Sound becomes M4A. An animated GIF becomes an MP4, which is far smaller and plays everywhere. Your last pick is remembered until you quit.
@@ -138,12 +139,12 @@ Drop a screenshot, a photo of a page or a PDF on **Copy Text** (Alt), then paste
 
 Copy something, press <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>, and the wheel opens at the pointer for it. Click a petal (or <kbd>Shift</kbd>, <kbd>Ctrl</kbd>, <kbd>Alt</kbd> to switch wheels, <kbd>Esc</kbd> to close).
 
-| What you copied | What opens |
-|---|---|
-| A snip or a copied picture (<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, *Copy image* in a browser) | **Actions**: Copy Text, Float, Save, Remove Details. Other wheels convert or share it. |
-| Files in Explorer (<kbd>Ctrl</kbd>+<kbd>C</kbd>) | **Convert**, as if you'd dragged them |
-| A video link | **Convert**: MP4, MP3, M4A, WAV |
-| A file path, or several, one per line | **Convert**, for those files |
+| What you copied                                                                                      | What opens                                                                             |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| A snip or a copied picture (<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, _Copy image_ in a browser) | **Actions**: Copy Text, Float, Save, Remove Details. Other wheels convert or share it. |
+| Files in Explorer (<kbd>Ctrl</kbd>+<kbd>C</kbd>)                                                     | **Convert**, as if you'd dragged them                                                  |
+| A video link                                                                                         | **Convert**: MP4, MP3, M4A, WAV                                                        |
+| A file path, or several, one per line                                                                | **Convert**, for those files                                                           |
 
 A pasted picture is kept in `%LOCALAPPDATA%\YummyOrange\clipboard` for a day, so results made from it go to your Downloads folder, and **Save** puts the picture itself there. If another app already uses <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>, YummyOrange tells you; you can still use **Open Wheel for Clipboard** in the tray menu or <kbd>Ctrl</kbd>+<kbd>V</kbd> on the drop pad.
 
@@ -153,18 +154,18 @@ Drag a link out of your browser's address bar or a page, tap <kbd>Shift</kbd>, a
 
 ### Tray menu
 
-| Item | What it does |
-|---|---|
-| Open Drop Pad | Opens the drop pad (same as clicking the icon) |
-| Open Wheel for Clipboard | Opens the wheel for what you copied (same as <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>) |
-| Win+Alt+V opens the wheel for the clipboard | Turns the hotkey on or off |
-| Drag + Shift / Ctrl / Alt opens the wheel | Turns the gesture on or off |
-| Start with Windows | Starts YummyOrange when you sign in |
-| Add to Explorer's Send To menu | Adds *YummyOrange* to right-click → *Send to* |
-| Helpers | Downloads or updates ffmpeg and yt-dlp, or opens their folder |
-| Check for Updates… | Asks GitHub for a newer release |
-| Report a Bug… / Request a Feature… | Opens a form on GitHub |
-| About | Version and credits |
+| Item                                        | What it does                                                                             |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Open Drop Pad                               | Opens the drop pad (same as clicking the icon)                                           |
+| Open Wheel for Clipboard                    | Opens the wheel for what you copied (same as <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>) |
+| Win+Alt+V opens the wheel for the clipboard | Turns the hotkey on or off                                                               |
+| Drag + Shift / Ctrl / Alt opens the wheel   | Turns the gesture on or off                                                              |
+| Start with Windows                          | Starts YummyOrange when you sign in                                                      |
+| Add to Explorer's Send To menu              | Adds _YummyOrange_ to right-click → _Send to_                                            |
+| Helpers                                     | Downloads or updates ffmpeg and yt-dlp, or opens their folder                            |
+| Check for Updates…                          | Asks GitHub for a newer release                                                          |
+| Report a Bug… / Request a Feature…          | Opens a form on GitHub                                                                   |
+| About                                       | Version and credits                                                                      |
 
 ### Command line
 
@@ -182,13 +183,13 @@ yo --version
 
 ## Where files are kept
 
-| Path | What |
-|---|---|
-| Next to the original | Results (or your Downloads folder if that folder can't be written to, or the original was pasted) |
-| `%APPDATA%\YummyOrange\settings.json` | Your settings |
-| `%LOCALAPPDATA%\YummyOrange\tools` | ffmpeg and yt-dlp, once downloaded |
-| `%LOCALAPPDATA%\YummyOrange\clipboard` | Pasted pictures, cleared after a day |
-| `%LOCALAPPDATA%\YummyOrange\log.txt` | Error log, for bug reports |
+| Path                                   | What                                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Next to the original                   | Results (or your Downloads folder if that folder can't be written to, or the original was pasted) |
+| `%APPDATA%\YummyOrange\settings.json`  | Your settings                                                                                     |
+| `%LOCALAPPDATA%\YummyOrange\tools`     | ffmpeg and yt-dlp, once downloaded                                                                |
+| `%LOCALAPPDATA%\YummyOrange\clipboard` | Pasted pictures, cleared after a day                                                              |
+| `%LOCALAPPDATA%\YummyOrange\log.txt`   | Error log, for bug reports                                                                        |
 
 ## Privacy
 
@@ -206,8 +207,9 @@ The app isn't code-signed yet, so SmartScreen doesn't recognise it. Click **More
 <summary><b>The wheel doesn't open when I tap a key.</b></summary>
 
 - Make sure the tray icon is there and **Drag + Shift / Ctrl / Alt opens the wheel** is ticked in its menu.
-- Tap the key *while* you're still holding the mouse button, after the drag has started.
+- Tap the key _while_ you're still holding the mouse button, after the drag has started.
 - Windows doesn't let ordinary apps see input while a program running as administrator is in front. Use the drop pad there instead.
+
 </details>
 
 <details>
@@ -276,8 +278,9 @@ Contributions are welcome.
 1. Open an [issue](https://github.com/untamed-jr/YummyOrange-PC/issues) first for anything bigger than a small fix, so we can agree on the approach.
 2. Fork the repository and create a branch from `main`.
 3. Make your change with a test that fails without it, and keep `dotnet test` green.
-4. Add a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
-5. Open a pull request describing what changed and how you tested it.
+4. Run `npx prettier@3.10.2 --write .` so Markdown, YAML and JSON files match [Prettier](https://prettier.io) (CI checks this; Prettier doesn't format C#).
+5. Add a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
+6. Open a pull request describing what changed and how you tested it.
 
 Please keep the app's spirit: offline, no accounts, nothing uploaded, short labels.
 
@@ -296,11 +299,11 @@ Please don't report security problems in a public issue. Use **Report a vulnerab
 
 YummyOrange for PC follows [Semantic Versioning](https://semver.org), written without a zero patch:
 
-| Change | Example |
-|---|---|
-| Bug fixes | 1.0 → **1.0.1** |
-| New features | 1.0.1 → **1.1** |
-| Changes that break how you use it | 1.4 → **2.0** |
+| Change                            | Example         |
+| --------------------------------- | --------------- |
+| Bug fixes                         | 1.0 → **1.0.1** |
+| New features                      | 1.0.1 → **1.1** |
+| Changes that break how you use it | 1.4 → **2.0**   |
 
 Every release is listed in [CHANGELOG.md](CHANGELOG.md) and on the [Releases](https://github.com/untamed-jr/YummyOrange-PC/releases) page.
 

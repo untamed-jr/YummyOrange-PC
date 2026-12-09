@@ -25,7 +25,12 @@ body:
     id: download
     attributes:
       label: Which download?
-      options: [win-x64, win-x64-needs-dotnet, win-arm64, win-arm64-needs-dotnet, Built from source]
+      options:
+        - win-x64
+        - win-x64-needs-dotnet
+        - win-arm64
+        - win-arm64-needs-dotnet
+        - Built from source
   - type: textarea
     id: steps
     attributes:

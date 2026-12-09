@@ -12,6 +12,10 @@ The 0.1.x versions were early previews. 1.0 is the first stable release.
 
 ## [Unreleased]
 
+### Changed
+
+- Markdown, YAML and JSON files are formatted with [Prettier](https://prettier.io), and CI checks that they stay that way.
+
 ## [1.3] - 2026-12-08
 
 ### Added

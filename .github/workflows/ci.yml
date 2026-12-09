@@ -10,6 +10,14 @@ permissions:
   contents: read
 
 jobs:
+  format:
+    name: Formatting (Prettier)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Markdown, YAML and JSON with Prettier
+        run: npx --yes prettier@3.10.2 --check .
+
   test-linux:
     name: Engine tests (Linux)
     runs-on: ubuntu-latest

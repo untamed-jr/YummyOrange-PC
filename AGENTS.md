@@ -7,22 +7,23 @@ docs introduce themselves.
 
 ## Commands
 
-| | |
-|---|---|
-| Build everything | `dotnet build YummyOrange.sln` (the WPF app builds on Linux too, thanks to `EnableWindowsTargeting`) |
-| Run the app | `dotnet run --project src/YummyOrange` (Windows) |
-| Tests | `dotnet test tests/YummyOrange.Core.Tests` (needs `ffmpeg` on PATH); `tests/YummyOrange.Windows.Tests` on Windows only |
-| Run without the app | `dotnet run --project src/YummyOrange.Cli -- --list f.png`, `--convert jpg f.heic`, `--tool trim --opt start=1 f.mp4` |
-| Release | see *Releasing* below; CI does the building |
+|                     |                                                                                                                        |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Build everything    | `dotnet build YummyOrange.sln` (the WPF app builds on Linux too, thanks to `EnableWindowsTargeting`)                   |
+| Run the app         | `dotnet run --project src/YummyOrange` (Windows)                                                                       |
+| Tests               | `dotnet test tests/YummyOrange.Core.Tests` (needs `ffmpeg` on PATH); `tests/YummyOrange.Windows.Tests` on Windows only |
+| Run without the app | `dotnet run --project src/YummyOrange.Cli -- --list f.png`, `--convert jpg f.heic`, `--tool trim --opt start=1 f.mp4`  |
+| Format              | `npx prettier@3.10.2 --write .` for Markdown, YAML and JSON (CI runs `--check`); Prettier doesn't do C#                |
+| Release             | see _Releasing_ below; CI does the building                                                                            |
 
 ## Projects
 
-| Project | What |
-|---|---|
-| `src/YummyOrange.Core` | The engine, no Windows APIs (net8.0): what the wheels offer and the work itself. Tested on Linux and Windows. |
-| `src/YummyOrange` | The Windows app: tray, gesture, wheel, prompts, results shelf, and `WindowsPlatform` (PDF rendering, HEIC, clipboard). |
-| `src/YummyOrange.Cli` | `yo`, the command line. |
-| `tests/YummyOrange.Core.Tests` | xUnit tests; most run real ffmpeg on small generated files. |
+| Project                           | What                                                                                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/YummyOrange.Core`            | The engine, no Windows APIs (net8.0): what the wheels offer and the work itself. Tested on Linux and Windows.                         |
+| `src/YummyOrange`                 | The Windows app: tray, gesture, wheel, prompts, results shelf, and `WindowsPlatform` (PDF rendering, HEIC, clipboard).                |
+| `src/YummyOrange.Cli`             | `yo`, the command line.                                                                                                               |
+| `tests/YummyOrange.Core.Tests`    | xUnit tests; most run real ffmpeg on small generated files.                                                                           |
 | `tests/YummyOrange.Windows.Tests` | Tests of `WindowsPlatform` (text recognition, PDF rendering) and `ClipboardInput` against real Windows APIs; CI runs them on Windows. |
 
 ## How a drop works
@@ -42,18 +43,18 @@ one item at a time; `Combines` ones get them all.
 
 ## Engine files (`src/YummyOrange.Core`)
 
-| File | What |
-|---|---|
-| `Kinds` | what an item is (by extension, or a web link) |
-| `Commands`, `JobRunner`, `Options` | petals, running them, their options and time text |
-| `Converter`, `MediaTools`, `Ffmpeg` | pictures, video and sound through ffmpeg (args as lists, never a shell) |
-| `PdfTools` | PDFsharp: pictures to PDF, merge, split, pages, rotate, compress; pages to pictures via `IPlatform` |
-| `Archives` | zip, extract (zip-slip safe) |
-| `Share` | Share for…: Discord / WhatsApp / Email / Instagram 9:16 presets, built on `MediaTools.FitVideoAsync` and `FitImageAsync` |
-| `PictureText` | Copy Text: words from pictures and PDF pages through `IPlatform.RecognizeText` (Windows OCR) |
-| `ClipboardText` | Links and existing file paths in copied text, for the clipboard wheel. `OutputPaths.NewClipboardFile`/`IsFromClipboard` stage pasted pictures and send their results to Downloads |
-| `LinkDownload`, `ToolInstaller`, `Tools` | yt-dlp; fetching ffmpeg/yt-dlp with checksum checks; finding and running helpers |
-| `OutputPaths`, `Platform` | where results go ("name 2.ext", never overwrite); what only the app can do |
+| File                                     | What                                                                                                                                                                              |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Kinds`                                  | what an item is (by extension, or a web link)                                                                                                                                     |
+| `Commands`, `JobRunner`, `Options`       | petals, running them, their options and time text                                                                                                                                 |
+| `Converter`, `MediaTools`, `Ffmpeg`      | pictures, video and sound through ffmpeg (args as lists, never a shell)                                                                                                           |
+| `PdfTools`                               | PDFsharp: pictures to PDF, merge, split, pages, rotate, compress; pages to pictures via `IPlatform`                                                                               |
+| `Archives`                               | zip, extract (zip-slip safe)                                                                                                                                                      |
+| `Share`                                  | Share for…: Discord / WhatsApp / Email / Instagram 9:16 presets, built on `MediaTools.FitVideoAsync` and `FitImageAsync`                                                          |
+| `PictureText`                            | Copy Text: words from pictures and PDF pages through `IPlatform.RecognizeText` (Windows OCR)                                                                                      |
+| `ClipboardText`                          | Links and existing file paths in copied text, for the clipboard wheel. `OutputPaths.NewClipboardFile`/`IsFromClipboard` stage pasted pictures and send their results to Downloads |
+| `LinkDownload`, `ToolInstaller`, `Tools` | yt-dlp; fetching ffmpeg/yt-dlp with checksum checks; finding and running helpers                                                                                                  |
+| `OutputPaths`, `Platform`                | where results go ("name 2.ext", never overwrite); what only the app can do                                                                                                        |
 
 ## Rules
 

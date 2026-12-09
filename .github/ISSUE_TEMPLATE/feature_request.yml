@@ -18,7 +18,12 @@ body:
     id: wheel
     attributes:
       label: Where would it fit?
-      options: [Convert wheel (Shift), Tools wheel (Ctrl), Actions wheel (Alt), Tray menu or settings, Not sure]
+      options:
+        - Convert wheel (Shift)
+        - Tools wheel (Ctrl)
+        - Actions wheel (Alt)
+        - Tray menu or settings
+        - Not sure
   - type: checkboxes
     id: mac
     attributes:
