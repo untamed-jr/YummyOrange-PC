@@ -3,16 +3,23 @@
 <p align="center"><b>Drag a file. Tap a key. Drop it on the wheel.</b></p>
 
 <p align="center">
-  <a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/badge/release-v1.3-E2669C" alt="Latest release: v1.3"></a>
-  <a href="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml"><img src="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml/badge.svg?branch=main" alt="Build status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
-  <a href="https://github.com/belav/csharpier"><img src="https://img.shields.io/badge/code_style-csharpier-7B3FE4" alt="Code style: CSharpier"></a>
-  <a href="https://github.com/prettier/prettier"><img src="https://img.shields.io/badge/code_style-prettier-ff69b4" alt="Code style: Prettier"></a>
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white" alt="Windows 10 and 11">
-  <img src="https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white" alt=".NET 8">
+  <a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/badge/release-v1.3-E2669C?logo=github&logoColor=white" alt="Latest release: v1.3"></a>
+  <a href="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml"><img src="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/release.yml"><img src="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/release.yml/badge.svg" alt="Release build status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3DA639?logo=opensourceinitiative&logoColor=white" alt="MIT license"></a>
+  <br>
+  <a href="#requirements"><img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc%2BPHBhdGggZmlsbD0nI2ZmZicgZD0nTTAgMGgxMS4zNzd2MTEuMzcySDB6bTEyLjYyMyAwSDI0djExLjM3MkgxMi42MjN6TTAgMTIuNjIzaDExLjM3N1YyNEgwem0xMi42MjMgMEgyNFYyNEgxMi42MjN6Jy8%2BPC9zdmc%2B" alt="Windows 10 and 11"></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/arch-x64%20%7C%20ARM64-0091BD?logo=arm&logoColor=white" alt="x64 and ARM64"></a>
+  <a href="#building-from-source"><img src="https://img.shields.io/badge/built_with-.NET%208%20%C2%B7%20WPF-512BD4?logo=dotnet&logoColor=white" alt="Built with .NET 8 and WPF"></a>
+  <br>
+  <a href="#versioning"><img src="https://img.shields.io/badge/versioning-SemVer-3F4551?logo=semver&logoColor=white" alt="Semantic Versioning"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-Keep%20a%20Changelog-E05735?logo=keepachangelog&logoColor=white" alt="Keep a Changelog"></a>
+  <a href="https://github.com/belav/csharpier"><img src="https://img.shields.io/badge/code_style-CSharpier-7B3FE4" alt="Code style: CSharpier"></a>
+  <a href="https://github.com/prettier/prettier"><img src="https://img.shields.io/badge/code_style-Prettier-F7B93E?logo=prettier&logoColor=black" alt="Code style: Prettier"></a>
+  <a href="#contributing"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen?logo=github&logoColor=white" alt="Pull requests welcome"></a>
 </p>
 
-<p align="center"><a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/badge/Download_for_Windows-E2669C?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows"></a></p>
+<p align="center"><a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/badge/Download_for_Windows-E2669C?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc%2BPHBhdGggZmlsbD0nI2ZmZicgZD0nTTAgMGgxMS4zNzd2MTEuMzcySDB6bTEyLjYyMyAwSDI0djExLjM3MkgxMi42MjN6TTAgMTIuNjIzaDExLjM3N1YyNEgwem0xMi42MjMgMEgyNFYyNEgxMi42MjN6Jy8%2BPC9zdmc%2B" alt="Download for Windows"></a></p>
 
 <p align="center">An unofficial Windows port of <a href="https://github.com/furqan4545/yummyorange"><b>YummyOrange</b></a>, the free Mac app by <a href="https://github.com/furqan4545">Furqan Ali</a>,<br>brought to the PC by <a href="https://github.com/untamed-jr">Razmik Gasparyan</a> (untamed-jr).<br>The idea, the wheel, the name and the icon are theirs. Go give the original a ⭐.</p>
 
