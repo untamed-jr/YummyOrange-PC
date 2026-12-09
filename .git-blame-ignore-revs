@@ -1,0 +1,5 @@
+# Formatting-only commits, hidden from git blame (GitHub reads this file).
+# Locally: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Format the C# code with CSharpier
+4d947c5536c8cf671ddd644093e01cbab2dc8f56
