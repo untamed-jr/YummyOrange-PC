@@ -18,24 +18,43 @@ internal sealed class Hotkey : IDisposable
     public Hotkey()
     {
         // HWND_MESSAGE (-3): a window that only receives messages; never shown, never in Alt+Tab.
-        window = new HwndSource(new HwndSourceParameters("YummyOrangeHotkey") { ParentWindow = new IntPtr(-3), WindowStyle = 0 });
-        window.AddHook((IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled) =>
-        {
-            if (msg == Native.WM_HOTKEY && wParam.ToInt32() == Id)
+        window = new HwndSource(
+            new HwndSourceParameters("YummyOrangeHotkey")
             {
-                handled = true;
-                Pressed?.Invoke();
+                ParentWindow = new IntPtr(-3),
+                WindowStyle = 0,
             }
-            return IntPtr.Zero;
-        });
+        );
+        window.AddHook(
+            (IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled) =>
+            {
+                if (msg == Native.WM_HOTKEY && wParam.ToInt32() == Id)
+                {
+                    handled = true;
+                    Pressed?.Invoke();
+                }
+                return IntPtr.Zero;
+            }
+        );
     }
 
     /// <summary>Turns the shortcut on or off. False when another app already owns Win+Alt+V.</summary>
     public bool SetEnabled(bool on)
     {
-        if (on == registered) return true;
-        if (on) registered = Native.RegisterHotKey(window.Handle, Id, Native.MOD_WIN | Native.MOD_ALT | Native.MOD_NOREPEAT, VK_V);
-        else { Native.UnregisterHotKey(window.Handle, Id); registered = false; }
+        if (on == registered)
+            return true;
+        if (on)
+            registered = Native.RegisterHotKey(
+                window.Handle,
+                Id,
+                Native.MOD_WIN | Native.MOD_ALT | Native.MOD_NOREPEAT,
+                VK_V
+            );
+        else
+        {
+            Native.UnregisterHotKey(window.Handle, Id);
+            registered = false;
+        }
         return registered == on;
     }
 

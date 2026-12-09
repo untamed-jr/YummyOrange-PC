@@ -28,7 +28,10 @@ public class ClipboardTests(ClipboardFolders folders) : IClassFixture<ClipboardF
 {
     [Fact]
     public void A_copied_link_is_a_link() =>
-        Assert.Equal(["https://www.youtube.com/watch?v=abc"], ClipboardText.Items("  https://www.youtube.com/watch?v=abc \r\n"));
+        Assert.Equal(
+            ["https://www.youtube.com/watch?v=abc"],
+            ClipboardText.Items("  https://www.youtube.com/watch?v=abc \r\n")
+        );
 
     [Fact]
     public void Copied_paths_of_real_files_are_used_quotes_and_all()
@@ -37,7 +40,8 @@ public class ClipboardTests(ClipboardFolders folders) : IClassFixture<ClipboardF
         var b = Path.Combine(folders.Root, "c.txt");
         File.WriteAllText(a, "x");
         File.WriteAllText(b, "y");
-        var text = $"\"{a}\"\r\n{b}\r\n{Path.Combine(folders.Root, "missing.txt")}\r\nnot a path\r\n{a}";
+        var text =
+            $"\"{a}\"\r\n{b}\r\n{Path.Combine(folders.Root, "missing.txt")}\r\nnot a path\r\n{a}";
         Assert.Equal([a, b], ClipboardText.Items(text));
     }
 
@@ -56,11 +60,17 @@ public class ClipboardTests(ClipboardFolders folders) : IClassFixture<ClipboardF
         var first = OutputPaths.NewClipboardFile("png", now);
         Assert.Equal(Path.Combine(folders.Clip, "Clipboard 2026-12-08 at 14.30.05.png"), first);
         File.WriteAllBytes(first, [1]);
-        Assert.Equal("Clipboard 2026-12-08 at 14.30.05 2.png", Path.GetFileName(OutputPaths.NewClipboardFile("png", now)));
+        Assert.Equal(
+            "Clipboard 2026-12-08 at 14.30.05 2.png",
+            Path.GetFileName(OutputPaths.NewClipboardFile("png", now))
+        );
 
         Assert.True(OutputPaths.IsFromClipboard(first));
         Assert.False(OutputPaths.IsFromClipboard(Path.Combine(folders.Root, "elsewhere.png")));
-        Assert.Equal(Path.Combine(folders.Downloads, "Clipboard 2026-12-08 at 14.30.05.jpg"), OutputPaths.Next(first, "jpg"));
+        Assert.Equal(
+            Path.Combine(folders.Downloads, "Clipboard 2026-12-08 at 14.30.05.jpg"),
+            OutputPaths.Next(first, "jpg")
+        );
     }
 
     [Fact]
@@ -84,8 +94,14 @@ public class ClipboardTests(ClipboardFolders folders) : IClassFixture<ClipboardF
         File.WriteAllBytes(pasted, [1, 2, 3]);
         var save = Registry.For(Wheel.Actions, [pasted]).Single(c => c.Id == "save");
         var output = Assert.Single(await save.Run([pasted], new ToolOptions(), null, default));
-        Assert.Equal(Path.Combine(folders.Downloads, "Clipboard 2026-12-08 at 15.00.00.png"), output);
+        Assert.Equal(
+            Path.Combine(folders.Downloads, "Clipboard 2026-12-08 at 15.00.00.png"),
+            output
+        );
         Assert.Equal([1, 2, 3], File.ReadAllBytes(output));
-        Assert.DoesNotContain(Registry.For(Wheel.Actions, [Path.Combine(folders.Root, "x.png")]), c => c.Id == "save");
+        Assert.DoesNotContain(
+            Registry.For(Wheel.Actions, [Path.Combine(folders.Root, "x.png")]),
+            c => c.Id == "save"
+        );
     }
 }

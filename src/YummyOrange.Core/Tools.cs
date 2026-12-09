@@ -24,8 +24,13 @@ public static class ExternalTools
         get
         {
             var overrideDir = Environment.GetEnvironmentVariable("YUMMYORANGE_TOOLS");
-            if (!string.IsNullOrWhiteSpace(overrideDir)) return overrideDir;
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "YummyOrange", "tools");
+            if (!string.IsNullOrWhiteSpace(overrideDir))
+                return overrideDir;
+            return Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "YummyOrange",
+                "tools"
+            );
         }
     }
 
@@ -34,18 +39,29 @@ public static class ExternalTools
     /// <summary>The full path to a helper, or null when it can't be found.</summary>
     public static string? Find(string tool)
     {
-        var env = Environment.GetEnvironmentVariable("YUMMYORANGE_" + tool.ToUpperInvariant().Replace("-", ""));
-        if (!string.IsNullOrWhiteSpace(env) && File.Exists(env)) return env;
+        var env = Environment.GetEnvironmentVariable(
+            "YUMMYORANGE_" + tool.ToUpperInvariant().Replace("-", "")
+        );
+        if (!string.IsNullOrWhiteSpace(env) && File.Exists(env))
+            return env;
         var own = Path.Combine(ToolsDir, ExeName(tool));
-        if (File.Exists(own)) return own;
+        if (File.Exists(own))
+            return own;
         var next = Path.Combine(AppContext.BaseDirectory, ExeName(tool));
-        if (File.Exists(next)) return next;
-        foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+        if (File.Exists(next))
+            return next;
+        foreach (
+            var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(
+                Path.PathSeparator,
+                StringSplitOptions.RemoveEmptyEntries
+            )
+        )
         {
             try
             {
                 var candidate = Path.Combine(dir.Trim('"'), ExeName(tool));
-                if (File.Exists(candidate)) return candidate;
+                if (File.Exists(candidate))
+                    return candidate;
             }
             catch (ArgumentException) { }
         }
@@ -60,8 +76,14 @@ public sealed record ProcessResult(int ExitCode, string StdOut, string StdErr);
 /// <summary>Runs a helper with arguments passed as a list (never through a shell), reading its output line by line.</summary>
 public static class ProcessRunner
 {
-    public static async Task<ProcessResult> RunAsync(string exe, IEnumerable<string> args, CancellationToken ct = default,
-        Action<string>? onStdOut = null, Action<string>? onStdErr = null, string? workingDir = null)
+    public static async Task<ProcessResult> RunAsync(
+        string exe,
+        IEnumerable<string> args,
+        CancellationToken ct = default,
+        Action<string>? onStdOut = null,
+        Action<string>? onStdErr = null,
+        string? workingDir = null
+    )
     {
         var psi = new ProcessStartInfo(exe)
         {
@@ -73,8 +95,10 @@ public static class ProcessRunner
             StandardOutputEncoding = Encoding.UTF8,
             StandardErrorEncoding = Encoding.UTF8,
         };
-        if (workingDir != null) psi.WorkingDirectory = workingDir;
-        foreach (var a in args) psi.ArgumentList.Add(a);
+        if (workingDir != null)
+            psi.WorkingDirectory = workingDir;
+        foreach (var a in args)
+            psi.ArgumentList.Add(a);
 
         using var p = new Process { StartInfo = psi, EnableRaisingEvents = true };
         var stdout = new StringBuilder();
@@ -83,30 +107,64 @@ public static class ProcessRunner
         var errDone = new TaskCompletionSource();
         p.OutputDataReceived += (_, e) =>
         {
-            if (e.Data == null) { outDone.TrySetResult(); return; }
-            lock (stdout) stdout.AppendLine(e.Data);
+            if (e.Data == null)
+            {
+                outDone.TrySetResult();
+                return;
+            }
+            lock (stdout)
+                stdout.AppendLine(e.Data);
             onStdOut?.Invoke(e.Data);
         };
         p.ErrorDataReceived += (_, e) =>
         {
-            if (e.Data == null) { errDone.TrySetResult(); return; }
-            lock (stderr) { if (stderr.Length < 200_000) stderr.AppendLine(e.Data); }
+            if (e.Data == null)
+            {
+                errDone.TrySetResult();
+                return;
+            }
+            lock (stderr)
+            {
+                if (stderr.Length < 200_000)
+                    stderr.AppendLine(e.Data);
+            }
             onStdErr?.Invoke(e.Data);
         };
-        try { p.Start(); }
-        catch (System.ComponentModel.Win32Exception ex) { throw new UserFacingException($"Couldn't start {Path.GetFileName(exe)}: {ex.Message}"); }
+        try
+        {
+            p.Start();
+        }
+        catch (System.ComponentModel.Win32Exception ex)
+        {
+            throw new UserFacingException($"Couldn't start {Path.GetFileName(exe)}: {ex.Message}");
+        }
         p.StandardInput.Close();
         p.BeginOutputReadLine();
         p.BeginErrorReadLine();
-        using (ct.Register(() => { try { p.Kill(entireProcessTree: true); } catch { } }))
+        using (
+            ct.Register(() =>
+            {
+                try
+                {
+                    p.Kill(entireProcessTree: true);
+                }
+                catch { }
+            })
+        )
         {
             await p.WaitForExitAsync(CancellationToken.None).ConfigureAwait(false);
-            await Task.WhenAll(outDone.Task, errDone.Task).WaitAsync(TimeSpan.FromSeconds(5)).ContinueWith(_ => { }).ConfigureAwait(false);
+            await Task.WhenAll(outDone.Task, errDone.Task)
+                .WaitAsync(TimeSpan.FromSeconds(5))
+                .ContinueWith(_ => { })
+                .ConfigureAwait(false);
         }
         ct.ThrowIfCancellationRequested();
-        string o, e2;
-        lock (stdout) o = stdout.ToString();
-        lock (stderr) e2 = stderr.ToString();
+        string o,
+            e2;
+        lock (stdout)
+            o = stdout.ToString();
+        lock (stderr)
+            e2 = stderr.ToString();
         return new ProcessResult(p.ExitCode, o, e2);
     }
 }

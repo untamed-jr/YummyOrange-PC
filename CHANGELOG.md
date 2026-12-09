@@ -14,7 +14,7 @@ The 0.1.x versions were early previews. 1.0 is the first stable release.
 
 ### Changed
 
-- Markdown, YAML and JSON files are formatted with [Prettier](https://prettier.io), and CI checks that they stay that way.
+- The C# code is formatted with [CSharpier](https://csharpier.com), and Markdown, YAML and JSON files with [Prettier](https://prettier.io). CI checks that both stay that way.
 
 ## [1.3] - 2026-12-08
 

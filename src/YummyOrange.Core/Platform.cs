@@ -6,7 +6,14 @@ public interface IPlatform
 {
     /// <summary>Renders every page of a PDF into <paramref name="outDir"/> as "png" or "jpg"; returns the files in page order.
     /// Null when this platform can't render PDFs.</summary>
-    Task<IReadOnlyList<string>>? RenderPdf(string pdf, string format, double scale, string outDir, IProgress<double>? progress, CancellationToken ct);
+    Task<IReadOnlyList<string>>? RenderPdf(
+        string pdf,
+        string format,
+        double scale,
+        string outDir,
+        IProgress<double>? progress,
+        CancellationToken ct
+    );
 
     /// <summary>Decodes a picture ffmpeg can't read (HEIC on Windows, through the system's codecs) to a PNG. Null when it can't.</summary>
     Task<string?> DecodeImageToPng(string image, string outDir, CancellationToken ct);
@@ -16,8 +23,10 @@ public interface IPlatform
     Task<string>? RecognizeText(string image, CancellationToken ct);
 
     void CopyText(string text);
+
     /// <summary>Puts a picture on the clipboard; false when unsupported.</summary>
     bool CopyImage(string image);
+
     /// <summary>Shows a picture in a small always-on-top window; false when unsupported.</summary>
     bool Float(string image);
 }
@@ -25,11 +34,24 @@ public interface IPlatform
 /// <summary>The command line's platform: no PDF rendering, prints instead of copying.</summary>
 public sealed class ConsolePlatform : IPlatform
 {
-    public Task<IReadOnlyList<string>>? RenderPdf(string pdf, string format, double scale, string outDir, IProgress<double>? progress, CancellationToken ct) => null;
-    public Task<string?> DecodeImageToPng(string image, string outDir, CancellationToken ct) => Task.FromResult<string?>(null);
+    public Task<IReadOnlyList<string>>? RenderPdf(
+        string pdf,
+        string format,
+        double scale,
+        string outDir,
+        IProgress<double>? progress,
+        CancellationToken ct
+    ) => null;
+
+    public Task<string?> DecodeImageToPng(string image, string outDir, CancellationToken ct) =>
+        Task.FromResult<string?>(null);
+
     public Task<string>? RecognizeText(string image, CancellationToken ct) => null;
+
     public void CopyText(string text) => Console.WriteLine(text);
+
     public bool CopyImage(string image) => false;
+
     public bool Float(string image) => false;
 }
 

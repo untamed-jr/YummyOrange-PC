@@ -7,14 +7,14 @@ docs introduce themselves.
 
 ## Commands
 
-|                     |                                                                                                                        |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Build everything    | `dotnet build YummyOrange.sln` (the WPF app builds on Linux too, thanks to `EnableWindowsTargeting`)                   |
-| Run the app         | `dotnet run --project src/YummyOrange` (Windows)                                                                       |
-| Tests               | `dotnet test tests/YummyOrange.Core.Tests` (needs `ffmpeg` on PATH); `tests/YummyOrange.Windows.Tests` on Windows only |
-| Run without the app | `dotnet run --project src/YummyOrange.Cli -- --list f.png`, `--convert jpg f.heic`, `--tool trim --opt start=1 f.mp4`  |
-| Format              | `npx prettier@3.10.2 --write .` for Markdown, YAML and JSON (CI runs `--check`); Prettier doesn't do C#                |
-| Release             | see _Releasing_ below; CI does the building                                                                            |
+|                     |                                                                                                                                                 |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Build everything    | `dotnet build YummyOrange.sln` (the WPF app builds on Linux too, thanks to `EnableWindowsTargeting`)                                            |
+| Run the app         | `dotnet run --project src/YummyOrange` (Windows)                                                                                                |
+| Tests               | `dotnet test tests/YummyOrange.Core.Tests` (needs `ffmpeg` on PATH); `tests/YummyOrange.Windows.Tests` on Windows only                          |
+| Run without the app | `dotnet run --project src/YummyOrange.Cli -- --list f.png`, `--convert jpg f.heic`, `--tool trim --opt start=1 f.mp4`                           |
+| Format              | `dotnet tool restore && dotnet csharpier format .` for C# and XAML; `npx prettier@3.10.2 --write .` for Markdown, YAML and JSON. CI checks both |
+| Release             | see _Releasing_ below; CI does the building                                                                                                     |
 
 ## Projects
 

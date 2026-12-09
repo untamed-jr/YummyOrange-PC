@@ -13,47 +13,72 @@ public static class ToolInstaller
 
     static bool Arm => RuntimeInformation.OSArchitecture == Architecture.Arm64;
 
-    static IEnumerable<Source> Sources(string tool) => tool switch
-    {
-        "ffmpeg" when Arm =>
-        [
-            new("https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-gpl.zip",
-                "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/checksums.sha256", "ffmpeg-master-latest-winarm64-gpl.zip"),
-        ],
-        "ffmpeg" =>
-        [
-            new("https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip",
-                "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip.sha256", "ffmpeg-release-essentials.zip"),
-            new("https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip",
-                "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/checksums.sha256", "ffmpeg-master-latest-win64-gpl.zip"),
-        ],
-        "yt-dlp" =>
-        [
-            new("https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe",
-                "https://github.com/yt-dlp/yt-dlp/releases/latest/download/SHA2-256SUMS", "yt-dlp.exe"),
-        ],
-        _ => throw new ArgumentException("Unknown tool " + tool),
-    };
+    static IEnumerable<Source> Sources(string tool) =>
+        tool switch
+        {
+            "ffmpeg" when Arm =>
+            [
+                new(
+                    "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-winarm64-gpl.zip",
+                    "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/checksums.sha256",
+                    "ffmpeg-master-latest-winarm64-gpl.zip"
+                ),
+            ],
+            "ffmpeg" =>
+            [
+                new(
+                    "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip",
+                    "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip.sha256",
+                    "ffmpeg-release-essentials.zip"
+                ),
+                new(
+                    "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip",
+                    "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/checksums.sha256",
+                    "ffmpeg-master-latest-win64-gpl.zip"
+                ),
+            ],
+            "yt-dlp" =>
+            [
+                new(
+                    "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe",
+                    "https://github.com/yt-dlp/yt-dlp/releases/latest/download/SHA2-256SUMS",
+                    "yt-dlp.exe"
+                ),
+            ],
+            _ => throw new ArgumentException("Unknown tool " + tool),
+        };
 
-    public static string Describe(string tool) => tool switch
-    {
-        "ffmpeg" => "ffmpeg, the free engine YummyOrange uses for pictures, videos and sound (a one-time download of about 100 MB)",
-        "yt-dlp" => "yt-dlp, the free tool that saves videos from links (a one-time download of about 20 MB)",
-        _ => tool,
-    };
+    public static string Describe(string tool) =>
+        tool switch
+        {
+            "ffmpeg" =>
+                "ffmpeg, the free engine YummyOrange uses for pictures, videos and sound (a one-time download of about 100 MB)",
+            "yt-dlp" =>
+                "yt-dlp, the free tool that saves videos from links (a one-time download of about 20 MB)",
+            _ => tool,
+        };
 
     public static bool CanInstall => RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
 
     static HttpClient NewClient()
     {
         var http = new HttpClient { Timeout = TimeSpan.FromMinutes(30) };
-        http.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("YummyOrange-PC", "1.0"));
+        http.DefaultRequestHeaders.UserAgent.Add(
+            new ProductInfoHeaderValue("YummyOrange-PC", "1.0")
+        );
         return http;
     }
 
-    public static async Task InstallAsync(string tool, IProgress<double>? progress, CancellationToken ct)
+    public static async Task InstallAsync(
+        string tool,
+        IProgress<double>? progress,
+        CancellationToken ct
+    )
     {
-        if (!CanInstall) throw new UserFacingException($"Install {tool} with your package manager, then try again.");
+        if (!CanInstall)
+            throw new UserFacingException(
+                $"Install {tool} with your package manager, then try again."
+            );
         Directory.CreateDirectory(ExternalTools.ToolsDir);
         Exception? lastError = null;
         foreach (var source in Sources(tool))
@@ -63,41 +88,71 @@ public static class ToolInstaller
                 await InstallFromAsync(tool, source, progress, ct).ConfigureAwait(false);
                 return;
             }
-            catch (OperationCanceledException) { throw; }
-            catch (Exception ex) { lastError = ex; }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                lastError = ex;
+            }
         }
         throw new UserFacingException($"Couldn't download {tool}: {lastError?.Message}");
     }
 
-    static async Task InstallFromAsync(string tool, Source source, IProgress<double>? progress, CancellationToken ct)
+    static async Task InstallFromAsync(
+        string tool,
+        Source source,
+        IProgress<double>? progress,
+        CancellationToken ct
+    )
     {
         using var http = NewClient();
-        var expected = ExpectedHash(await http.GetStringAsync(source.SumsUrl, ct).ConfigureAwait(false), source.FileName)
-                       ?? throw new InvalidOperationException("no published checksum for " + source.FileName);
+        var expected =
+            ExpectedHash(
+                await http.GetStringAsync(source.SumsUrl, ct).ConfigureAwait(false),
+                source.FileName
+            )
+            ?? throw new InvalidOperationException("no published checksum for " + source.FileName);
         var tmp = OutputPaths.TempDir();
         try
         {
             var download = Path.Combine(tmp, source.FileName);
-            using (var resp = await http.GetAsync(source.Url, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false))
+            using (
+                var resp = await http.GetAsync(
+                        source.Url,
+                        HttpCompletionOption.ResponseHeadersRead,
+                        ct
+                    )
+                    .ConfigureAwait(false)
+            )
             {
                 resp.EnsureSuccessStatusCode();
                 var total = resp.Content.Headers.ContentLength ?? 0;
-                await using var net = await resp.Content.ReadAsStreamAsync(ct).ConfigureAwait(false);
+                await using var net = await resp
+                    .Content.ReadAsStreamAsync(ct)
+                    .ConfigureAwait(false);
                 await using var file = File.Create(download);
                 var buffer = new byte[1 << 16];
-                long done = 0; int n;
+                long done = 0;
+                int n;
                 while ((n = await net.ReadAsync(buffer, ct).ConfigureAwait(false)) > 0)
                 {
                     await file.WriteAsync(buffer.AsMemory(0, n), ct).ConfigureAwait(false);
                     done += n;
-                    if (total > 0) progress?.Report(Math.Min(0.95, done * 0.95 / total));
+                    if (total > 0)
+                        progress?.Report(Math.Min(0.95, done * 0.95 / total));
                 }
             }
             string actual;
             await using (var check = File.OpenRead(download))
-                actual = Convert.ToHexString(await SHA256.HashDataAsync(check, ct).ConfigureAwait(false));
+                actual = Convert.ToHexString(
+                    await SHA256.HashDataAsync(check, ct).ConfigureAwait(false)
+                );
             if (!actual.Equals(expected, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("the download didn't match its published checksum");
+                throw new InvalidOperationException(
+                    "the download didn't match its published checksum"
+                );
 
             if (source.FileName.EndsWith(".zip", StringComparison.OrdinalIgnoreCase))
             {
@@ -106,37 +161,58 @@ public static class ToolInstaller
                 var found = 0;
                 foreach (var entry in zip.Entries)
                 {
-                    if (!wanted.Contains(entry.Name, StringComparer.OrdinalIgnoreCase) || !entry.FullName.Contains("/bin/")) continue;
+                    if (
+                        !wanted.Contains(entry.Name, StringComparer.OrdinalIgnoreCase)
+                        || !entry.FullName.Contains("/bin/")
+                    )
+                        continue;
                     var dest = Path.Combine(ExternalTools.ToolsDir, entry.Name.ToLowerInvariant());
                     var partial = dest + ".partial";
                     entry.ExtractToFile(partial, overwrite: true);
                     File.Move(partial, dest, overwrite: true);
                     found++;
                 }
-                if (found == 0) throw new InvalidOperationException("ffmpeg.exe wasn't in the download");
+                if (found == 0)
+                    throw new InvalidOperationException("ffmpeg.exe wasn't in the download");
             }
             else
             {
-                File.Move(download, Path.Combine(ExternalTools.ToolsDir, ExternalTools.ExeName(tool)), overwrite: true);
+                File.Move(
+                    download,
+                    Path.Combine(ExternalTools.ToolsDir, ExternalTools.ExeName(tool)),
+                    overwrite: true
+                );
             }
             progress?.Report(1);
         }
-        finally { OutputPaths.TryDeleteDir(tmp); }
+        finally
+        {
+            OutputPaths.TryDeleteDir(tmp);
+        }
     }
 
     /// <summary>Finds a file's SHA-256 in a sums file ("hash  name" lines), or takes the only hash in a one-hash file.</summary>
     internal static string? ExpectedHash(string sums, string fileName)
     {
-        var lines = sums.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        var lines = sums.Split(
+            '\n',
+            StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries
+        );
         foreach (var line in lines)
         {
             var parts = line.Split((char[])[' ', '\t', '*'], StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length >= 2 && parts[^1].Equals(fileName, StringComparison.OrdinalIgnoreCase) && IsHash(parts[0])) return parts[0];
+            if (
+                parts.Length >= 2
+                && parts[^1].Equals(fileName, StringComparison.OrdinalIgnoreCase)
+                && IsHash(parts[0])
+            )
+                return parts[0];
         }
         if (lines.Length == 1)
         {
             var only = lines[0].Split(' ', StringSplitOptions.RemoveEmptyEntries)[0];
-            if (IsHash(only)) return only;
+            if (IsHash(only))
+                return only;
         }
         return null;
     }

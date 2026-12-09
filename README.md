@@ -6,6 +6,7 @@
   <a href="https://github.com/untamed-jr/YummyOrange-PC/releases/latest"><img src="https://img.shields.io/badge/release-v1.3-E2669C" alt="Latest release: v1.3"></a>
   <a href="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml"><img src="https://github.com/untamed-jr/YummyOrange-PC/actions/workflows/ci.yml/badge.svg?branch=main" alt="Build status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <a href="https://github.com/belav/csharpier"><img src="https://img.shields.io/badge/code_style-csharpier-7B3FE4" alt="Code style: CSharpier"></a>
   <a href="https://github.com/prettier/prettier"><img src="https://img.shields.io/badge/code_style-prettier-ff69b4" alt="Code style: Prettier"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white" alt=".NET 8">
@@ -278,7 +279,9 @@ Contributions are welcome.
 1. Open an [issue](https://github.com/untamed-jr/YummyOrange-PC/issues) first for anything bigger than a small fix, so we can agree on the approach.
 2. Fork the repository and create a branch from `main`.
 3. Make your change with a test that fails without it, and keep `dotnet test` green.
-4. Run `npx prettier@3.10.2 --write .` so Markdown, YAML and JSON files match [Prettier](https://prettier.io) (CI checks this; Prettier doesn't format C#).
+4. Format before you commit (CI checks both):
+   - C# and XAML: `dotnet tool restore`, then `dotnet csharpier format .` ([CSharpier](https://csharpier.com), pinned in `.config/dotnet-tools.json`).
+   - Markdown, YAML and JSON: `npx prettier@3.10.2 --write .` ([Prettier](https://prettier.io)).
 5. Add a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
 6. Open a pull request describing what changed and how you tested it.
 

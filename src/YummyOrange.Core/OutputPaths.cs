@@ -10,7 +10,8 @@ public static class OutputPaths
         get
         {
             var env = Environment.GetEnvironmentVariable("YUMMYORANGE_DOWNLOADS");
-            if (!string.IsNullOrWhiteSpace(env)) return env;
+            if (!string.IsNullOrWhiteSpace(env))
+                return env;
             var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             var dl = Path.Combine(home, "Downloads");
             return Directory.Exists(dl) ? dl : home;
@@ -24,8 +25,13 @@ public static class OutputPaths
         get
         {
             var env = Environment.GetEnvironmentVariable("YUMMYORANGE_CLIPBOARD");
-            if (!string.IsNullOrWhiteSpace(env)) return env;
-            return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "YummyOrange", "clipboard");
+            if (!string.IsNullOrWhiteSpace(env))
+                return env;
+            return Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "YummyOrange",
+                "clipboard"
+            );
         }
     }
 
@@ -34,10 +40,15 @@ public static class OutputPaths
     {
         try
         {
-            var dir = Path.GetFullPath(ClipboardDir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            var dir =
+                Path.GetFullPath(ClipboardDir).TrimEnd(Path.DirectorySeparatorChar)
+                + Path.DirectorySeparatorChar;
             return Path.GetFullPath(path).StartsWith(dir, StringComparison.OrdinalIgnoreCase);
         }
-        catch { return false; }
+        catch
+        {
+            return false;
+        }
     }
 
     /// <summary>A new, unused path for a picture from the clipboard: "Clipboard 2026-12-08 at 14.30.05.png".
@@ -47,7 +58,12 @@ public static class OutputPaths
         var dir = ClipboardDir;
         Directory.CreateDirectory(dir);
         foreach (var old in Directory.EnumerateFiles(dir))
-            try { if (now - File.GetLastWriteTime(old) > TimeSpan.FromDays(1)) File.Delete(old); } catch { }
+            try
+            {
+                if (now - File.GetLastWriteTime(old) > TimeSpan.FromDays(1))
+                    File.Delete(old);
+            }
+            catch { }
         return Unique(dir, $"Clipboard {now:yyyy-MM-dd} at {now:HH.mm.ss}", ext);
     }
 
@@ -56,10 +72,16 @@ public static class OutputPaths
     public static string Next(string input, string ext, string? label = null)
     {
         var dir = Path.GetDirectoryName(Path.GetFullPath(input));
-        if (string.IsNullOrEmpty(dir) || IsFromClipboard(input) || !CanWrite(dir)) dir = Downloads;
+        if (string.IsNullOrEmpty(dir) || IsFromClipboard(input) || !CanWrite(dir))
+            dir = Downloads;
         var stem = Path.GetFileNameWithoutExtension(input);
-        if (Kinds.Ext(input) is "tgz" or "tbz2" or "txz" && stem.EndsWith(".tar", StringComparison.OrdinalIgnoreCase)) stem = stem[..^4];
-        if (label != null) stem += $" ({label})";
+        if (
+            Kinds.Ext(input) is "tgz" or "tbz2" or "txz"
+            && stem.EndsWith(".tar", StringComparison.OrdinalIgnoreCase)
+        )
+            stem = stem[..^4];
+        if (label != null)
+            stem += $" ({label})";
         return Unique(dir, stem, ext);
     }
 
@@ -76,21 +98,33 @@ public static class OutputPaths
 
     public static string Sanitize(string name)
     {
-        var bad = Path.GetInvalidFileNameChars().Concat(['<', '>', ':', '"', '/', '\\', '|', '?', '*']).ToHashSet();
-        var clean = new string(name.Select(c => bad.Contains(c) || char.IsControl(c) ? '_' : c).ToArray()).Trim().TrimEnd('.');
-        return clean.Length == 0 ? "file" : clean.Length > 180 ? clean[..180] : clean;
+        var bad = Path.GetInvalidFileNameChars()
+            .Concat(['<', '>', ':', '"', '/', '\\', '|', '?', '*'])
+            .ToHashSet();
+        var clean = new string(
+            name.Select(c => bad.Contains(c) || char.IsControl(c) ? '_' : c).ToArray()
+        )
+            .Trim()
+            .TrimEnd('.');
+        return clean.Length == 0 ? "file"
+            : clean.Length > 180 ? clean[..180]
+            : clean;
     }
 
     static bool CanWrite(string dir)
     {
         try
         {
-            if (!Directory.Exists(dir)) return false;
+            if (!Directory.Exists(dir))
+                return false;
             var probe = Path.Combine(dir, $".yummyorange-{Guid.NewGuid():N}.tmp");
             using (File.Create(probe, 1, FileOptions.DeleteOnClose)) { }
             return true;
         }
-        catch { return false; }
+        catch
+        {
+            return false;
+        }
     }
 
     /// <summary>A private scratch folder, removed by the caller.</summary>
@@ -103,6 +137,11 @@ public static class OutputPaths
 
     public static void TryDeleteDir(string dir)
     {
-        try { if (Directory.Exists(dir)) Directory.Delete(dir, recursive: true); } catch { }
+        try
+        {
+            if (Directory.Exists(dir))
+                Directory.Delete(dir, recursive: true);
+        }
+        catch { }
     }
 }

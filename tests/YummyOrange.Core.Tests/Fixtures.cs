@@ -10,11 +10,45 @@ public sealed class Fixtures : IDisposable
     public Fixtures()
     {
         Ff("-f", "lavfi", "-i", "testsrc=s=320x240", "-frames:v", "1", P("photo.png"));
-        Ff("-f", "lavfi", "-i", "color=c=red@0.0:s=64x48,format=rgba", "-frames:v", "1", P("clear.png"));
+        Ff(
+            "-f",
+            "lavfi",
+            "-i",
+            "color=c=red@0.0:s=64x48,format=rgba",
+            "-frames:v",
+            "1",
+            P("clear.png")
+        );
         Ff("-f", "lavfi", "-i", "testsrc=s=320x240", "-frames:v", "1", "-q:v", "2", P("photo.jpg"));
-        Ff("-f", "lavfi", "-i", "testsrc2=s=320x240:d=4:r=25", "-f", "lavfi", "-i", "sine=f=440:d=4", "-shortest",
-            "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", P("clip.mp4"));
-        Ff("-f", "lavfi", "-i", "testsrc2=s=160x120:d=2:r=25", "-c:v", "libx264", "-pix_fmt", "yuv420p", P("silent.mp4"));
+        Ff(
+            "-f",
+            "lavfi",
+            "-i",
+            "testsrc2=s=320x240:d=4:r=25",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=f=440:d=4",
+            "-shortest",
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "aac",
+            P("clip.mp4")
+        );
+        Ff(
+            "-f",
+            "lavfi",
+            "-i",
+            "testsrc2=s=160x120:d=2:r=25",
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            P("silent.mp4")
+        );
         Ff("-f", "lavfi", "-i", "sine=f=330:d=3", "-c:a", "pcm_s16le", P("tone.wav"));
     }
 
@@ -32,8 +66,15 @@ public sealed class Fixtures : IDisposable
 
     public static void Ff(params string[] args)
     {
-        var r = ProcessRunner.RunAsync(ExternalTools.Require("ffmpeg"), ["-hide_banner", "-loglevel", "error", "-y", .. args]).GetAwaiter().GetResult();
-        if (r.ExitCode != 0) throw new InvalidOperationException("fixture failed: " + r.StdErr);
+        var r = ProcessRunner
+            .RunAsync(
+                ExternalTools.Require("ffmpeg"),
+                ["-hide_banner", "-loglevel", "error", "-y", .. args]
+            )
+            .GetAwaiter()
+            .GetResult();
+        if (r.ExitCode != 0)
+            throw new InvalidOperationException("fixture failed: " + r.StdErr);
     }
 
     public static Task<MediaInfo> Probe(string path) => Ffmpeg.ProbeAsync(path);

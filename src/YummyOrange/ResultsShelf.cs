@@ -36,7 +36,8 @@ internal sealed class ResultsShelf : Window
         SizeToContent = SizeToContent.Height;
         Title = "YummyOrange results";
         Content = cards;
-        SourceInitialized += (_, _) => Native.MakeToolWindow(new WindowInteropHelper(this).Handle, noActivate: true);
+        SourceInitialized += (_, _) =>
+            Native.MakeToolWindow(new WindowInteropHelper(this).Handle, noActivate: true);
         SizeChanged += (_, _) => Place();
         sweep.Tick += (_, _) => Sweep();
     }
@@ -44,30 +45,50 @@ internal sealed class ResultsShelf : Window
     void Place()
     {
         var hwnd = new WindowInteropHelper(this).Handle;
-        if (hwnd == IntPtr.Zero) return;
+        if (hwnd == IntPtr.Zero)
+            return;
         var work = Native.WorkAreaAt(Native.Cursor());
-        Native.PlaceAt(hwnd, new Native.POINT { X = (work.Left + work.Right) / 2, Y = work.Top + 8 }, topCenter: true);
+        Native.PlaceAt(
+            hwnd,
+            new Native.POINT { X = (work.Left + work.Right) / 2, Y = work.Top + 8 },
+            topCenter: true
+        );
     }
 
     void EnsureShown()
     {
-        if (!IsVisible) { Show(); Place(); }
+        if (!IsVisible)
+        {
+            Show();
+            Place();
+        }
         sweep.Start();
     }
 
     void Sweep()
     {
-        if (IsMouseOver) return;
-        foreach (var card in cards.Children.OfType<JobCard>().Where(c => c.ExpiresAt is DateTime t && DateTime.Now > t).ToList())
+        if (IsMouseOver)
+            return;
+        foreach (
+            var card in cards
+                .Children.OfType<JobCard>()
+                .Where(c => c.ExpiresAt is DateTime t && DateTime.Now > t)
+                .ToList()
+        )
             cards.Children.Remove(card);
-        if (cards.Children.Count == 0) { sweep.Stop(); Hide(); }
+        if (cards.Children.Count == 0)
+        {
+            sweep.Stop();
+            Hide();
+        }
     }
 
     public JobCard Start(string title, CancellationTokenSource cancel)
     {
         var card = new JobCard(title, cancel, c => cards.Children.Remove(c));
         cards.Children.Insert(0, card);
-        while (cards.Children.Count > 6) cards.Children.RemoveAt(cards.Children.Count - 1);
+        while (cards.Children.Count > 6)
+            cards.Children.RemoveAt(cards.Children.Count - 1);
         EnsureShown();
         return card;
     }
@@ -85,7 +106,15 @@ internal sealed class JobCard : Border
 {
     readonly StackPanel body = new();
     readonly TextBlock titleText;
-    readonly ProgressBar bar = new() { Height = 4, Minimum = 0, Maximum = 1, Margin = new Thickness(0, 6, 0, 0), Foreground = Theme.Pink, BorderThickness = new Thickness(0) };
+    readonly ProgressBar bar = new()
+    {
+        Height = 4,
+        Minimum = 0,
+        Maximum = 1,
+        Margin = new Thickness(0, 6, 0, 0),
+        Foreground = Theme.Pink,
+        BorderThickness = new Thickness(0),
+    };
     readonly Button closeButton;
     readonly CancellationTokenSource? cancel;
     public DateTime? ExpiresAt { get; private set; }
@@ -99,18 +128,42 @@ internal sealed class JobCard : Border
         Margin = new Thickness(8, 4, 8, 4);
         BorderBrush = Theme.PetalEdge;
         BorderThickness = new Thickness(1);
-        Effect = new System.Windows.Media.Effects.DropShadowEffect { BlurRadius = 14, ShadowDepth = 2, Opacity = 0.2 };
+        Effect = new System.Windows.Media.Effects.DropShadowEffect
+        {
+            BlurRadius = 14,
+            ShadowDepth = 2,
+            Opacity = 0.2,
+        };
 
         var head = new DockPanel();
         closeButton = new Button
         {
-            Content = "✕", Width = 22, Height = 22, Padding = new Thickness(0), FontSize = 11, Background = Brushes.Transparent,
-            BorderThickness = new Thickness(0), Foreground = Theme.SubText, Cursor = Cursors.Hand, ToolTip = cancel != null ? "Cancel" : "Close",
+            Content = "✕",
+            Width = 22,
+            Height = 22,
+            Padding = new Thickness(0),
+            FontSize = 11,
+            Background = Brushes.Transparent,
+            BorderThickness = new Thickness(0),
+            Foreground = Theme.SubText,
+            Cursor = Cursors.Hand,
+            ToolTip = cancel != null ? "Cancel" : "Close",
         };
-        closeButton.Click += (_, _) => { this.cancel?.Cancel(); remove(this); };
+        closeButton.Click += (_, _) =>
+        {
+            this.cancel?.Cancel();
+            remove(this);
+        };
         DockPanel.SetDock(closeButton, Dock.Right);
         head.Children.Add(closeButton);
-        titleText = new TextBlock { Text = title, Foreground = Theme.Text, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
+        titleText = new TextBlock
+        {
+            Text = title,
+            Foreground = Theme.Text,
+            FontWeight = FontWeights.SemiBold,
+            TextTrimming = TextTrimming.CharacterEllipsis,
+            VerticalAlignment = VerticalAlignment.Center,
+        };
         head.Children.Add(titleText);
         body.Children.Add(head);
         if (cancel != null)
@@ -119,67 +172,140 @@ internal sealed class JobCard : Border
             body.Children.Add(bar);
         }
         Child = body;
-        MouseEnter += (_, _) => { if (ExpiresAt != null) ExpiresAt = DateTime.Now.AddSeconds(8); };
+        MouseEnter += (_, _) =>
+        {
+            if (ExpiresAt != null)
+                ExpiresAt = DateTime.Now.AddSeconds(8);
+        };
     }
 
     public void SetTitle(string text) => titleText.Text = text;
 
     public void Report(double p)
     {
-        if (p <= 0.001) return;
+        if (p <= 0.001)
+            return;
         bar.IsIndeterminate = false;
         bar.Value = p;
     }
 
-    public void Finish(IReadOnlyList<string> outputs, IReadOnlyList<JobError> errors, bool quick = false)
+    public void Finish(
+        IReadOnlyList<string> outputs,
+        IReadOnlyList<JobError> errors,
+        bool quick = false
+    )
     {
         body.Children.Remove(bar);
         closeButton.ToolTip = "Close";
-        foreach (var output in outputs.Take(8)) body.Children.Add(FileRow(output));
-        if (outputs.Count > 8) body.Children.Add(new TextBlock { Text = $"and {outputs.Count - 8} more", Foreground = Theme.SubText, Margin = new Thickness(0, 4, 0, 0) });
+        foreach (var output in outputs.Take(8))
+            body.Children.Add(FileRow(output));
+        if (outputs.Count > 8)
+            body.Children.Add(
+                new TextBlock
+                {
+                    Text = $"and {outputs.Count - 8} more",
+                    Foreground = Theme.SubText,
+                    Margin = new Thickness(0, 4, 0, 0),
+                }
+            );
         foreach (var e in errors.Take(4))
-            body.Children.Add(new TextBlock
-            {
-                Text = errors.Count == 1 && outputs.Count == 0 ? e.Message : $"{e.Input}: {e.Message}",
-                Foreground = Theme.Error, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0), MaxWidth = 350,
-            });
-        ExpiresAt = DateTime.Now.AddSeconds(quick ? 2 : errors.Count > 0 ? 20 : 12);
+            body.Children.Add(
+                new TextBlock
+                {
+                    Text =
+                        errors.Count == 1 && outputs.Count == 0
+                            ? e.Message
+                            : $"{e.Input}: {e.Message}",
+                    Foreground = Theme.Error,
+                    TextWrapping = TextWrapping.Wrap,
+                    Margin = new Thickness(0, 6, 0, 0),
+                    MaxWidth = 350,
+                }
+            );
+        ExpiresAt = DateTime.Now.AddSeconds(
+            quick ? 2
+            : errors.Count > 0 ? 20
+            : 12
+        );
     }
 
     public void Fail(string message) => Finish([], [new JobError("", message)]);
 
     static FrameworkElement FileRow(string path)
     {
-        var row = new DockPanel { Margin = new Thickness(0, 8, 0, 0), Cursor = Cursors.Hand, Background = Brushes.Transparent };
+        var row = new DockPanel
+        {
+            Margin = new Thickness(0, 8, 0, 0),
+            Cursor = Cursors.Hand,
+            Background = Brushes.Transparent,
+        };
         var show = new Button
         {
-            Content = "Show", Padding = new Thickness(8, 2, 8, 2), Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center,
-            ToolTip = "Show in folder", Background = Brushes.Transparent, Foreground = Theme.Pink, BorderBrush = Theme.PinkSoft,
+            Content = "Show",
+            Padding = new Thickness(8, 2, 8, 2),
+            Margin = new Thickness(8, 0, 0, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+            ToolTip = "Show in folder",
+            Background = Brushes.Transparent,
+            Foreground = Theme.Pink,
+            BorderBrush = Theme.PinkSoft,
         };
-        show.Click += (_, e) => { ShowInFolder(path); e.Handled = true; };
+        show.Click += (_, e) =>
+        {
+            ShowInFolder(path);
+            e.Handled = true;
+        };
         DockPanel.SetDock(show, Dock.Right);
         row.Children.Add(show);
-        var thumb = new Image { Width = 40, Height = 40, Margin = new Thickness(0, 0, 10, 0), Stretch = Stretch.Uniform, Source = Thumbnail(path) };
+        var thumb = new Image
+        {
+            Width = 40,
+            Height = 40,
+            Margin = new Thickness(0, 0, 10, 0),
+            Stretch = Stretch.Uniform,
+            Source = Thumbnail(path),
+        };
         DockPanel.SetDock(thumb, Dock.Left);
         row.Children.Add(thumb);
         var info = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        info.Children.Add(new TextBlock { Text = Path.GetFileName(path.TrimEnd('\\')), Foreground = Theme.Text, TextTrimming = TextTrimming.CharacterEllipsis });
-        info.Children.Add(new TextBlock { Text = Describe(path), Foreground = Theme.SubText, FontSize = 11 });
+        info.Children.Add(
+            new TextBlock
+            {
+                Text = Path.GetFileName(path.TrimEnd('\\')),
+                Foreground = Theme.Text,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+            }
+        );
+        info.Children.Add(
+            new TextBlock
+            {
+                Text = Describe(path),
+                Foreground = Theme.SubText,
+                FontSize = 11,
+            }
+        );
         row.Children.Add(info);
 
         Point? down = null;
         row.PreviewMouseLeftButtonDown += (_, e) => down = e.GetPosition(row);
         row.PreviewMouseMove += (_, e) =>
         {
-            if (down is not Point d || e.LeftButton != MouseButtonState.Pressed) return;
+            if (down is not Point d || e.LeftButton != MouseButtonState.Pressed)
+                return;
             var p = e.GetPosition(row);
-            if (Math.Abs(p.X - d.X) < 5 && Math.Abs(p.Y - d.Y) < 5) return;
+            if (Math.Abs(p.X - d.X) < 5 && Math.Abs(p.Y - d.Y) < 5)
+                return;
             down = null;
-            DragDrop.DoDragDrop(row, new DataObject(DataFormats.FileDrop, new[] { path }), DragDropEffects.Copy | DragDropEffects.Move | DragDropEffects.Link);
+            DragDrop.DoDragDrop(
+                row,
+                new DataObject(DataFormats.FileDrop, new[] { path }),
+                DragDropEffects.Copy | DragDropEffects.Move | DragDropEffects.Link
+            );
         };
         row.MouseLeftButtonUp += (_, _) =>
         {
-            if (down == null) return;
+            if (down == null)
+                return;
             down = null;
             Open(path);
         };
@@ -190,17 +316,33 @@ internal sealed class JobCard : Border
     {
         try
         {
-            if (Directory.Exists(path)) return $"Folder · {Directory.GetFileSystemEntries(path).Length} items";
+            if (Directory.Exists(path))
+                return $"Folder · {Directory.GetFileSystemEntries(path).Length} items";
             return MediaTools.FormatSize(new FileInfo(path).Length);
         }
-        catch { return ""; }
+        catch
+        {
+            return "";
+        }
     }
 
     static ImageSource? Thumbnail(string path)
     {
         try
         {
-            if (Kinds.Of(path) == MediaKind.Image && Kinds.Ext(path) is "jpg" or "jpeg" or "png" or "gif" or "bmp" or "tiff" or "tif" or "ico" or "webp")
+            if (
+                Kinds.Of(path) == MediaKind.Image
+                && Kinds.Ext(path)
+                    is "jpg"
+                        or "jpeg"
+                        or "png"
+                        or "gif"
+                        or "bmp"
+                        or "tiff"
+                        or "tif"
+                        or "ico"
+                        or "webp"
+            )
             {
                 var bmp = new BitmapImage();
                 bmp.BeginInit();
@@ -216,7 +358,11 @@ internal sealed class JobCard : Border
             {
                 using (icon)
                 {
-                    var src = Imaging.CreateBitmapSourceFromHIcon(icon.Handle, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
+                    var src = Imaging.CreateBitmapSourceFromHIcon(
+                        icon.Handle,
+                        Int32Rect.Empty,
+                        BitmapSizeOptions.FromEmptyOptions()
+                    );
                     src.Freeze();
                     return src;
                 }
@@ -228,11 +374,24 @@ internal sealed class JobCard : Border
 
     public static void Open(string path)
     {
-        try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); } catch { }
+        try
+        {
+            Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+        }
+        catch { }
     }
 
     public static void ShowInFolder(string path)
     {
-        try { Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{path}\"") { UseShellExecute = true }); } catch { }
+        try
+        {
+            Process.Start(
+                new ProcessStartInfo("explorer.exe", $"/select,\"{path}\"")
+                {
+                    UseShellExecute = true,
+                }
+            );
+        }
+        catch { }
     }
 }

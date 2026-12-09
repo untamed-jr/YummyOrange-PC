@@ -8,12 +8,20 @@ public class MediaTests(Fixtures fx) : IClassFixture<Fixtures>
 {
     static readonly CancellationToken None = CancellationToken.None;
 
-    static async Task<IReadOnlyList<string>> Run(Wheel wheel, string id, IReadOnlyList<string> items, ToolOptions? options = null)
+    static async Task<IReadOnlyList<string>> Run(
+        Wheel wheel,
+        string id,
+        IReadOnlyList<string> items,
+        ToolOptions? options = null
+    )
     {
-        var cmd = Registry.Find(wheel, id, items) ?? throw new InvalidOperationException("no command " + id);
+        var cmd =
+            Registry.Find(wheel, id, items)
+            ?? throw new InvalidOperationException("no command " + id);
         Assert.True(cmd.Applies(items), $"{id} should apply");
         var opts = options ?? new ToolOptions();
-        foreach (var f in cmd.Fields?.Invoke(items) ?? []) opts.TryAdd(f.Key, f.Default);
+        foreach (var f in cmd.Fields?.Invoke(items) ?? [])
+            opts.TryAdd(f.Key, f.Default);
         var result = await JobRunner.RunAsync(cmd, items, opts, null, None);
         Assert.True(result.Succeeded, string.Join("; ", result.Errors.Select(e => e.Message)));
         return result.Outputs;
@@ -43,8 +51,21 @@ public class MediaTests(Fixtures fx) : IClassFixture<Fixtures>
     {
         var output = Assert.Single(await Run(Wheel.Convert, "jpg", [fx.Fresh("clear.png")]));
         var raw = Path.Combine(Path.GetDirectoryName(output)!, "pixel.rgb");
-        var r = await ProcessRunner.RunAsync(ExternalTools.Require("ffmpeg"),
-            ["-hide_banner", "-loglevel", "error", "-i", output, "-vf", "crop=1:1:0:0,format=rgb24", "-f", "rawvideo", raw]);
+        var r = await ProcessRunner.RunAsync(
+            ExternalTools.Require("ffmpeg"),
+            [
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                output,
+                "-vf",
+                "crop=1:1:0:0,format=rgb24",
+                "-f",
+                "rawvideo",
+                raw,
+            ]
+        );
         Assert.Equal(0, r.ExitCode);
         var px = await File.ReadAllBytesAsync(raw);
         Assert.All(px, b => Assert.True(b > 240, $"pixel channel {b} should be white"));
@@ -68,10 +89,13 @@ public class MediaTests(Fixtures fx) : IClassFixture<Fixtures>
         var pdf = Assert.Single(await Run(Wheel.Convert, "pdf", [a]));
         var merged = Assert.Single(await Run(Wheel.Tools, "merge", [pdf, pdf, pdf]));
         Assert.Equal(3, PdfTools.PageCount(merged));
-        var picked = Assert.Single(await Run(Wheel.Tools, "pages", [merged], new ToolOptions { ["pages"] = "2-3" }));
+        var picked = Assert.Single(
+            await Run(Wheel.Tools, "pages", [merged], new ToolOptions { ["pages"] = "2-3" })
+        );
         Assert.Equal(2, PdfTools.PageCount(picked));
         var rotated = Assert.Single(await Run(Wheel.Tools, "rotate", [picked]));
-        using (var doc = PdfReader.Open(rotated, PdfDocumentOpenMode.Import)) Assert.Equal(90, doc.Pages[0].Rotate);
+        using (var doc = PdfReader.Open(rotated, PdfDocumentOpenMode.Import))
+            Assert.Equal(90, doc.Pages[0].Rotate);
         var folder = Assert.Single(await Run(Wheel.Tools, "split", [merged]));
         Assert.Equal(3, Directory.GetFiles(folder, "*.pdf").Length);
     }
@@ -88,9 +112,15 @@ public class MediaTests(Fixtures fx) : IClassFixture<Fixtures>
     {
         var output = Assert.Single(await Run(Wheel.Convert, target, [fx.Fresh("clip.mp4")]));
         var info = await Fixtures.Probe(output);
-        if (target is "mp3" or "wav") { Assert.True(info.HasAudio); Assert.False(info.HasVideo); }
-        else Assert.True(info.HasVideo);
-        if (target != "gif") Assert.InRange(info.Duration, 3.5, 4.5);
+        if (target is "mp3" or "wav")
+        {
+            Assert.True(info.HasAudio);
+            Assert.False(info.HasVideo);
+        }
+        else
+            Assert.True(info.HasVideo);
+        if (target != "gif")
+            Assert.InRange(info.Duration, 3.5, 4.5);
     }
 
     [Fact]
@@ -116,7 +146,13 @@ public class MediaTests(Fixtures fx) : IClassFixture<Fixtures>
     public async Task Silent_video_cannot_become_mp3()
     {
         var cmd = Registry.Find(Wheel.Convert, "mp3", [fx.P("silent.mp4")])!;
-        var result = await JobRunner.RunAsync(cmd, [fx.Fresh("silent.mp4")], new ToolOptions(), null, None);
+        var result = await JobRunner.RunAsync(
+            cmd,
+            [fx.Fresh("silent.mp4")],
+            new ToolOptions(),
+            null,
+            None
+        );
         Assert.Contains("no sound", Assert.Single(result.Errors).Message);
         Assert.Empty(result.Outputs);
     }
@@ -124,7 +160,14 @@ public class MediaTests(Fixtures fx) : IClassFixture<Fixtures>
     [Fact]
     public async Task Trim_keeps_the_middle()
     {
-        var output = Assert.Single(await Run(Wheel.Tools, "trim", [fx.Fresh("clip.mp4")], new ToolOptions { ["start"] = "1", ["end"] = "0:03" }));
+        var output = Assert.Single(
+            await Run(
+                Wheel.Tools,
+                "trim",
+                [fx.Fresh("clip.mp4")],
+                new ToolOptions { ["start"] = "1", ["end"] = "0:03" }
+            )
+        );
         Assert.InRange((await Fixtures.Probe(output)).Duration, 1.8, 2.2);
         Assert.Contains("(trimmed)", output);
     }
@@ -133,14 +176,27 @@ public class MediaTests(Fixtures fx) : IClassFixture<Fixtures>
     public async Task Trim_rejects_an_end_before_the_start()
     {
         var cmd = Registry.Find(Wheel.Tools, "trim", [])!;
-        var r = await JobRunner.RunAsync(cmd, [fx.Fresh("clip.mp4")], new ToolOptions { ["start"] = "3", ["end"] = "1" }, null, None);
+        var r = await JobRunner.RunAsync(
+            cmd,
+            [fx.Fresh("clip.mp4")],
+            new ToolOptions { ["start"] = "3", ["end"] = "1" },
+            null,
+            None
+        );
         Assert.Contains("after the start", Assert.Single(r.Errors).Message);
     }
 
     [Fact]
     public async Task Speed_halves_the_length()
     {
-        var output = Assert.Single(await Run(Wheel.Tools, "speed", [fx.Fresh("clip.mp4")], new ToolOptions { ["speed"] = "2x" }));
+        var output = Assert.Single(
+            await Run(
+                Wheel.Tools,
+                "speed",
+                [fx.Fresh("clip.mp4")],
+                new ToolOptions { ["speed"] = "2x" }
+            )
+        );
         Assert.InRange((await Fixtures.Probe(output)).Duration, 1.8, 2.2);
     }
 
@@ -148,21 +204,45 @@ public class MediaTests(Fixtures fx) : IClassFixture<Fixtures>
     public async Task Compress_to_fits_the_size()
     {
         var target = 120L * 1024;
-        var output = Assert.Single(await Run(Wheel.Tools, "compress-to", [fx.Fresh("clip.mp4")], new ToolOptions { ["size"] = "120 KB" }));
-        Assert.True(new FileInfo(output).Length <= target * 1.15, $"{new FileInfo(output).Length} should be near {target}");
+        var output = Assert.Single(
+            await Run(
+                Wheel.Tools,
+                "compress-to",
+                [fx.Fresh("clip.mp4")],
+                new ToolOptions { ["size"] = "120 KB" }
+            )
+        );
+        Assert.True(
+            new FileInfo(output).Length <= target * 1.15,
+            $"{new FileInfo(output).Length} should be near {target}"
+        );
     }
 
     [Fact]
     public async Task Compress_to_fits_a_picture()
     {
-        var output = Assert.Single(await Run(Wheel.Tools, "compress-to", [fx.Fresh("photo.png")], new ToolOptions { ["size"] = "8 KB" }));
+        var output = Assert.Single(
+            await Run(
+                Wheel.Tools,
+                "compress-to",
+                [fx.Fresh("photo.png")],
+                new ToolOptions { ["size"] = "8 KB" }
+            )
+        );
         Assert.True(new FileInfo(output).Length <= 8 * 1024);
     }
 
     [Fact]
     public async Task Resize_and_rotate_pictures()
     {
-        var resized = Assert.Single(await Run(Wheel.Tools, "resize", [fx.Fresh("photo.png")], new ToolOptions { ["size"] = "50%" }));
+        var resized = Assert.Single(
+            await Run(
+                Wheel.Tools,
+                "resize",
+                [fx.Fresh("photo.png")],
+                new ToolOptions { ["size"] = "50%" }
+            )
+        );
         var info = await Fixtures.Probe(resized);
         Assert.Equal((160, 120), (info.Width, info.Height));
         var rotated = Assert.Single(await Run(Wheel.Tools, "rotate", [fx.Fresh("photo.jpg")]));
@@ -186,7 +266,14 @@ public class MediaTests(Fixtures fx) : IClassFixture<Fixtures>
     [Fact]
     public async Task Snapshot_mute_and_strip()
     {
-        var shot = Assert.Single(await Run(Wheel.Tools, "snapshot", [fx.Fresh("clip.mp4")], new ToolOptions { ["at"] = "1" }));
+        var shot = Assert.Single(
+            await Run(
+                Wheel.Tools,
+                "snapshot",
+                [fx.Fresh("clip.mp4")],
+                new ToolOptions { ["at"] = "1" }
+            )
+        );
         Assert.Equal(".png", Path.GetExtension(shot));
         var muted = Assert.Single(await Run(Wheel.Tools, "mute", [fx.Fresh("clip.mp4")]));
         Assert.False((await Fixtures.Probe(muted)).HasAudio);
@@ -212,7 +299,13 @@ public class MediaTests(Fixtures fx) : IClassFixture<Fixtures>
     {
         var reports = new List<double>();
         var cmd = Registry.Find(Wheel.Convert, "webm", [])!;
-        await JobRunner.RunAsync(cmd, [fx.Fresh("clip.mp4")], new ToolOptions(), new JobRunner.Relay(reports.Add), None);
+        await JobRunner.RunAsync(
+            cmd,
+            [fx.Fresh("clip.mp4")],
+            new ToolOptions(),
+            new JobRunner.Relay(reports.Add),
+            None
+        );
         Assert.Equal(1, reports[^1]);
         Assert.All(reports, p => Assert.InRange(p, 0, 1));
     }
@@ -223,7 +316,13 @@ public class MediaTests(Fixtures fx) : IClassFixture<Fixtures>
         var src = fx.Fresh("clip.mp4");
         using var cts = new CancellationTokenSource();
         var cmd = Registry.Find(Wheel.Convert, "webm", [])!;
-        var task = JobRunner.RunAsync(cmd, [src], new ToolOptions(), new JobRunner.Relay(_ => cts.Cancel()), cts.Token);
+        var task = JobRunner.RunAsync(
+            cmd,
+            [src],
+            new ToolOptions(),
+            new JobRunner.Relay(_ => cts.Cancel()),
+            cts.Token
+        );
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => task);
         Assert.Empty(Directory.GetFiles(Path.GetDirectoryName(src)!, "*.webm"));
     }
@@ -245,13 +344,19 @@ public class ArchiveTests
             var zip = Archives.Zip([a, folder], null, CancellationToken.None);
             Assert.Equal(Path.Combine(dir, "Archive.zip"), zip);
             var outDir = await Archives.ExtractAsync(zip, CancellationToken.None);
-            Assert.Equal("bee", await File.ReadAllTextAsync(Path.Combine(outDir, "proj", "sub", "b.txt")));
+            Assert.Equal(
+                "bee",
+                await File.ReadAllTextAsync(Path.Combine(outDir, "proj", "sub", "b.txt"))
+            );
             Assert.Equal("ay", await File.ReadAllTextAsync(Path.Combine(outDir, "a.txt")));
             // A second extract never overwrites the first.
             var again = await Archives.ExtractAsync(zip, CancellationToken.None);
             Assert.NotEqual(outDir, again);
         }
-        finally { OutputPaths.TryDeleteDir(dir); }
+        finally
+        {
+            OutputPaths.TryDeleteDir(dir);
+        }
     }
 
     [Fact]
@@ -264,13 +369,25 @@ public class ArchiveTests
             await File.WriteAllTextAsync(Path.Combine(src, "x.txt"), "ex");
             var tgz = Path.Combine(dir, "proj.tar.gz");
             await using (var fs = File.Create(tgz))
-            await using (var gz = new System.IO.Compression.GZipStream(fs, System.IO.Compression.CompressionLevel.Fastest))
-                await System.Formats.Tar.TarFile.CreateFromDirectoryAsync(src, gz, includeBaseDirectory: false);
+            await using (
+                var gz = new System.IO.Compression.GZipStream(
+                    fs,
+                    System.IO.Compression.CompressionLevel.Fastest
+                )
+            )
+                await System.Formats.Tar.TarFile.CreateFromDirectoryAsync(
+                    src,
+                    gz,
+                    includeBaseDirectory: false
+                );
             var outDir = await Archives.ExtractAsync(tgz, CancellationToken.None);
             Assert.Equal(Path.Combine(dir, "proj"), outDir);
             Assert.Equal("ex", await File.ReadAllTextAsync(Path.Combine(outDir, "x.txt")));
         }
-        finally { OutputPaths.TryDeleteDir(dir); }
+        finally
+        {
+            OutputPaths.TryDeleteDir(dir);
+        }
     }
 
     [Fact]
@@ -280,15 +397,25 @@ public class ArchiveTests
         try
         {
             var zip = Path.Combine(dir, "evil.zip");
-            using (var z = System.IO.Compression.ZipFile.Open(zip, System.IO.Compression.ZipArchiveMode.Create))
+            using (
+                var z = System.IO.Compression.ZipFile.Open(
+                    zip,
+                    System.IO.Compression.ZipArchiveMode.Create
+                )
+            )
             {
                 var e = z.CreateEntry("../../escaped.txt");
                 await using var w = new StreamWriter(e.Open());
                 await w.WriteAsync("nope");
             }
-            await Assert.ThrowsAsync<UserFacingException>(() => Archives.ExtractAsync(zip, CancellationToken.None));
+            await Assert.ThrowsAsync<UserFacingException>(() =>
+                Archives.ExtractAsync(zip, CancellationToken.None)
+            );
             Assert.False(File.Exists(Path.Combine(Path.GetDirectoryName(dir)!, "escaped.txt")));
         }
-        finally { OutputPaths.TryDeleteDir(dir); }
+        finally
+        {
+            OutputPaths.TryDeleteDir(dir);
+        }
     }
 }

@@ -12,10 +12,15 @@ internal static class Theme
         {
             try
             {
-                using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize");
+                using var key = Registry.CurrentUser.OpenSubKey(
+                    @"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
+                );
                 return key?.GetValue("AppsUseLightTheme") is int v && v == 0;
             }
-            catch { return false; }
+            catch
+            {
+                return false;
+            }
         }
     }
 
@@ -41,7 +46,11 @@ internal static class Theme
 
     public static LinearGradientBrush CenterFill()
     {
-        var g = new LinearGradientBrush(Color.FromRgb(0xEE, 0x7D, 0xAE), Color.FromRgb(0xF6, 0xB2, 0x8E), 90);
+        var g = new LinearGradientBrush(
+            Color.FromRgb(0xEE, 0x7D, 0xAE),
+            Color.FromRgb(0xF6, 0xB2, 0x8E),
+            90
+        );
         g.Freeze();
         return g;
     }

@@ -11,10 +11,15 @@ permissions:
 
 jobs:
   format:
-    name: Formatting (Prettier)
+    name: Formatting (CSharpier, Prettier)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Check C# and XAML with CSharpier
+        run: dotnet tool restore && dotnet csharpier check .
       - name: Check Markdown, YAML and JSON with Prettier
         run: npx --yes prettier@3.10.2 --check .
 

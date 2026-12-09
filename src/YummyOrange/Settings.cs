@@ -13,14 +13,20 @@ internal sealed class Settings
     public bool ShowResults { get; set; } = true;
     public bool Welcomed { get; set; }
 
-    static string Folder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "YummyOrange");
+    static string Folder =>
+        Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            "YummyOrange"
+        );
     static string FilePath => Path.Combine(Folder, "settings.json");
 
     public static Settings Load()
     {
         try
         {
-            if (File.Exists(FilePath)) return JsonSerializer.Deserialize<Settings>(File.ReadAllText(FilePath)) ?? new Settings();
+            if (File.Exists(FilePath))
+                return JsonSerializer.Deserialize<Settings>(File.ReadAllText(FilePath))
+                    ?? new Settings();
         }
         catch { }
         return new Settings();
@@ -32,7 +38,10 @@ internal sealed class Settings
         {
             Directory.CreateDirectory(Folder);
             var tmp = FilePath + ".tmp";
-            File.WriteAllText(tmp, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
+            File.WriteAllText(
+                tmp,
+                JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true })
+            );
             File.Move(tmp, FilePath, overwrite: true);
         }
         catch { }
@@ -53,22 +62,38 @@ internal sealed class Settings
         set
         {
             using var key = Registry.CurrentUser.CreateSubKey(RunKey);
-            if (value) key.SetValue(RunName, $"\"{Environment.ProcessPath}\" --background");
-            else key.DeleteValue(RunName, throwOnMissingValue: false);
+            if (value)
+                key.SetValue(RunName, $"\"{Environment.ProcessPath}\" --background");
+            else
+                key.DeleteValue(RunName, throwOnMissingValue: false);
         }
     }
 
     // MARK: Explorer's Send To menu (right-click a file → Send to → YummyOrange)
 
-    static string SendToShortcut => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.SendTo), "YummyOrange.lnk");
+    static string SendToShortcut =>
+        Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.SendTo),
+            "YummyOrange.lnk"
+        );
 
     public static bool InSendTo
     {
         get => File.Exists(SendToShortcut);
         set
         {
-            if (!value) { try { File.Delete(SendToShortcut); } catch { } return; }
-            var shellType = Type.GetTypeFromProgID("WScript.Shell") ?? throw new InvalidOperationException("Windows Script Host is off.");
+            if (!value)
+            {
+                try
+                {
+                    File.Delete(SendToShortcut);
+                }
+                catch { }
+                return;
+            }
+            var shellType =
+                Type.GetTypeFromProgID("WScript.Shell")
+                ?? throw new InvalidOperationException("Windows Script Host is off.");
             dynamic shell = Activator.CreateInstance(shellType)!;
             try
             {
@@ -79,7 +104,10 @@ internal sealed class Settings
                 link.Description = "Open the YummyOrange wheel for these files";
                 link.Save();
             }
-            finally { System.Runtime.InteropServices.Marshal.FinalReleaseComObject(shell); }
+            finally
+            {
+                System.Runtime.InteropServices.Marshal.FinalReleaseComObject(shell);
+            }
         }
     }
 }

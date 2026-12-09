@@ -10,9 +10,12 @@ public static class VersionText
     public static Version? Parse(string text)
     {
         var core = text.Trim().TrimStart('v', 'V').Split('+')[0].Split('-')[0];
-        return Version.TryParse(core, out var v) ? new Version(v.Major, v.Minor, Math.Max(0, v.Build)) : null;
+        return Version.TryParse(core, out var v)
+            ? new Version(v.Major, v.Minor, Math.Max(0, v.Build))
+            : null;
     }
 
     /// <summary>1.0.0 → "1.0", 1.0.1 → "1.0.1", 1.1.0 → "1.1".</summary>
-    public static string Format(Version v) => v.Build > 0 ? $"{v.Major}.{v.Minor}.{v.Build}" : $"{v.Major}.{v.Minor}";
+    public static string Format(Version v) =>
+        v.Build > 0 ? $"{v.Major}.{v.Minor}.{v.Build}" : $"{v.Major}.{v.Minor}";
 }

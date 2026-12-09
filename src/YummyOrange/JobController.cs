@@ -15,8 +15,14 @@ internal sealed class JobController(ResultsShelf shelf)
 
     public async void Run(Command command, IReadOnlyList<string> items)
     {
-        try { await RunAsync(command, items); }
-        catch (Exception ex) { shelf.Start(command.PlainTitle, new CancellationTokenSource()).Fail(ex.Message); }
+        try
+        {
+            await RunAsync(command, items);
+        }
+        catch (Exception ex)
+        {
+            shelf.Start(command.PlainTitle, new CancellationTokenSource()).Fail(ex.Message);
+        }
     }
 
     async Task RunAsync(Command command, IReadOnlyList<string> items)
@@ -26,7 +32,8 @@ internal sealed class JobController(ResultsShelf shelf)
         if (fields is { Count: > 0 })
         {
             var answers = AskWindow.Ask(command.PlainTitle, fields, items);
-            if (answers == null) return;
+            if (answers == null)
+                return;
             options = answers;
         }
 
@@ -34,12 +41,18 @@ internal sealed class JobController(ResultsShelf shelf)
         var quiet = command.DoneMessage != null;
         JobCard? card = quiet ? null : shelf.Start(Title(command, items), cts);
         double last = 0;
-        var progress = new Progress<double>(p => { last = p; card?.Report(p); });
+        var progress = new Progress<double>(p =>
+        {
+            last = p;
+            card?.Report(p);
+        });
         while (true)
         {
             try
             {
-                var job = Task.Run(() => JobRunner.RunAsync(command, items, options, progress, cts.Token));
+                var job = Task.Run(() =>
+                    JobRunner.RunAsync(command, items, options, progress, cts.Token)
+                );
                 // A quiet action (copy, float) shows no card, unless it takes long enough to want a progress bar and Cancel.
                 if (card == null && await Task.WhenAny(job, Task.Delay(700)) != job)
                 {
@@ -49,15 +62,19 @@ internal sealed class JobController(ResultsShelf shelf)
                 var result = await job;
                 if (card == null)
                 {
-                    if (result.Errors.Count > 0) shelf.Start(command.PlainTitle, cts).Finish([], result.Errors);
-                    else if (!string.IsNullOrEmpty(command.DoneMessage)) shelf.Toast(command.DoneMessage);
+                    if (result.Errors.Count > 0)
+                        shelf.Start(command.PlainTitle, cts).Finish([], result.Errors);
+                    else if (!string.IsNullOrEmpty(command.DoneMessage))
+                        shelf.Toast(command.DoneMessage);
                 }
                 else if (quiet && result.Outputs.Count == 0 && result.Errors.Count == 0)
                 {
-                    if (!string.IsNullOrEmpty(command.DoneMessage)) card.SetTitle(command.DoneMessage);
+                    if (!string.IsNullOrEmpty(command.DoneMessage))
+                        card.SetTitle(command.DoneMessage);
                     card.Finish([], [], quick: true);
                 }
-                else card.Finish(result.Outputs, result.Errors);
+                else
+                    card.Finish(result.Outputs, result.Errors);
                 return;
             }
             catch (MissingToolException missing)
@@ -80,18 +97,28 @@ internal sealed class JobController(ResultsShelf shelf)
     static string Title(Command c, IReadOnlyList<string> items)
     {
         var what = items.Count == 1 ? JobRunner.DisplayName(items[0]) : $"{items.Count} items";
-        if (what.Length > 40) what = what[..39] + "…";
+        if (what.Length > 40)
+            what = what[..39] + "…";
         return c.Wheel == Wheel.Convert ? $"{what} → {c.Title}" : $"{c.PlainTitle} · {what}";
     }
 
     async Task<bool> InstallAsync(string tool, JobCard card, CancellationToken ct)
     {
-        if (declined.Contains(tool)) return false;
-        if (!ToolInstaller.CanInstall) return false;
+        if (declined.Contains(tool))
+            return false;
+        if (!ToolInstaller.CanInstall)
+            return false;
         var answer = MessageBox.Show(
             $"YummyOrange needs {ToolInstaller.Describe(tool)}.\n\nIt's saved in your user folder and only fetched once. Download it now?",
-            "YummyOrange for PC", MessageBoxButton.YesNo, MessageBoxImage.Question);
-        if (answer != MessageBoxResult.Yes) { declined.Add(tool); return false; }
+            "YummyOrange for PC",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question
+        );
+        if (answer != MessageBoxResult.Yes)
+        {
+            declined.Add(tool);
+            return false;
+        }
         card.SetTitle($"Downloading {tool}…");
         var progress = new Progress<double>(card.Report);
         try
@@ -113,11 +140,16 @@ internal sealed class JobController(ResultsShelf shelf)
         var card = shelf.Start($"Downloading {tool}…", cts);
         try
         {
-            await Task.Run(() => ToolInstaller.InstallAsync(tool, new Progress<double>(card.Report), cts.Token));
+            await Task.Run(() =>
+                ToolInstaller.InstallAsync(tool, new Progress<double>(card.Report), cts.Token)
+            );
             card.SetTitle($"{tool} is ready");
             card.Finish([], []);
         }
         catch (OperationCanceledException) { }
-        catch (Exception ex) { card.Fail(ex.Message); }
+        catch (Exception ex)
+        {
+            card.Fail(ex.Message);
+        }
     }
 }

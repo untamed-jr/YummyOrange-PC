@@ -29,7 +29,10 @@ internal sealed class FloatWindow : Window
         ShowInTaskbar = false;
         ResizeMode = ResizeMode.NoResize;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
-        var scale = Math.Min(1, Math.Min(480 / Math.Max(1, bmp.Width), 480 / Math.Max(1, bmp.Height)));
+        var scale = Math.Min(
+            1,
+            Math.Min(480 / Math.Max(1, bmp.Width), 480 / Math.Max(1, bmp.Height))
+        );
         Width = bmp.Width * scale;
         Height = bmp.Height * scale;
         Content = new Border
@@ -42,18 +45,34 @@ internal sealed class FloatWindow : Window
         };
         MouseLeftButtonDown += (_, e) =>
         {
-            if (e.ClickCount == 2) Close();
-            else try { DragMove(); } catch (InvalidOperationException) { }
+            if (e.ClickCount == 2)
+                Close();
+            else
+                try
+                {
+                    DragMove();
+                }
+                catch (InvalidOperationException) { }
         };
         MouseWheel += (_, e) =>
         {
-            if (Keyboard.Modifiers.HasFlag(ModifierKeys.Control)) { Opacity = Math.Clamp(Opacity + e.Delta / 1200.0, 0.2, 1); return; }
+            if (Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
+            {
+                Opacity = Math.Clamp(Opacity + e.Delta / 1200.0, 0.2, 1);
+                return;
+            }
             var f = e.Delta > 0 ? 1.1 : 1 / 1.1;
             var w = Math.Clamp(Width * f, 60, 4000);
             var ratio = Height / Width;
-            Left -= (w - Width) / 2; Top -= (w * ratio - Height) / 2;
-            Width = w; Height = w * ratio;
+            Left -= (w - Width) / 2;
+            Top -= (w * ratio - Height) / 2;
+            Width = w;
+            Height = w * ratio;
         };
-        KeyDown += (_, e) => { if (e.Key == Key.Escape) Close(); };
+        KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Escape)
+                Close();
+        };
     }
 }

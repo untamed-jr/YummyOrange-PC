@@ -44,7 +44,11 @@ public partial class App : Application
             Log(ex.Exception);
             ex.Handled = true;
         };
-        TaskScheduler.UnobservedTaskException += (_, ex) => { Log(ex.Exception); ex.SetObserved(); };
+        TaskScheduler.UnobservedTaskException += (_, ex) =>
+        {
+            Log(ex.Exception);
+            ex.SetObserved();
+        };
 
         Platform.Current = new WindowsPlatform();
         settings = Settings.Load();
@@ -56,22 +60,42 @@ public partial class App : Application
         gesture = new GestureMonitor(Dispatcher);
         gesture.WheelRequested += (mode, at) =>
         {
-            if (wheel.IsOpen && !wheel.InClickMode) wheel.SwitchMode(mode);
-            else wheel.OpenForDrag(mode, at);
+            if (wheel.IsOpen && !wheel.InClickMode)
+                wheel.SwitchMode(mode);
+            else
+                wheel.OpenForDrag(mode, at);
         };
         // The drop (if any) comes through OLE before the button-up reaches us; give it a moment, then close.
-        gesture.DragEnded += () => DelayThen(250, () => { if (wheel.IsOpen && !wheel.InClickMode) wheel.Close2(); });
+        gesture.DragEnded += () =>
+            DelayThen(
+                250,
+                () =>
+                {
+                    if (wheel.IsOpen && !wheel.InClickMode)
+                        wheel.Close2();
+                }
+            );
         // A click wheel that Windows didn't let take focus still closes when you click elsewhere.
-        gesture.ButtonDown += at => { if (wheel.InClickMode && !wheel.Contains(at)) wheel.Close2(); };
-        gesture.EscapePressed += () => { if (wheel.IsOpen) wheel.Close2(); };
+        gesture.ButtonDown += at =>
+        {
+            if (wheel.InClickMode && !wheel.Contains(at))
+                wheel.Close2();
+        };
+        gesture.EscapePressed += () =>
+        {
+            if (wheel.IsOpen)
+                wheel.Close2();
+        };
         gesture.Enabled = settings.GestureEnabled;
 
         tray = new Tray(this, settings);
         hotkey = new Hotkey();
         hotkey.Pressed += OpenWheelForClipboard;
         if (settings.ClipboardHotkey && !hotkey.SetEnabled(true))
-            tray.Balloon($"{Hotkey.Label} is taken",
-                $"Another app already uses {Hotkey.Label}. Use \"Open Wheel for Clipboard\" in the tray menu, or Ctrl+V on the drop pad.");
+            tray.Balloon(
+                $"{Hotkey.Label} is taken",
+                $"Another app already uses {Hotkey.Label}. Use \"Open Wheel for Clipboard\" in the tray menu, or Ctrl+V on the drop pad."
+            );
         StartPipeServer();
 
         HandleArgs(e.Args);
@@ -79,15 +103,21 @@ public partial class App : Application
         {
             settings.Welcomed = true;
             settings.Save();
-            tray.Balloon("YummyOrange is running",
-                "Drag a file and tap Shift (convert), Ctrl (tools) or Alt (actions), then drop it on a petal. Copied something? Press Win+Alt+V.");
+            tray.Balloon(
+                "YummyOrange is running",
+                "Drag a file and tap Shift (convert), Ctrl (tools) or Alt (actions), then drop it on a petal. Copied something? Press Win+Alt+V."
+            );
         }
     }
 
     void DelayThen(int ms, Action action)
     {
         var t = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(ms) };
-        t.Tick += (_, _) => { t.Stop(); action(); };
+        t.Tick += (_, _) =>
+        {
+            t.Stop();
+            action();
+        };
         t.Start();
     }
 
@@ -98,7 +128,8 @@ public partial class App : Application
         {
             settings.GestureEnabled = value;
             settings.Save();
-            if (gesture != null) gesture.Enabled = value;
+            if (gesture != null)
+                gesture.Enabled = value;
         }
     }
 
@@ -117,7 +148,11 @@ public partial class App : Application
 
     internal void OpenWheelFor(IReadOnlyList<string> items)
     {
-        if (items.Count == 0) { ShowDropPad(); return; }
+        if (items.Count == 0)
+        {
+            ShowDropPad();
+            return;
+        }
         wheel?.OpenForClick(items, Native.Cursor());
     }
 
@@ -131,7 +166,11 @@ public partial class App : Application
             shelf?.Toast("Nothing on the clipboard to use");
             return;
         }
-        wheel?.OpenForClick(clip.Items, Native.Cursor(), clip.IsPicture ? Wheel.Actions : Wheel.Convert);
+        wheel?.OpenForClick(
+            clip.Items,
+            Native.Cursor(),
+            clip.IsPicture ? Wheel.Actions : Wheel.Convert
+        );
     }
 
     internal bool ClipboardHotkeyOn => hotkey?.IsOn == true;
@@ -160,7 +199,11 @@ public partial class App : Application
     {
         gesture?.Dispose();
         tray?.Dispose();
-        try { single?.ReleaseMutex(); } catch { }
+        try
+        {
+            single?.ReleaseMutex();
+        }
+        catch { }
         base.OnExit(e);
     }
 
@@ -168,10 +211,14 @@ public partial class App : Application
 
     void HandleArgs(string[] args)
     {
-        var files = args.Where(a => !a.StartsWith("--")).Select(a => Kinds.IsLink(a) ? a : Path.GetFullPath(a))
-            .Where(a => Kinds.IsLink(a) || File.Exists(a) || Directory.Exists(a)).ToList();
-        if (files.Count > 0) OpenWheelFor(files);
-        else if (args.Contains("--wheel")) ShowDropPad();
+        var files = args.Where(a => !a.StartsWith("--"))
+            .Select(a => Kinds.IsLink(a) ? a : Path.GetFullPath(a))
+            .Where(a => Kinds.IsLink(a) || File.Exists(a) || Directory.Exists(a))
+            .ToList();
+        if (files.Count > 0)
+            OpenWheelFor(files);
+        else if (args.Contains("--wheel"))
+            ShowDropPad();
     }
 
     static string PipeName => $"{InstanceName}-{Environment.UserName}";
@@ -182,9 +229,17 @@ public partial class App : Application
         {
             // Explorer gave this copy the right to come to the front; pass it on so the wheel can take focus.
             Native.AllowSetForegroundWindow(Native.ASFW_ANY);
-            using var client = new NamedPipeClientStream(".", PipeName, PipeDirection.Out, PipeOptions.CurrentUserOnly);
+            using var client = new NamedPipeClientStream(
+                ".",
+                PipeName,
+                PipeDirection.Out,
+                PipeOptions.CurrentUserOnly
+            );
             client.Connect(2000);
-            var full = args.Select(a => a.StartsWith("--") || Kinds.IsLink(a) ? a : Path.GetFullPath(a)).ToArray();
+            var full = args.Select(a =>
+                    a.StartsWith("--") || Kinds.IsLink(a) ? a : Path.GetFullPath(a)
+                )
+                .ToArray();
             using var w = new StreamWriter(client);
             w.Write(JsonSerializer.Serialize(full));
         }
@@ -200,21 +255,44 @@ public partial class App : Application
             {
                 try
                 {
-                    await using var server = new NamedPipeServerStream(PipeName, PipeDirection.In, 1, PipeTransmissionMode.Byte,
-                        PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+                    await using var server = new NamedPipeServerStream(
+                        PipeName,
+                        PipeDirection.In,
+                        1,
+                        PipeTransmissionMode.Byte,
+                        PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly
+                    );
                     await server.WaitForConnectionAsync(token);
                     using var r = new StreamReader(server);
                     var text = await r.ReadToEndAsync(token);
                     var args = JsonSerializer.Deserialize<string[]>(text) ?? [];
-                    await Dispatcher.InvokeAsync(() => { if (args.Length == 0) ShowDropPad(); else HandleArgs(args); });
+                    await Dispatcher.InvokeAsync(() =>
+                    {
+                        if (args.Length == 0)
+                            ShowDropPad();
+                        else
+                            HandleArgs(args);
+                    });
                 }
-                catch (OperationCanceledException) { return; }
-                catch (Exception ex) { Log(ex); await Task.Delay(500); }
+                catch (OperationCanceledException)
+                {
+                    return;
+                }
+                catch (Exception ex)
+                {
+                    Log(ex);
+                    await Task.Delay(500);
+                }
             }
         });
     }
 
-    internal static string LogPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "YummyOrange", "log.txt");
+    internal static string LogPath =>
+        Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "YummyOrange",
+            "log.txt"
+        );
 
     internal static void Log(Exception ex)
     {
@@ -222,7 +300,8 @@ public partial class App : Application
         {
             var path = LogPath;
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            if (File.Exists(path) && new FileInfo(path).Length > 512 * 1024) File.Delete(path);
+            if (File.Exists(path) && new FileInfo(path).Length > 512 * 1024)
+                File.Delete(path);
             File.AppendAllText(path, $"{DateTime.Now:u} {ex}\n\n");
         }
         catch { }
