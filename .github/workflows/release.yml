@@ -45,7 +45,14 @@ jobs:
           "TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Install ffmpeg (for the tests)
-        run: choco install ffmpeg -y --no-progress
+        shell: pwsh
+        run: |
+          # Chocolatey's server sometimes times out; try a few times, then fail here rather than in the tests.
+          for ($i = 1; $i -le 4 -and -not (Get-Command ffmpeg -ErrorAction SilentlyContinue); $i++) {
+            choco install ffmpeg -y --no-progress
+            if (-not (Get-Command ffmpeg -ErrorAction SilentlyContinue)) { Start-Sleep -Seconds (15 * $i) }
+          }
+          ffmpeg -version | Select-Object -First 1
 
       - name: Test
         run: |
